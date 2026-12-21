@@ -11,18 +11,23 @@ import { ParentMeetingManager } from './ParentMeetingManager';
 
 // Helper function to calculate conduct points for a student
 export function calculateStudentConductScore(student, pointRules) {
-  const ruleBase = typeof pointRules?.basePoints === 'number' ? pointRules.basePoints : 100;
+  const parseNum = (val, fallback) => {
+    if (val === '' || val === null || val === undefined) return fallback;
+    const n = Number(val);
+    return Number.isFinite(n) ? n : fallback;
+  };
+  const ruleBase = parseNum(pointRules?.basePoints, 100);
   // If student basePoints is explicitly set and non-zero, use it.
   // If student basePoints is 0, but ruleBase is 100 (standard), fall back to ruleBase so students are not stuck at 0.
-  let base = typeof student?.basePoints === 'number' ? student.basePoints : ruleBase;
+  let base = parseNum(student?.basePoints, ruleBase);
   if (base === 0 && ruleBase === 100 && (!student?.violations || student.violations.length === 0) && (!student?.rewards || student.rewards.length === 0)) {
     base = 100;
   }
-  const rewardBonus = typeof pointRules?.rewardBonus === 'number' ? pointRules.rewardBonus : 10;
-  const violationDeduction = typeof pointRules?.violationDeduction === 'number' ? pointRules.violationDeduction : 5;
+  const rewardBonus = parseNum(pointRules?.rewardBonus, 10);
+  const violationDeduction = parseNum(pointRules?.violationDeduction, 5);
 
-  const totalRewardsPts = (student?.rewards || []).reduce((sum, r) => sum + (typeof r.points === 'number' ? r.points : rewardBonus), 0);
-  const totalViolationsPts = (student?.violations || []).reduce((sum, v) => sum + (typeof v.points === 'number' ? v.points : violationDeduction), 0);
+  const totalRewardsPts = (student?.rewards || []).reduce((sum, r) => sum + parseNum(r?.points, rewardBonus), 0);
+  const totalViolationsPts = (student?.violations || []).reduce((sum, v) => sum + parseNum(v?.points, violationDeduction), 0);
 
   return Math.max(0, base + totalRewardsPts - totalViolationsPts);
 }
@@ -69,6 +74,8 @@ export function HomeroomManager({ currentUser, readOnlyAdminClass = null, onChec
   const [isProcessingFile, setIsProcessingFile] = useState(false);
   const [statusMsg, setStatusMsg] = useState({ type: '', text: '' });
   const [showResetModal, setShowResetModal] = useState(false);
+  const [showApply100Modal, setShowApply100Modal] = useState(false);
+  const [resetRecordsOnRulesSave, setResetRecordsOnRulesSave] = useState(false);
 
   // Quick Action Modal States (+ Thêm Vi Phạm & + Thêm Khen Thưởng)
   const [quickAddType, setQuickAddType] = useState(null); // 'violation' | 'reward' | null
@@ -314,55 +321,64 @@ export function HomeroomManager({ currentUser, readOnlyAdminClass = null, onChec
     setQuickPoints(type === 'violation' ? pointRules.violationDeduction : pointRules.rewardBonus);
   };
 
-  // Cài đặt chuẩn 100 điểm khởi điểm cho toàn bộ học sinh trong lớp ngay lập tức
+  // Mở modal xác nhận cài đặt 100 điểm cho cả lớp (không dùng window.confirm dễ bị trình duyệt chặn)
   const handleApply100PointsToAll = () => {
     if (isReadOnlyAdmin) return;
-    if (!window.confirm('Bạn có chắc chắn muốn cài đặt điểm nề nếp 100 điểm chuẩn khởi điểm cho tất cả học sinh trong lớp?')) {
-      return;
+    setShowApply100Modal(true);
+  };
+
+  // Thực thi cài đặt 100 điểm cho toàn bộ học sinh trong lớp
+  const executeApply100Points = (clearRecords = true) => {
+    if (isReadOnlyAdmin) return;
+    try {
+      const mode = clearRecords ? 'points_100' : 'points_100_keep_records';
+      const updatedClass = StorageService.resetTeacherHomeroom(teacherId, mode, classData);
+      setClassData(updatedClass);
+      setShowApply100Modal(false);
+      isDataLoadedRef.current = true;
+      const count = (updatedClass?.students || []).length;
+      try { SoundFX.fanfare(); } catch(err) {}
+      try { confetti({ particleCount: 80, spread: 70 }); } catch(err) {}
+      setStatusMsg({
+        type: 'success',
+        text: count > 0
+          ? (clearRecords
+              ? `💯 Đã cài đặt thành công đúng 100 điểm (làm mới vi phạm/khen thưởng) cho tất cả ${count} học sinh!`
+              : `💯 Đã đổi điểm gốc về 100 điểm cho tất cả ${count} học sinh (giữ nguyên vi phạm/khen thưởng)!`)
+          : '💯 Đã đặt quy tắc điểm khởi điểm về 100đ (lớp hiện chưa có học sinh).'
+      });
+    } catch (err) {
+      setShowApply100Modal(false);
+      setStatusMsg({
+        type: 'error',
+        text: '❌ Không thể cài đặt 100đ cho cả lớp: ' + (err?.message || 'Lỗi lưu dữ liệu')
+      });
     }
-    const updatedStudents = (classData.students || []).map(st => ({
-      ...st,
-      basePoints: 100,
-      points: 100
-    }));
-    const updatedRules = {
-      ...(classData.pointRules || { rewardBonus: 10, violationDeduction: 5, topHonorsCount: 3 }),
-      basePoints: 100
-    };
-    const updatedClass = {
-      ...classData,
-      pointRules: updatedRules,
-      students: updatedStudents,
-      isCustomized: true,
-      updatedAt: new Date().toISOString()
-    };
-    setClassData(updatedClass);
-    StorageService.saveTeacherHomeroom(teacherId, updatedClass);
-    try { SoundFX.fanfare(); } catch(err) {}
-    try { confetti({ particleCount: 80, spread: 70 }); } catch(err) {}
-    setStatusMsg({
-      type: 'success',
-      text: `💯 Đã cài đặt thành công 100 điểm nề nếp chuẩn cho tất cả ${updatedStudents.length} học sinh!`
-    });
-    setTimeout(() => setStatusMsg({ type: '', text: '' }), 4000);
+    setTimeout(() => setStatusMsg({ type: '', text: '' }), 4500);
   };
 
   // Save Point Rules Configuration & Đồng bộ mức điểm khởi điểm cho cả lớp
   const handleSavePointRules = (e) => {
     e.preventDefault();
-    const newBase = Number(tempRules.basePoints) ?? 100;
+    const parsedBase = Number(tempRules.basePoints);
+    const newBase = Number.isFinite(parsedBase) && parsedBase >= 0 ? parsedBase : 100;
+    const parsedBonus = Number(tempRules.rewardBonus);
+    const parsedDeduct = Number(tempRules.violationDeduction);
+    const parsedTop = Number(tempRules.topHonorsCount);
     const cleanRules = {
       basePoints: newBase,
-      rewardBonus: Number(tempRules.rewardBonus) || 10,
-      violationDeduction: Number(tempRules.violationDeduction) || 5,
-      topHonorsCount: Number(tempRules.topHonorsCount) || 3
+      rewardBonus: Number.isFinite(parsedBonus) && parsedBonus >= 0 ? parsedBonus : 10,
+      violationDeduction: Number.isFinite(parsedDeduct) && parsedDeduct >= 0 ? parsedDeduct : 5,
+      topHonorsCount: Number.isFinite(parsedTop) && parsedTop >= 1 ? parsedTop : 3
     };
 
     // ÁP DỤNG MỨC ĐIỂM KHỞI ĐIỂM NÀY ĐỒNG BỘ CHO TOÀN BỘ HỌC SINH TRONG LỚP
     const updatedStudents = (classData.students || []).map(st => ({
       ...st,
       basePoints: newBase,
-      points: newBase
+      points: newBase,
+      rewards: resetRecordsOnRulesSave ? [] : (st.rewards || []),
+      violations: resetRecordsOnRulesSave ? [] : (st.violations || [])
     }));
 
     const updatedClass = {
@@ -374,12 +390,16 @@ export function HomeroomManager({ currentUser, readOnlyAdminClass = null, onChec
     };
     setClassData(updatedClass);
     if (!isReadOnlyAdmin) StorageService.saveTeacherHomeroom(teacherId, updatedClass);
+    isDataLoadedRef.current = true;
+    setResetRecordsOnRulesSave(false);
     setShowPointRulesModal(false);
     try { SoundFX.fanfare(); } catch(e) {}
     try { confetti({ particleCount: 70, spread: 60 }); } catch(e) {}
     setStatusMsg({
       type: 'success',
-      text: `⚙️ Đã cập nhật quy tắc và cài đặt ${newBase} điểm khởi điểm cho tất cả ${updatedStudents.length} học sinh!`
+      text: resetRecordsOnRulesSave
+        ? `⚙️ Đã cập nhật quy tắc và đặt lại đúng ${newBase} điểm cho tất cả ${updatedStudents.length} học sinh!`
+        : `⚙️ Đã cập nhật quy tắc và cài đặt ${newBase} điểm khởi điểm cho tất cả ${updatedStudents.length} học sinh!`
     });
     setTimeout(() => setStatusMsg({ type: '', text: '' }), 4000);
   };
@@ -389,36 +409,46 @@ export function HomeroomManager({ currentUser, readOnlyAdminClass = null, onChec
     if (isReadOnlyAdmin) return;
     try { SoundFX.click(); } catch(e) {}
 
-    const resetData = StorageService.resetTeacherHomeroom(teacherId, mode);
-    setClassData(resetData);
-    setShowResetModal(false);
+    try {
+      const resetData = StorageService.resetTeacherHomeroom(teacherId, mode, classData);
+      setClassData(resetData);
+      setShowResetModal(false);
+      isDataLoadedRef.current = true;
 
-    if (mode === 'points_zero') {
-      try { SoundFX.fanfare(); } catch(e) {}
-      try { confetti({ particleCount: 90, spread: 80, origin: { y: 0.6 } }); } catch(e) {}
+      if (mode === 'points_zero') {
+        try { SoundFX.fanfare(); } catch(e) {}
+        try { confetti({ particleCount: 90, spread: 80, origin: { y: 0.6 } }); } catch(e) {}
+        setStatusMsg({
+          type: 'success',
+          text: '🌟 Đã reset điểm thi đua tháng mới! Tất cả học sinh đã về 0 điểm và làm mới Bảng Tuyên Dương!'
+        });
+      } else if (mode === 'points_100') {
+        try { SoundFX.correct(); } catch(e) {}
+        try { confetti({ particleCount: 80, spread: 70 }); } catch(e) {}
+        setStatusMsg({
+          type: 'success',
+          text: `💯 Đã reset điểm nề nếp của tất cả ${(resetData?.students || []).length} học sinh về đúng 100 điểm chuẩn!`
+        });
+      } else if (mode === 'clear') {
+        setStatusMsg({
+          type: 'success',
+          text: '🧹 Đã xóa sạch danh sách học sinh (Lớp trống 0 học sinh)!'
+        });
+      } else {
+        setStatusMsg({
+          type: 'success',
+          text: '🔄 Đã khôi phục danh sách học sinh mẫu ban đầu!'
+        });
+      }
+    } catch (err) {
+      setShowResetModal(false);
       setStatusMsg({
-        type: 'success',
-        text: '🌟 Đã reset điểm thi đua tháng mới! Tất cả học sinh đã về 0 điểm và làm mới Bảng Tuyên Dương!'
-      });
-    } else if (mode === 'points_100') {
-      try { SoundFX.correct(); } catch(e) {}
-      setStatusMsg({
-        type: 'success',
-        text: '💯 Đã reset điểm nề nếp của tất cả học sinh về 100 điểm chuẩn!'
-      });
-    } else if (mode === 'clear') {
-      setStatusMsg({
-        type: 'success',
-        text: '🧹 Đã xóa sạch danh sách học sinh (Lớp trống 0 học sinh)!'
-      });
-    } else {
-      setStatusMsg({
-        type: 'success',
-        text: '🔄 Đã khôi phục danh sách học sinh mẫu ban đầu!'
+        type: 'error',
+        text: '❌ Lỗi khi reset dữ liệu lớp: ' + (err?.message || 'Vui lòng thử lại')
       });
     }
 
-    setTimeout(() => setStatusMsg({ type: '', text: '' }), 4000);
+    setTimeout(() => setStatusMsg({ type: '', text: '' }), 4500);
   };
 
   // Background Image Upload with Auto-Compression
@@ -946,6 +976,7 @@ export function HomeroomManager({ currentUser, readOnlyAdminClass = null, onChec
                   violationDeduction: classData.pointRules?.violationDeduction || 5,
                   topHonorsCount: classData.pointRules?.topHonorsCount || 3
                 });
+                setResetRecordsOnRulesSave(false);
                 setShowPointRulesModal(true);
               }}
               style={{ fontWeight: 800, borderRadius: '14px', padding: '10px 16px', background: 'rgba(167, 139, 250, 0.2)', border: '1.5px solid #a78bfa', color: '#c4b5fd' }}
@@ -1981,6 +2012,7 @@ export function HomeroomManager({ currentUser, readOnlyAdminClass = null, onChec
         isOpen={isModalOpen}
         onClose={() => { setIsModalOpen(false); setEditingStudent(null); }}
         student={editingStudent}
+        pointRules={pointRules}
         onSave={handleSaveStudent}
         onDelete={handleDeleteStudent}
       />
@@ -2119,6 +2151,15 @@ export function HomeroomManager({ currentUser, readOnlyAdminClass = null, onChec
                 <span style={{ fontSize: '0.78rem', color: '#38bdf8', marginTop: '6px', display: 'block', fontWeight: 700 }}>
                   💡 Khi bấm "Áp Dụng Cho Cả Lớp", hệ thống sẽ đồng bộ mức điểm khởi điểm này ({tempRules.basePoints}đ) cho tất cả học sinh trong lớp.
                 </span>
+                <label style={{ display: 'flex', alignItems: 'center', gap: '8px', marginTop: '10px', cursor: 'pointer', fontSize: '0.82rem', color: '#fde047', fontWeight: 700 }}>
+                  <input
+                    type="checkbox"
+                    checked={resetRecordsOnRulesSave}
+                    onChange={(e) => setResetRecordsOnRulesSave(e.target.checked)}
+                    style={{ width: '16px', height: '16px', accentColor: '#10b981', cursor: 'pointer' }}
+                  />
+                  Đồng thời xóa lịch sử vi phạm / khen thưởng cũ để cả lớp về đúng {tempRules.basePoints}đ
+                </label>
               </div>
 
               <div>
@@ -2167,6 +2208,92 @@ export function HomeroomManager({ currentUser, readOnlyAdminClass = null, onChec
                 </button>
               </div>
             </form>
+          </div>
+        </div>
+      )}
+
+      {/* APPLY 100 POINTS CONFIRM MODAL */}
+      {showApply100Modal && (
+        <div style={{
+          position: 'fixed',
+          inset: 0,
+          background: 'rgba(0, 0, 0, 0.85)',
+          backdropFilter: 'blur(10px)',
+          zIndex: 2100,
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          padding: '20px'
+        }}>
+          <div className="glass-modal" style={{ width: '100%', maxWidth: '540px', padding: '28px', borderRadius: '24px', border: '1.5px solid rgba(16, 185, 129, 0.4)' }}>
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '14px' }}>
+              <h3 style={{ fontSize: '1.25rem', fontWeight: 900, color: '#6ee7b7', display: 'flex', alignItems: 'center', gap: '8px', margin: 0 }}>
+                💯 Cài Lại 100 Điểm Cho Cả Lớp
+              </h3>
+              <button
+                onClick={() => setShowApply100Modal(false)}
+                style={{ background: 'transparent', border: 'none', color: '#94a3b8', cursor: 'pointer', padding: '4px' }}
+              >
+                <X size={20} />
+              </button>
+            </div>
+
+            <p style={{ fontSize: '0.9rem', color: '#cbd5e1', marginBottom: '18px', lineHeight: 1.5 }}>
+              Chọn cách cài đặt lại 100 điểm nề nếp cho tất cả <strong style={{ color: '#ffffff' }}>{(classData.students || []).length}</strong> học sinh trong lớp:
+            </p>
+
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', marginBottom: '18px' }}>
+              <button
+                onClick={() => executeApply100Points(true)}
+                style={{
+                  textAlign: 'left',
+                  padding: '14px 18px',
+                  borderRadius: '14px',
+                  background: 'linear-gradient(135deg, #059669 0%, #047857 100%)',
+                  border: '1.5px solid #34d399',
+                  color: '#ffffff',
+                  cursor: 'pointer',
+                  boxShadow: '0 4px 14px rgba(5, 150, 105, 0.35)'
+                }}
+              >
+                <div style={{ fontWeight: 900, fontSize: '0.96rem' }}>
+                  ✅ Đặt lại đúng 100đ cho cả lớp (Khuyên dùng)
+                </div>
+                <div style={{ fontSize: '0.8rem', opacity: 0.92, marginTop: '4px' }}>
+                  Tất cả học sinh về đúng 100 điểm và làm mới các lượt vi phạm / khen thưởng cũ.
+                </div>
+              </button>
+
+              <button
+                onClick={() => executeApply100Points(false)}
+                style={{
+                  textAlign: 'left',
+                  padding: '14px 18px',
+                  borderRadius: '14px',
+                  background: 'rgba(14, 165, 233, 0.14)',
+                  border: '1.5px solid #0ea5e9',
+                  color: '#e0f2fe',
+                  cursor: 'pointer'
+                }}
+              >
+                <div style={{ fontWeight: 900, fontSize: '0.94rem', color: '#38bdf8' }}>
+                  🔄 Chỉ đổi điểm gốc về 100đ (Giữ lịch sử)
+                </div>
+                <div style={{ fontSize: '0.8rem', color: '#cbd5e1', marginTop: '4px' }}>
+                  Giữ nguyên các mục vi phạm & khen thưởng đã ghi, chỉ chuyển điểm gốc từ 0đ sang 100đ.
+                </div>
+              </button>
+            </div>
+
+            <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
+              <button
+                className="btn btn-secondary btn-sm"
+                onClick={() => setShowApply100Modal(false)}
+                style={{ fontWeight: 800, borderRadius: '10px', padding: '7px 18px' }}
+              >
+                Hủy Bỏ
+              </button>
+            </div>
           </div>
         </div>
       )}

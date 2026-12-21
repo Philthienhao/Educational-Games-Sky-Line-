@@ -2030,7 +2030,7 @@ export const StorageService = {
             if (localH && localH.isCustomized && Array.isArray(localH.students)) {
               const cloudTime = new Date(cloudHomeroom.updatedAt || cloudHomeroom.createdAt || 0).getTime();
               const localTime = new Date(localH.updatedAt || localH.createdAt || 0).getTime();
-              if (localTime > cloudTime && localH.students.length > cloudHomeroom.students.length) {
+              if (localTime > cloudTime) {
                 shouldApplyCloud = false;
               }
             }
@@ -3763,7 +3763,7 @@ export const StorageService = {
     return updatedClassData;
   },
 
-  resetTeacherHomeroom: (userId, mode = 'sample') => {
+  resetTeacherHomeroom: (userId, mode = 'sample', currentClassOverride = null) => {
     StorageService.init();
     const effectiveId = userId || StorageService.getCurrentUser()?.id || 'user_admin';
     const key = `gvd_homeroom_${effectiveId}`;
@@ -3774,26 +3774,29 @@ export const StorageService = {
         schoolYear: '2026 - 2027',
         classBgImage: '',
         classPhoto: '',
-        students: []
+        students: [],
+        updatedAt: new Date().toISOString()
       };
-      localStorage.setItem(key, JSON.stringify(emptyClass));
-      IDBStorageService.setItem(key, emptyClass).catch(() => {});
-      CloudStorageService.saveUserPrivateCloudData(effectiveId, 'homeroom', emptyClass).catch(() => {});
-      return emptyClass;
+      return StorageService.saveTeacherHomeroom(effectiveId, emptyClass);
     }
 
-    if (mode === 'points_zero' || mode === 'points_100') {
-      const currentClass = StorageService.getTeacherHomeroom(effectiveId);
+    if (mode === 'points_zero' || mode === 'points_100' || mode === 'points_100_keep_records') {
+      const currentClass = (currentClassOverride && typeof currentClassOverride === 'object' && Array.isArray(currentClassOverride.students))
+        ? currentClassOverride
+        : StorageService.getTeacherHomeroom(effectiveId);
       const targetBasePoints = mode === 'points_zero' ? 0 : 100;
+      const keepRecords = mode === 'points_100_keep_records';
       const updatedStudents = (currentClass?.students || []).map(st => ({
         ...st,
         basePoints: targetBasePoints,
         points: targetBasePoints,
-        rewards: [],
-        violations: []
+        rewards: keepRecords ? (st.rewards || []) : [],
+        violations: keepRecords ? (st.violations || []) : []
       }));
       const updatedClass = {
-        ...currentClass,
+        ...(currentClass || {}),
+        className: currentClass?.className || 'Lớp Chủ Nhiệm',
+        schoolYear: currentClass?.schoolYear || '2026 - 2027',
         pointRules: {
           ...(currentClass?.pointRules || { rewardBonus: 10, violationDeduction: 5, topHonorsCount: 3 }),
           basePoints: targetBasePoints
@@ -3802,13 +3805,10 @@ export const StorageService = {
         isCustomized: true,
         updatedAt: new Date().toISOString()
       };
-      localStorage.setItem(key, JSON.stringify(updatedClass));
-      IDBStorageService.setItem(key, updatedClass).catch(() => {});
-      CloudStorageService.saveUserPrivateCloudData(effectiveId, 'homeroom', updatedClass).catch(() => {});
-      return updatedClass;
+      return StorageService.saveTeacherHomeroom(effectiveId, updatedClass);
     }
 
-    localStorage.removeItem(key);
+    try { localStorage.removeItem(key); } catch (e) {}
     return StorageService.getTeacherHomeroom(userId);
   },
 

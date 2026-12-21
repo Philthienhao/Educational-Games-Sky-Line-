@@ -4,7 +4,7 @@ import { SoundFX } from '../utils/sound';
 import { compressImage } from '../utils/imageCompressor';
 import { AvatarStorageService } from '../services/avatarStorage';
 
-export function StudentDetailModal({ isOpen, onClose, student, onSave, onDelete }) {
+export function StudentDetailModal({ isOpen, onClose, student, pointRules, onSave, onDelete }) {
   if (!isOpen || !student) return null;
 
   // Clean up any body lock class on unmount
@@ -208,7 +208,23 @@ export function StudentDetailModal({ isOpen, onClose, student, onSave, onDelete 
                 </span>
 
                 <span className="badge" style={{ background: 'rgba(16, 185, 129, 0.25)', color: '#6ee7b7', border: '1px solid #10b981', fontWeight: 900, fontSize: '0.75rem' }}>
-                  💯 Điểm Nề Nếp: {Math.max(0, (typeof formData.basePoints === 'number' && formData.basePoints > 0 ? formData.basePoints : 100) + (formData.rewards || []).reduce((sum, r) => sum + (typeof r.points === 'number' ? r.points : 10), 0) - (formData.violations || []).reduce((sum, v) => sum + (typeof v.points === 'number' ? v.points : 5), 0))}đ
+                  💯 Điểm Nề Nếp: {(() => {
+                    const parseNum = (val, fallback) => {
+                      if (val === '' || val === null || val === undefined) return fallback;
+                      const n = Number(val);
+                      return Number.isFinite(n) ? n : fallback;
+                    };
+                    const ruleBase = parseNum(pointRules?.basePoints, 100);
+                    let base = parseNum(formData.basePoints, ruleBase);
+                    if (base === 0 && ruleBase === 100 && (!formData.violations || formData.violations.length === 0) && (!formData.rewards || formData.rewards.length === 0)) {
+                      base = 100;
+                    }
+                    const rewardBonus = parseNum(pointRules?.rewardBonus, 10);
+                    const violationDeduction = parseNum(pointRules?.violationDeduction, 5);
+                    const rPts = (formData.rewards || []).reduce((sum, r) => sum + parseNum(r?.points, rewardBonus), 0);
+                    const vPts = (formData.violations || []).reduce((sum, v) => sum + parseNum(v?.points, violationDeduction), 0);
+                    return Math.max(0, base + rPts - vPts);
+                  })()}đ
                 </span>
 
                 {isOverTwoViolations && (
