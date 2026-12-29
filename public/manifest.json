@@ -3,14 +3,19 @@
   "name": "ĐỒ NGHỀ DẠY HỌC - Thầy Hảo Địa Lí",
   "icons": [
     {
-      "src": "/assets/skyline_logo.png",
+      "src": "/favicon-32x32.png",
       "type": "image/png",
-      "sizes": "192x192"
+      "sizes": "32x32"
     },
     {
-      "src": "/assets/mascot_skyline.png",
+      "src": "/apple-touch-icon.png",
       "type": "image/png",
-      "sizes": "512x512"
+      "sizes": "180x180"
+    },
+    {
+      "src": "/favicon.png",
+      "type": "image/png",
+      "sizes": "192x192"
     }
   ],
   "start_url": "/",
