@@ -370,12 +370,7 @@ export default function StudentPickerManager({ currentUser, onPlay, onCustomize,
           </span>
         </div>
 
-        <div style={{
-          display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))',
-          gap: '24px',
-          width: '100%'
-        }}>
+        <div className="game-cards-grid">
           {studentPickerGames.map(game => (
             <GameCard 
               key={game.id}

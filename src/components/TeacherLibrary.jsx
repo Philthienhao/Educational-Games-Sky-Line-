@@ -116,7 +116,7 @@ export function TeacherLibrary({
   const filteredGames = useMemo(() => {
     const term = (searchTerm || '').toLowerCase().normalize('NFC').trim();
 
-    return allGamesList.filter(g => {
+    const filtered = allGamesList.filter(g => {
       const isPicker = Boolean(
         g.isStudentPicker || 
         g.category === 'Gọi tên và chia nhóm' || 
@@ -409,12 +409,13 @@ export function TeacherLibrary({
 
       {/* Saved Games Grid - Arranged Horizontally Left to Right */}
       {filteredGames.length > 0 ? (
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: '24px', width: '100%' }}>
+        <div className="game-cards-grid">
           {filteredGames.map(game => (
             <GameCard 
               key={game.id}
               game={game}
               isSavedGame={true}
+              currentUser={currentUser}
               onPlay={onPlayGame}
               onCustomize={onEditGame}
               onDelete={onDeleteGame}

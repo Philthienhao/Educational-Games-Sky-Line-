@@ -424,7 +424,10 @@ export function App() {
     return StorageService.getTeacherSavedGames(user?.id);
   });
   const [searchTerm, setSearchTerm] = useState('');
-  const [selectedCategory, setSelectedCategory] = useState('Tất cả');
+  const [selectedCategory, setSelectedCategory] = useState('all');
+  const [sortBy, setSortBy] = useState('alpha'); // 'alpha' | 'popular' | 'camera'
+  const [globalTheme, setGlobalTheme] = useState(() => StorageService.getGameTheme());
+  const [themeVersion, setThemeVersion] = useState(0);
   const [isMobileOpen, setIsMobileOpen] = useState(false);
   const [isMobileAccountOpen, setIsMobileAccountOpen] = useState(false);
 
@@ -744,72 +747,118 @@ export function App() {
     setIsRoleSwitcherOpen(false);
   };
 
-  // Filter Categories by Game Themes & Formats
-  const categories = useMemo(() => [
-    'Tất cả',
-    'Chủ đề 20/10',
-    'Đối kháng Đội nhóm',
-    'Trắc nghiệm kịch tính',
-    'Gọi tên và chia nhóm',
-    'Bất ngờ & May mắn',
-    'Khám phá bức ảnh',
-    'Tư duy từ ngữ',
-    'Ghi nhớ & Ghép cặp',
-    'Hành động & Phản xạ',
-    'Thử thách phiêu lưu',
-    'Khám phá 3D'
-  ], []);
+  const handleGlobalThemeChange = useCallback((newTheme) => {
+    setGlobalTheme(newTheme);
+    StorageService.setGameTheme(newTheme, null, true);
+    setThemeVersion(v => v + 1);
+  }, []);
 
-  const filteredBaseGames = useMemo(() => {
+  const isPickerBaseGame = useCallback((game) => Boolean(
+    game?.isStudentPicker ||
+    game?.category === 'Gọi tên và chia nhóm' ||
+    game?.category === 'Kho game gọi tên học sinh' ||
+    ['duck-race', 'turtle-race', 'marble-race', 'claw-machine', 'student-group-divider', 'astronaut-explorer', 'magic-hat', 'magic-grimoire'].includes(game?.engineType)
+  ), []);
+
+  const getGameGroupKey = useCallback((game) => {
+    if (!game) return 'other';
+    if (isPickerBaseGame(game)) return 'picker';
+    const cat = game.category || '';
+    const eng = game.engineType || '';
+    if (cat === 'Đối kháng Đội nhóm') return 'team';
+    if (cat === 'Tương tác AI Camera') return 'camera';
+    if (cat === 'Khám phá 3D') return '3d';
+    if (['Trắc nghiệm kịch tính', 'Bất ngờ & May mắn', 'Hành động & Phản xạ'].includes(cat)) return 'quiz';
+    if (
+      ['Thử thách phiêu lưu', 'Khám phá bức ảnh', 'Chủ đề 20/10'].includes(cat) ||
+      eng === 'heart-reveal-2010' ||
+      String(game.id).includes('2010')
+    ) return 'adventure';
+    if (['Ghi nhớ & Ghép cặp', 'Tư duy từ ngữ', 'Tư duy ngữ pháp', 'Ôn tập Từ vựng', 'Kéo thả thứ tự'].includes(cat)) return 'words';
+    return 'quiz';
+  }, [isPickerBaseGame]);
+
+  const validBaseGames = useMemo(() => {
     return (baseGames || []).filter(game => {
       if (!game || typeof game !== 'object') return false;
       if (game.engineType === 'classroom-timer' || game.id === 'classroom-timer-game') return false;
+      return true;
+    });
+  }, [baseGames]);
 
-      const isPickerGame = game.isStudentPicker || 
-                           game.category === 'Gọi tên và chia nhóm' || 
-                           game.category === 'Kho game gọi tên học sinh' || 
-                           ['duck-race', 'turtle-race', 'marble-race', 'claw-machine', 'student-group-divider', 'astronaut-explorer', 'magic-hat', 'magic-grimoire'].includes(game.engineType);
+  const pickerHubGames = useMemo(() => {
+    return StorageService.sortGamesAlphabetically(validBaseGames.filter(isPickerBaseGame));
+  }, [validBaseGames, isPickerBaseGame]);
 
-      const isToolGame = game.isClassroomTool || 
-                         game.category === 'Công cụ Lớp học' || 
-                         game.engineType === 'classroom-timer' || 
-                         game.id === 'classroom-timer-game';
+  const categoryOptions = useMemo(() => {
+    const counts = {
+      all: validBaseGames.length,
+      team: 0,
+      picker: 0,
+      camera: 0,
+      quiz: 0,
+      adventure: 0,
+      words: 0,
+      '3d': 0
+    };
+    validBaseGames.forEach(g => {
+      const key = getGameGroupKey(g);
+      if (counts[key] !== undefined) counts[key]++;
+    });
+    return [
+      { id: 'all', label: 'Tất cả', count: counts.all },
+      { id: 'team', label: 'Thi đấu Đội nhóm', count: counts.team },
+      { id: 'picker', label: 'Gọi tên & Chia nhóm', count: counts.picker },
+      { id: 'camera', label: 'Tương tác Camera AI', count: counts.camera },
+      { id: 'quiz', label: 'Trắc nghiệm & Bất ngờ', count: counts.quiz },
+      { id: 'adventure', label: 'Khám phá & Phiêu lưu', count: counts.adventure },
+      { id: 'words', label: 'Từ vựng & Ghi nhớ', count: counts.words },
+      { id: '3d', label: 'Mô phỏng 3D', count: counts['3d'] }
+    ];
+  }, [validBaseGames, getGameGroupKey]);
 
-      // Filter out tool games if user selected a specific non-tool category
-      if (isToolGame && selectedCategory !== 'Tất cả' && selectedCategory !== 'Công cụ Lớp học') {
+  const showPickerHubInCatalog = selectedCategory === 'all' && !(searchTerm || '').trim() && sortBy !== 'camera' && pickerHubGames.length > 0;
+
+  const filteredBaseGames = useMemo(() => {
+    const sTerm = (searchTerm || '').trim().toLowerCase();
+
+    let filtered = validBaseGames.filter(game => {
+      if (showPickerHubInCatalog && isPickerBaseGame(game)) return false;
+
+      if (selectedCategory !== 'all' && getGameGroupKey(game) !== selectedCategory) {
         return false;
       }
 
-      // Filter out picker games if user selected a specific non-picker category
-      if (isPickerGame && selectedCategory !== 'Tất cả' && selectedCategory !== 'Gọi tên và chia nhóm' && selectedCategory !== 'Kho game gọi tên học sinh') {
+      if (sortBy === 'camera' && getGameGroupKey(game) !== 'camera' && game.engineType !== 'magic-grimoire') {
         return false;
       }
 
-      const gCategory = game.category || '';
-      const gSubject = game.subject || '';
-      const is2010Game = game.engineType === 'heart-reveal-2010' || 
-                         gCategory === 'Chủ đề 20/10' || 
-                         String(game.id).includes('2010') ||
-                         String(game.title || '').includes('20/10');
+      if (!sTerm) return true;
 
-      const matchesCategory = selectedCategory === 'Tất cả' || 
-                              (selectedCategory === 'Chủ đề 20/10' && is2010Game) ||
-                              gCategory === selectedCategory || 
-                              gSubject === selectedCategory;
-
-      const sTerm = (searchTerm || '').trim().toLowerCase();
       const gTitle = String(game.title || game.name || game.lessonTitle || '').toLowerCase();
       const gDesc = String(game.description || '').toLowerCase();
+      const gCat = String(game.category || '').toLowerCase();
       const gTags = Array.isArray(game.tags) ? game.tags : [];
 
-      const matchesSearch = !sTerm || 
-                            gTitle.includes(sTerm) || 
-                            gDesc.includes(sTerm) ||
-                            gTags.some(t => String(t || '').toLowerCase().includes(sTerm));
-      return matchesCategory && matchesSearch;
+      return (
+        gTitle.includes(sTerm) ||
+        gDesc.includes(sTerm) ||
+        gCat.includes(sTerm) ||
+        gTags.some(t => String(t || '').toLowerCase().includes(sTerm))
+      );
     });
+
+    if (sortBy === 'popular') {
+      filtered = [...filtered].sort((a, b) => {
+        const pA = typeof a?.playsCount === 'number' && a.playsCount >= 100 ? a.playsCount : (StorageService.getRealisticPlayCount ? StorageService.getRealisticPlayCount(a) : 128);
+        const pB = typeof b?.playsCount === 'number' && b.playsCount >= 100 ? b.playsCount : (StorageService.getRealisticPlayCount ? StorageService.getRealisticPlayCount(b) : 128);
+        return pB - pA;
+      });
+      return filtered;
+    }
+
     return StorageService.sortGamesAlphabetically(filtered);
-  }, [baseGames, selectedCategory, searchTerm]);
+  }, [validBaseGames, selectedCategory, searchTerm, sortBy, showPickerHubInCatalog, isPickerBaseGame, getGameGroupKey]);
 
   // Direct Student Live Group Battle, Homework Mode or Marble Race Join (Bypasses Teacher Login completely)
   const liveRoomPin = useMemo(() => parseLiveBattleParams(), []);
@@ -888,11 +937,11 @@ export function App() {
               <GraduationCap size={22} color="#ffffff" />
             </div>
             <div>
-              <div style={{ fontSize: '0.9rem', fontWeight: 900, color: '#ffffff', lineHeight: 1.2 }}>
+              <div style={{ fontSize: '0.9rem', fontWeight: 900, color: '#0f172a', lineHeight: 1.2 }}>
                 ĐỒ NGHỀ DẠY HỌC
               </div>
-              <div style={{ fontSize: '0.68rem', color: '#fde047', fontWeight: 800 }}>
-                made by Thầy Hảo Địa Lí
+              <div style={{ fontSize: '0.68rem', color: '#0d9488', fontWeight: 700 }}>
+                Tác giả & Quản trị: Thầy Hảo
               </div>
             </div>
           </div>
@@ -944,95 +993,186 @@ export function App() {
         
         {/* View 1: Kho Game Giáo Dục (Store Catalog) */}
         {activeTab === 'catalog' && (
-          <div style={{ width: '100%' }}>
-            
-            {/* Ultra-Modern Hero AI Hub Banner (Option 2) */}
+          <div className="catalog-container">
+            {/* Clean Vietnamese Hero Hub */}
             <div className="hero-ai-hub">
-              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '20px' }}>
-                <div>
-                  <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '6px 14px', borderRadius: '20px', background: 'linear-gradient(135deg, #0d9488 0%, #0284c7 100%)', color: '#ffffff', fontWeight: 800, fontSize: '0.78rem', marginBottom: '12px', boxShadow: '0 4px 14px rgba(13, 148, 136, 0.25)' }}>
-                    <Sparkles size={16} color="#fbbf24" /> AI EDUCATIONAL WORKSPACE
+              <div className="hero-hub-row">
+                <div className="hero-hub-text">
+                  <div className="hero-hub-badge">
+                    <Sparkles size={14} color="#fbbf24" /> Nền tảng trò chơi & học liệu giáo dục
                   </div>
-                  <h1 style={{ fontSize: '1.9rem', fontWeight: 900, color: '#0f172a', lineHeight: 1.25 }}>
-                    Chào mừng <span style={{ background: 'linear-gradient(135deg, #0d9488 0%, #0284c7 100%)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>{currentUser?.name || 'Thầy/Cô'}</span> trở lại! 👋
+                  <h1 className="hero-hub-title">
+                    Chào mừng <span>{currentUser?.name || 'Thầy/Cô'}</span>!
                   </h1>
-                  <p style={{ fontSize: '0.95rem', color: '#475569', marginTop: '6px', maxWidth: '640px', fontWeight: 600 }}>
-                    Hệ thống cung cấp kho game giáo dục 3D tương tác, tự động hóa tạo bài tập/bài giảng kết hợp công nghệ AI đỉnh cao.
+                  <p className="hero-hub-desc">
+                    Chọn trò chơi phù hợp cho tiết học, dùng ngay câu hỏi mẫu hoặc tải file Excel / tạo câu hỏi bằng AI chỉ trong vài giây.
                   </p>
+
+                  {savedGames.length === 0 && (
+                    <div className="hero-steps-row">
+                      <span className="hero-step-chip"><strong>1.</strong> Chọn trò chơi</span>
+                      <span className="hero-step-arrow">→</span>
+                      <span className="hero-step-chip"><strong>2.</strong> Dùng mẫu hoặc tải Excel</span>
+                      <span className="hero-step-arrow">→</span>
+                      <span className="hero-step-chip"><strong>3.</strong> Trình chiếu ngay</span>
+                    </div>
+                  )}
                 </div>
 
-                {/* AI Quick Hub Action Cards */}
-                <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap' }}>
-                  <button 
-                    onClick={() => setActiveTab('my-games')}
-                    style={{
-                      background: 'linear-gradient(135deg, #10b981 0%, #059669 100%)',
-                      color: '#ffffff',
-                      border: 'none',
-                      padding: '12px 20px',
-                      borderRadius: '16px',
-                      fontWeight: 800,
-                      fontSize: '0.88rem',
-                      display: 'flex',
-                      alignItems: 'center',
-                      gap: '8px',
-                      cursor: 'pointer',
-                      boxShadow: '0 6px 18px rgba(16, 185, 129, 0.3)',
-                      transition: 'all 0.25s ease'
-                    }}
+                {/* Practical Quick Actions */}
+                <div className="hero-hub-actions">
+                  <button
+                    type="button"
+                    onClick={() => setActiveTab('call-student')}
+                    className="btn btn-secondary hero-action-btn"
                   >
-                    <BookmarkCheck size={18} /> Kho Game Của Tôi ({savedGames.length})
+                    <UserCheck size={17} color="#0284c7" />
+                    <span>Gọi tên nhanh</span>
                   </button>
+
+                  {savedGames.length === 0 ? (
+                    <button
+                      type="button"
+                      onClick={() => setIsAIGeneratorOpen(true)}
+                      className="btn btn-primary hero-action-btn"
+                    >
+                      <Sparkles size={17} />
+                      <span>Tạo câu hỏi AI</span>
+                    </button>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={() => setActiveTab('my-games')}
+                      className="btn btn-primary hero-action-btn"
+                    >
+                      <BookmarkCheck size={17} />
+                      <span>Game của tôi ({savedGames.length})</span>
+                    </button>
+                  )}
                 </div>
               </div>
             </div>
 
-            {/* Search Bar & Category Filter Bar */}
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '16px', marginBottom: '24px' }}>
-              <div style={{ display: 'flex', gap: '16px', flexWrap: 'wrap' }}>
-                
-                {/* Search Box */}
-                <div style={{ flex: 1, minWidth: '280px', position: 'relative' }}>
-                  <Search size={20} style={{ position: 'absolute', left: '16px', top: '50%', transform: 'translateY(-50%)', color: '#0d9488', zIndex: 2 }} />
-                  <input 
+            {/* Unified Search + Theme + Sort Toolbar */}
+            <div className="catalog-toolbar-wrap">
+              <div className="catalog-toolbar-row">
+                <div className="catalog-search-box">
+                  <Search size={18} className="catalog-search-icon" />
+                  <input
                     type="text"
-                    className="input-field"
-                    placeholder="Tìm kiếm trò chơi giáo dục (ví dụ: Nghiêng đầu, Kéo co, Rồng lửa, Lật hình)..."
+                    className="input-field catalog-search-input"
+                    placeholder="Tìm nhanh trò chơi (VD: Kéo co, Nghiêng đầu, Đua vịt, Ô chữ)..."
                     value={searchTerm}
                     onChange={(e) => setSearchTerm(e.target.value)}
-                    style={{ paddingLeft: '48px', height: '48px', fontSize: '1rem', background: '#ffffff', color: '#0f172a', fontWeight: '800' }}
                   />
+                  {searchTerm && (
+                    <button
+                      type="button"
+                      className="catalog-search-clear"
+                      onClick={() => setSearchTerm('')}
+                      title="Xóa từ khóa tìm kiếm"
+                      aria-label="Xóa từ khóa"
+                    >
+                      ✕
+                    </button>
+                  )}
                 </div>
 
+                <div className="catalog-selects-group">
+                  <label className="catalog-select-wrap" title="Áp dụng chủ đề giao diện cho toàn bộ trò chơi">
+                    <select
+                      value={globalTheme}
+                      onChange={(e) => handleGlobalThemeChange(e.target.value)}
+                      className={`catalog-select ${globalTheme !== 'default' ? `theme-${globalTheme}` : ''}`}
+                      aria-label="Chọn giao diện trò chơi"
+                    >
+                      <option value="default">🎨 Giao diện: Mặc định</option>
+                      <option value="noel">🎄 Giao diện: Noel</option>
+                      <option value="tet">🧧 Giao diện: Tết</option>
+                    </select>
+                  </label>
+
+                  <label className="catalog-select-wrap" title="Sắp xếp danh sách trò chơi">
+                    <select
+                      value={sortBy}
+                      onChange={(e) => setSortBy(e.target.value)}
+                      className="catalog-select"
+                      aria-label="Sắp xếp trò chơi"
+                    >
+                      <option value="alpha">Tên: A → Z</option>
+                      <option value="popular">Phổ biến nhất</option>
+                      <option value="camera">Chỉ game Camera AI</option>
+                    </select>
+                  </label>
+                </div>
               </div>
 
-              {/* Category Pills Bar - Spreads Horizontally Across Page */}
-              <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', paddingBottom: '8px' }}>
-                {categories.map(cat => (
+              {/* 8 Clear Category Pills with Live Counts */}
+              <div className="catalog-pills-bar">
+                {categoryOptions.map(cat => (
                   <button
-                    key={cat}
-                    onClick={() => setSelectedCategory(cat)}
-                    className={`btn ${selectedCategory === cat ? 'btn-primary' : 'btn-secondary'}`}
-                    style={{ padding: '8px 18px', fontSize: '0.88rem', borderRadius: '20px' }}
+                    key={cat.id}
+                    type="button"
+                    onClick={() => {
+                      setSelectedCategory(cat.id);
+                      if (sortBy === 'camera' && cat.id !== 'camera') {
+                        setSortBy('alpha');
+                      }
+                    }}
+                    className={`catalog-pill ${selectedCategory === cat.id ? 'active' : ''}`}
                   >
-                    {cat}
+                    <span>{cat.label}</span>
+                    <span className="catalog-pill-count">{cat.count}</span>
                   </button>
                 ))}
               </div>
             </div>
 
-            {/* Game Cards Grid - Arranged Horizontally From Left to Right */}
-            <div style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))',
-              gap: '24px',
-              width: '100%'
-            }}>
+            {/* Compact Student Picker Hub Card */}
+            {showPickerHubInCatalog && (
+              <div className="picker-hub-card">
+                <div className="picker-hub-header">
+                  <div>
+                    <h2 className="picker-hub-title">
+                      🎯 Bộ công cụ Gọi tên & Chia nhóm ({pickerHubGames.length} trò chơi)
+                    </h2>
+                    <p className="picker-hub-subtitle">
+                      Bấm trực tiếp một trò bên dưới để mở ngay với danh sách lớp chủ nhiệm hoặc danh sách mẫu.
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    className="btn btn-secondary btn-sm picker-hub-all-btn"
+                    onClick={() => setActiveTab('call-student')}
+                  >
+                    Mở tất cả & Quay nhanh →
+                  </button>
+                </div>
+                <div className="picker-hub-chips">
+                  {pickerHubGames.map(pg => (
+                    <button
+                      key={pg.id}
+                      type="button"
+                      className="picker-hub-chip"
+                      onClick={() => handlePlayBaseGame(pg)}
+                      title={pg.description}
+                    >
+                      <span className="picker-hub-chip-icon">{pg.icon || '🎲'}</span>
+                      <span>{String(pg.title || '').split('—')[0].trim()}</span>
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {/* Game Cards Grid */}
+            <div className="game-cards-grid">
               {filteredBaseGames.map(game => (
-                <GameCard 
+                <GameCard
                   key={game.id}
                   game={game}
                   currentUser={currentUser}
+                  themeVersion={themeVersion}
                   onPlay={handlePlayBaseGame}
                   onCustomize={handleCustomizeBaseGame}
                   onDelete={handleDeleteBaseGame}
@@ -1043,17 +1183,28 @@ export function App() {
             </div>
 
             {filteredBaseGames.length === 0 && (
-              <div style={{ textAlign: 'center', padding: '60px 20px', color: 'var(--text-muted)' }}>
-                <Sparkles size={48} style={{ opacity: 0.5, marginBottom: '12px' }} />
+              <div className="catalog-empty-state">
+                <Sparkles size={40} color="#0d9488" style={{ opacity: 0.65, marginBottom: '10px' }} />
                 <h3>Không tìm thấy trò chơi nào phù hợp</h3>
-                <p>Thử tìm kiếm với từ khóa khác hoặc chuyển danh mục.</p>
+                <p>Thử từ khóa khác hoặc bấm xóa bộ lọc để xem lại toàn bộ kho game.</p>
+                <button
+                  type="button"
+                  className="btn btn-primary btn-sm"
+                  style={{ marginTop: '12px' }}
+                  onClick={() => {
+                    setSearchTerm('');
+                    setSelectedCategory('all');
+                    setSortBy('alpha');
+                  }}
+                >
+                  Xem tất cả {validBaseGames.length} trò chơi
+                </button>
               </div>
             )}
-
           </div>
         )}
 
-        <TabViewErrorBoundary onResetTab={() => setActiveTab('library')}>
+        <TabViewErrorBoundary onResetTab={() => setActiveTab('catalog')}>
           <React.Suspense fallback={<ViewLoadingFallback />}>
           {/* View 2: Gọi Tên Học Sinh (Student Picker System - Each mode has 1 trial) */}
           {activeTab === 'call-student' && (
@@ -1207,8 +1358,13 @@ export function App() {
         </TabViewErrorBoundary>
 
         {/* Footer */}
-        <footer style={{ padding: '24px', textAlign: 'center', color: '#334155', fontSize: '0.92rem', fontWeight: 600, borderTop: '1.5px solid rgba(13, 148, 136, 0.2)', marginTop: '40px', background: 'rgba(255, 255, 255, 0.8)', borderRadius: '16px' }}>
-          <p style={{ margin: 0 }}>© 2026 <strong style={{ color: '#0f172a' }}>HỆ THỐNG HỖ TRỢ DẠY VÀ HỌC</strong> • Tác giả: <strong style={{ color: '#0d9488', fontWeight: 900 }}>Thầy Hảo Địa Lý</strong> | 📱 Zalo hỗ trợ: <a href="https://zalo.me/0387806954" target="_blank" rel="noopener noreferrer" style={{ color: '#0284c7', textDecoration: 'underline', fontWeight: 900 }}>0387806954</a></p>
+        <footer className="app-main-footer">
+          <p style={{ margin: 0 }}>
+            © 2026 <strong>HỆ THỐNG HỖ TRỢ DẠY VÀ HỌC</strong> • Tác giả & Quản trị: <strong style={{ color: '#0d9488' }}>Thầy Hảo</strong> | Zalo hỗ trợ:{' '}
+            <a href="https://zalo.me/0387806954" target="_blank" rel="noopener noreferrer" style={{ color: '#0284c7', textDecoration: 'underline', fontWeight: 800 }}>
+              0387806954
+            </a>
+          </p>
         </footer>
 
       </main>
@@ -1304,9 +1460,9 @@ export function App() {
         )}
       </React.Suspense>
 
-      {/* Mobile Bottom App Navigation Bar */}
+      {/* Mobile Bottom App Navigation Bar (5 thumb-friendly items) */}
       <div className="mobile-bottom-nav">
-        <button 
+        <button
           className={`mobile-nav-item ${activeTab === 'catalog' ? 'active' : ''}`}
           onClick={() => setActiveTab('catalog')}
         >
@@ -1314,7 +1470,7 @@ export function App() {
           <span>Kho Game</span>
         </button>
 
-        <button 
+        <button
           className={`mobile-nav-item ${activeTab === 'call-student' ? 'active' : ''}`}
           onClick={() => setActiveTab('call-student')}
         >
@@ -1322,23 +1478,15 @@ export function App() {
           <span>Gọi Tên</span>
         </button>
 
-        <button 
-          className={`mobile-nav-item ${activeTab === 'timer' ? 'active' : ''}`}
-          onClick={() => setActiveTab('timer')}
-        >
-          <Clock size={20} />
-          <span>Bấm Giờ</span>
-        </button>
-
-        <button 
+        <button
           className={`mobile-nav-item ${activeTab === 'my-games' ? 'active' : ''}`}
           onClick={() => setActiveTab('my-games')}
         >
           <BookmarkCheck size={20} />
-          <span>Game Của Tôi</span>
+          <span>Của Tôi</span>
         </button>
 
-        <button 
+        <button
           className={`mobile-nav-item ${activeTab === 'homeroom' ? 'active' : ''}`}
           onClick={() => setActiveTab('homeroom')}
         >
@@ -1346,20 +1494,12 @@ export function App() {
           <span>Lớp CN</span>
         </button>
 
-        <button 
-          className={`mobile-nav-item ${activeTab === 'textbook-download' || activeTab === 'sgk' ? 'active' : ''}`}
-          onClick={() => setActiveTab('textbook-download')}
+        <button
+          className={`mobile-nav-item ${isMobileOpen ? 'active' : ''}`}
+          onClick={() => setIsMobileOpen(true)}
         >
-          <BookOpen size={20} />
-          <span>Tải SGK</span>
-        </button>
-
-        <button 
-          className={`mobile-nav-item ${isMobileAccountOpen ? 'active' : ''}`}
-          onClick={() => setIsMobileAccountOpen(true)}
-        >
-          <User size={20} />
-          <span>Tài Khoản</span>
+          <Menu size={20} />
+          <span>Thêm</span>
         </button>
       </div>
 
@@ -1476,12 +1616,12 @@ export function App() {
             }}>
               <img 
                 src="/assets/thayhaodiali.jpg" 
-                alt="Thầy Hảo Địa Lí"
+                alt="Tác giả & Quản trị: Thầy Hảo"
                 style={{ width: '42px', height: '42px', borderRadius: '50%', border: '2px solid #d97706', objectFit: 'cover' }} 
               />
               <div>
-                <div style={{ fontSize: '0.72rem', color: '#b45309', fontWeight: 800 }}>TÁC GIẢ WEBSITE</div>
-                <div style={{ fontSize: '0.88rem', fontWeight: 900, color: '#0f172a' }}>Thầy Hảo Địa Lí</div>
+                <div style={{ fontSize: '0.72rem', color: '#b45309', fontWeight: 800 }}>TÁC GIẢ & QUẢN TRỊ</div>
+                <div style={{ fontSize: '0.88rem', fontWeight: 900, color: '#0f172a' }}>Thầy Hảo</div>
               </div>
             </div>
 
@@ -1576,7 +1716,7 @@ export function App() {
         />
       </React.Suspense>
 
-      {/* Bong bóng chat & Trợ lý Thầy Hảo Địa Lí (Góc màn hình) */}
+      {/* Nút hỗ trợ góc màn hình */}
       {!playingGame && !hostingLiveGame && (
         <FloatingAiAssistantWidget 
           onOpenSearchModal={() => setIsAiWidgetOpen(true)}

@@ -1,31 +1,24 @@
 import React, { useState, useEffect } from 'react';
-import { 
-  Gamepad2, 
-  BookmarkCheck, 
-  Users, 
-  BookOpen, 
+import {
+  Gamepad2,
+  BookmarkCheck,
+  Users,
+  BookOpen,
   Presentation,
-  Beaker,
   Globe,
-  Shield, 
-  UserCheck, 
+  Shield,
+  UserCheck,
   UserPlus,
-  Atom,
   FlaskRound,
-  PlusCircle, 
-  FileSpreadsheet, 
-  Camera, 
-  LogOut, 
-  GraduationCap, 
+  PlusCircle,
+  Camera,
+  LogOut,
+  GraduationCap,
   Clock,
   HeartHandshake,
-  Menu,
-  X,
-  Sparkles,
   User,
   Award,
   Activity,
-  KeyRound,
   Trophy,
   Edit3
 } from 'lucide-react';
@@ -33,12 +26,12 @@ import { StorageService } from '../services/storage';
 import { compressImage } from '../utils/imageCompressor';
 import thayHaoAvatar from '../assets/thayhaodiali.jpg';
 
-export function Sidebar({ 
-  activeTab, 
-  setActiveTab, 
-  currentUser, 
-  onOpenRoleSwitcher, 
-  onOpenAdminCreateGame, 
+export function Sidebar({
+  activeTab,
+  setActiveTab,
+  currentUser,
+  onOpenRoleSwitcher,
+  onOpenAdminCreateGame,
   onOpenUserManagement,
   onOpenChangePassword,
   onLogout,
@@ -54,14 +47,17 @@ export function Sidebar({
 
   const [isOverlayActive, setIsOverlayActive] = useState(() => {
     if (typeof document === 'undefined') return false;
-    return document.body.classList.contains('is-experiment-active') ||
-           document.body.classList.contains('is-game-playing');
+    return (
+      document.body.classList.contains('is-experiment-active') ||
+      document.body.classList.contains('is-game-playing')
+    );
   });
 
   useEffect(() => {
     const checkActive = () => {
-      const active = document.body.classList.contains('is-experiment-active') ||
-                     document.body.classList.contains('is-game-playing');
+      const active =
+        document.body.classList.contains('is-experiment-active') ||
+        document.body.classList.contains('is-game-playing');
       setIsOverlayActive(prev => (prev !== active ? active : prev));
     };
 
@@ -75,7 +71,10 @@ export function Sidebar({
     };
   }, []);
 
-  const isAdmin = currentUser?.role === 'admin' || currentUser?.username === 'philthienhao' || currentUser?.id === 'user_admin';
+  const isAdmin =
+    currentUser?.role === 'admin' ||
+    currentUser?.username === 'philthienhao' ||
+    currentUser?.id === 'user_admin';
 
   if (isOverlayActive) {
     return null;
@@ -91,34 +90,54 @@ export function Sidebar({
     StorageService.updateUser('user_admin', { avatar: compressedDataUrl });
   };
 
-  const navItems = [
-    { id: 'homeroom', label: 'Lớp chủ nhiệm', icon: Users, color: '#0284c7' },
-    { id: 'catalog', label: 'Kho Game giáo dục', icon: Gamepad2, color: '#0d9488' },
-    { id: 'my-games', label: 'Game của tôi', icon: BookmarkCheck, count: myGamesCount, color: '#0284c7' },
-    { id: 'homework-manager', label: 'Bài tập về nhà (BTVN)', icon: Trophy, color: '#f59e0b' },
-    { id: 'call-student', label: 'Gọi tên và chia nhóm', icon: UserPlus, color: '#0284c7' },
-    { id: 'parent-meeting', label: 'Hỗ trợ họp phụ huynh', icon: HeartHandshake, color: '#ec4899' },
-    { id: 'lecture-slides', label: 'Slide bài giảng', icon: Presentation, color: '#6366f1' },
-    { id: 'textbook-download', label: 'Sách giáo khoa', icon: BookOpen, color: '#059669' },
-    { id: 'geo-experiments', label: 'Mô hình mô phỏng Địa Lí', icon: Globe, color: '#f59e0b' },
-    { id: 'virtual-lab', label: 'Mô phỏng thí nghiệm KHTN', icon: FlaskRound, color: '#0d9488' },
-    { id: 'timer', label: 'Đồng hồ bấm giờ', icon: Clock, color: '#8b5cf6' },
-    { id: 'skl-web-links', label: 'Địa chỉ web', icon: Globe, color: '#3b82f6' },
-    { id: 'indoor-pe-dance', label: 'Thử thách thể dục', icon: Activity, color: '#10b981' }
+  const navGroups = [
+    {
+      label: 'Dạy học & Trò chơi',
+      items: [
+        { id: 'catalog', label: 'Kho Game giáo dục', icon: Gamepad2, color: '#0d9488' },
+        { id: 'my-games', label: 'Game của tôi', icon: BookmarkCheck, count: myGamesCount, color: '#0284c7' },
+        { id: 'call-student', label: 'Gọi tên & chia nhóm', icon: UserPlus, color: '#0284c7' },
+        { id: 'indoor-pe-dance', label: 'Thử thách thể dục', icon: Activity, color: '#10b981' }
+      ]
+    },
+    {
+      label: 'Quản lý lớp học',
+      items: [
+        { id: 'homeroom', label: 'Lớp chủ nhiệm', icon: Users, color: '#0284c7' },
+        { id: 'homework-manager', label: 'Bài tập về nhà (BTVN)', icon: Trophy, color: '#f59e0b' },
+        { id: 'timer', label: 'Đồng hồ bấm giờ', icon: Clock, color: '#8b5cf6' },
+        { id: 'parent-meeting', label: 'Hỗ trợ họp phụ huynh', icon: HeartHandshake, color: '#ec4899' }
+      ]
+    },
+    {
+      label: 'Học liệu & Mô phỏng',
+      items: [
+        { id: 'lecture-slides', label: 'Slide bài giảng', icon: Presentation, color: '#6366f1' },
+        { id: 'textbook-download', label: 'Sách giáo khoa', icon: BookOpen, color: '#059669' },
+        { id: 'geo-experiments', label: 'Mô phỏng Địa Lí 3D', icon: Globe, color: '#f59e0b' },
+        { id: 'virtual-lab', label: 'Thí nghiệm KHTN 3D', icon: FlaskRound, color: '#0d9488' }
+      ]
+    },
+    {
+      label: 'Tiện ích',
+      items: [
+        { id: 'skl-web-links', label: 'Địa chỉ web', icon: Globe, color: '#3b82f6' }
+      ]
+    }
   ];
 
   return (
     <>
       {/* MOBILE OVERLAY BACKDROP */}
       {isMobileOpen && (
-        <div 
-          onClick={() => setIsMobileOpen(false)} 
+        <div
+          onClick={() => setIsMobileOpen(false)}
           className="mobile-backdrop"
           style={{
             position: 'fixed',
             inset: 0,
-            background: 'rgba(15, 23, 42, 0.75)',
-            backdropFilter: 'blur(8px)',
+            background: 'rgba(15, 23, 42, 0.55)',
+            backdropFilter: 'blur(6px)',
             zIndex: 9998
           }}
         />
@@ -126,317 +145,212 @@ export function Sidebar({
 
       {/* DESKTOP & MOBILE SIDEBAR CONTAINER */}
       <aside className={`app-sidebar-panel ${isMobileOpen ? 'mobile-open' : ''}`}>
-
-        {/* 1. TOP HEADER BRAND & QUOTE CARD */}
+        {/* 1. COMPACT BRAND HEADER */}
         <div className="sidebar-brand-card">
-          <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-            <div style={{
-              background: 'linear-gradient(135deg, #0d9488 0%, #0284c7 100%)',
-              width: '46px',
-              height: '46px',
-              borderRadius: '16px',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              boxShadow: '0 6px 18px rgba(13, 148, 136, 0.35)',
-              border: '2px solid rgba(255, 255, 255, 0.6)',
-              flexShrink: 0
-            }}>
-              <GraduationCap size={26} color="#ffffff" />
+          <button
+            type="button"
+            onClick={() => {
+              setActiveTab('catalog');
+              setIsMobileOpen(false);
+            }}
+            className="sidebar-brand-btn"
+          >
+            <div className="sidebar-brand-icon">
+              <GraduationCap size={22} color="#ffffff" />
             </div>
-
-            <div>
-              <h1 style={{
-                fontSize: '1.08rem',
-                fontWeight: 900,
-                color: '#0d9488',
-                lineHeight: 1.25,
-                margin: 0
-              }}>
-                ĐỒ NGHỀ DẠY HỌC
-              </h1>
+            <div style={{ textAlign: 'left', minWidth: 0 }}>
+              <h1 className="sidebar-brand-title">ĐỒ NGHỀ DẠY HỌC</h1>
+              <div className="sidebar-brand-subtitle">Trò chơi & học liệu tương tác</div>
             </div>
-          </div>
-
-          {/* QUOTE BOX (EXACTLY MATCHING USER SCREENSHOT) */}
-          <div className="quote-container-box">
-            <p style={{
-              fontSize: '0.8rem',
-              color: '#854d0e',
-              fontWeight: 700,
-              fontStyle: 'italic',
-              lineHeight: 1.45,
-              margin: 0
-            }}>
-              ✨ "Không phải tất cả chúng ta đều làm được những điều vĩ đại, nhưng chúng ta có thể làm những điều nhỏ nhặt với tình yêu vĩ đại"
-            </p>
-            <div style={{
-              textAlign: 'right',
-              fontSize: '0.74rem',
-              color: '#a16207',
-              fontWeight: 800,
-              marginTop: '8px'
-            }}>
-              Mẹ Têrêsa Calcutta
-            </div>
-          </div>
+          </button>
         </div>
 
-        {/* 2. MAIN MENU SECTION (DANH MỤC CHÍNH) - FULL VERTICAL LIST NO SCROLL */}
+        {/* 2. GROUPED NAVIGATION MENU — Fits cleanly on laptop viewports */}
         <div className="sidebar-scrollable-body">
-          
-          <div style={{
-            fontSize: '0.72rem',
-            fontWeight: 900,
-            color: '#0d9488',
-            letterSpacing: '0.08em',
-            textTransform: 'uppercase',
-            marginBottom: '10px',
-            paddingLeft: '6px'
-          }}>
-            DANH MỤC CHÍNH
-          </div>
-
-          <nav className="sidebar-vertical-nav">
-            {navItems.map(item => {
-              const Icon = item.icon;
-              const isActive = activeTab === item.id;
-              return (
-                <button
-                  key={item.id}
-                  onClick={() => {
-                    if (item.id === 'change-password') {
-                      if (onOpenChangePassword) onOpenChangePassword();
-                    } else {
-                      setActiveTab(item.id);
-                    }
-                    setIsMobileOpen(false);
-                  }}
-                  className={`sidebar-menu-btn ${isActive ? 'active' : ''}`}
-                >
-                  <Icon size={20} strokeWidth={2.2} style={{ minWidth: '20px', minHeight: '20px', width: '20px', height: '20px', flexShrink: 0 }} className="menu-icon" color={isActive ? '#ffffff' : (item.color || '#0d9488')} />
-                  <span className="menu-label">{item.label}</span>
-                  {item.count > 0 && (
-                    <span className="menu-count-badge">{item.count}</span>
-                  )}
-
-                  {item.badge && (
-                    <span style={{
-                      background: 'linear-gradient(135deg, #10b981 0%, #059669 100%)',
-                      color: '#ffffff',
-                      fontSize: '0.65rem',
-                      fontWeight: 900,
-                      padding: '2px 7px',
-                      borderRadius: '8px',
-                      marginLeft: 'auto',
-                      boxShadow: '0 2px 6px rgba(16, 185, 129, 0.4)'
-                    }}>
-                      {item.badge}
-                    </span>
-                  )}
-                </button>
-              );
-            })}
-          </nav>
+          {navGroups.map(group => (
+            <div key={group.label} className="sidebar-group">
+              <div className="sidebar-group-label">{group.label}</div>
+              <nav className="sidebar-vertical-nav">
+                {group.items.map(item => {
+                  const Icon = item.icon;
+                  const isActive = activeTab === item.id;
+                  return (
+                    <button
+                      key={item.id}
+                      type="button"
+                      onClick={() => {
+                        setActiveTab(item.id);
+                        setIsMobileOpen(false);
+                      }}
+                      className={`sidebar-menu-btn ${isActive ? 'active' : ''}`}
+                    >
+                      <Icon
+                        size={18}
+                        strokeWidth={2.2}
+                        className="menu-icon"
+                        color={isActive ? '#ffffff' : item.color || '#0d9488'}
+                      />
+                      <span className="menu-label">{item.label}</span>
+                      {item.count > 0 && (
+                        <span className="menu-count-badge">{item.count}</span>
+                      )}
+                    </button>
+                  );
+                })}
+              </nav>
+            </div>
+          ))}
 
           {/* ADMIN MANAGEMENT SECTION */}
           {isAdmin && (
-            <div style={{ marginTop: '18px' }}>
-              <div style={{
-                fontSize: '0.72rem',
-                fontWeight: 900,
-                color: '#d97706',
-                letterSpacing: '0.08em',
-                textTransform: 'uppercase',
-                marginBottom: '10px',
-                paddingLeft: '6px'
-              }}>
-                QUẢN TRỊ VIÊN
-              </div>
-
+            <div className="sidebar-group">
+              <div className="sidebar-group-label admin">Quản trị viên</div>
               <div className="sidebar-vertical-nav">
-                <button 
+                <button
+                  type="button"
                   className={`sidebar-menu-btn ${activeTab === 'admin' ? 'active' : ''}`}
-                  onClick={() => { setActiveTab('admin'); setIsMobileOpen(false); }}
+                  onClick={() => {
+                    setActiveTab('admin');
+                    setIsMobileOpen(false);
+                  }}
                 >
-                  <Shield size={19} className="menu-icon" color={activeTab === 'admin' ? '#ffffff' : '#d97706'} />
+                  <Shield
+                    size={18}
+                    className="menu-icon"
+                    color={activeTab === 'admin' ? '#ffffff' : '#d97706'}
+                  />
                   <span className="menu-label">Quản Trị Admin</span>
                 </button>
 
-                <button 
+                <button
+                  type="button"
                   className="sidebar-menu-btn"
-                  onClick={() => { onOpenUserManagement(); setIsMobileOpen(false); }}
+                  onClick={() => {
+                    onOpenUserManagement();
+                    setIsMobileOpen(false);
+                  }}
                 >
-                  <UserCheck size={19} className="menu-icon" color="#0284c7" />
+                  <UserCheck size={18} className="menu-icon" color="#0284c7" />
                   <span className="menu-label">Quản Lý Giáo Viên</span>
                 </button>
 
-                <button 
+                <button
+                  type="button"
                   className="sidebar-menu-btn accent-btn"
-                  onClick={() => { onOpenAdminCreateGame(); setIsMobileOpen(false); }}
+                  onClick={() => {
+                    onOpenAdminCreateGame();
+                    setIsMobileOpen(false);
+                  }}
                 >
-                  <PlusCircle size={19} />
+                  <PlusCircle size={18} />
                   <span>Tạo Game Mới</span>
                 </button>
               </div>
             </div>
           )}
-
         </div>
 
-        {/* 3 & 4. FIXED BOTTOM FOOTER: AUTHOR PROFILE & USER ACCOUNT FOOTER */}
+        {/* 3. COMPACT FIXED BOTTOM FOOTER */}
         <div className="sidebar-bottom-fixed-footer">
-          
-          {/* AUTHOR PROFILE CARD - FIXED AT BOTTOM ABOVE ACCOUNT FOOTER */}
-          <div className="sidebar-author-box">
-            <label className="author-avatar-wrapper" title={isAdmin ? "Đổi ảnh đại diện tác giả" : ""}>
+          {/* Compact Subject-Neutral Author Row */}
+          <div className="sidebar-author-compact">
+            <label
+              className="author-avatar-wrapper small"
+              title={isAdmin ? 'Đổi ảnh đại diện tác giả' : 'Tác giả & Quản trị hệ thống'}
+            >
               {authorPhoto ? (
-                <img src={authorPhoto} alt="Thầy Hảo Địa Lý" className="author-img" />
+                <img src={authorPhoto} alt="Tác giả Thầy Hảo" className="author-img" />
               ) : (
                 <div className="author-placeholder">👨‍🏫</div>
               )}
               {isAdmin && (
                 <div className="author-cam-overlay">
-                  <Camera size={10} color="#fbbf24" />
+                  <Camera size={9} color="#fbbf24" />
                 </div>
               )}
               {isAdmin && (
-                <input type="file" accept="image/*" onChange={handleAuthorPhotoUpload} style={{ display: 'none' }} />
+                <input
+                  type="file"
+                  accept="image/*"
+                  onChange={handleAuthorPhotoUpload}
+                  style={{ display: 'none' }}
+                />
               )}
             </label>
-            <div>
-              <div style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '4px',
-                fontSize: '0.65rem',
-                fontWeight: 900,
-                color: '#d97706',
-                background: 'rgba(245, 158, 11, 0.15)',
-                padding: '2px 8px',
-                borderRadius: '10px',
-                marginBottom: '2px'
-              }}>
-                <Award size={11} color="#d97706" /> TÁC GIẢ WEBSITE
-              </div>
-              <div style={{ fontSize: '0.88rem', fontWeight: 900, color: '#0f172a' }}>
-                made by Thầy Hảo Địa Lí
-              </div>
+            <div className="sidebar-author-compact-text">
+              <span className="sidebar-author-mini-badge">
+                <Award size={10} color="#d97706" /> Tác giả & Quản trị
+              </span>
+              <span className="sidebar-author-mini-name">Thầy Hảo</span>
             </div>
           </div>
 
-          {/* USER PROFILE & LOGOUT FOOTER - FIXED AT VERY BOTTOM-LEFT OF SCREEN */}
-          <div className="sidebar-user-footer" style={{ flexDirection: 'column', gap: '8px', alignItems: 'stretch' }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '10px', width: '100%' }}>
-              <div 
-                onClick={onOpenRoleSwitcher}
-                style={{
-                  width: '36px',
-                  height: '36px',
-                  borderRadius: '50%',
-                  background: 'linear-gradient(135deg, #0d9488 0%, #0284c7 100%)',
-                  color: '#ffffff',
-                  fontWeight: 900,
-                  fontSize: '0.95rem',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  flexShrink: 0,
-                  cursor: 'pointer',
-                  boxShadow: '0 4px 10px rgba(13, 148, 136, 0.3)'
-                }}
+          {/* USER PROFILE & ACTIONS */}
+          <div className="sidebar-user-footer">
+            <div style={{ display: 'flex', alignItems: 'center', gap: '9px', width: '100%' }}>
+              <div
+                onClick={isAdmin ? onOpenRoleSwitcher : onOpenChangePassword}
+                className="sidebar-user-initial"
+                title={isAdmin ? 'Đổi tài khoản đăng nhập' : 'Sửa thông tin tài khoản'}
               >
                 {currentUser?.name?.charAt(0) || '👤'}
               </div>
 
-              <div 
+              <div
                 onClick={isAdmin ? onOpenRoleSwitcher : onOpenChangePassword}
                 style={{ cursor: 'pointer', flex: 1, minWidth: 0 }}
-                title={isAdmin ? "Đổi tài khoản đăng nhập" : "Bấm để tự sửa họ tên giáo viên & mật khẩu"}
+                title={isAdmin ? 'Đổi tài khoản đăng nhập' : 'Bấm để tự sửa họ tên & mật khẩu'}
               >
-                <div style={{ fontSize: '0.86rem', fontWeight: 900, color: '#0f172a', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', display: 'flex', alignItems: 'center', gap: '5px' }}>
-                  <span>{currentUser?.name || 'Giáo Viên'}</span>
-                  <Edit3 size={13} color="#0284c7" title="Sửa họ tên giáo viên" />
+                <div className="sidebar-user-name-line">
+                  <span className="sidebar-user-name-ellipsis">{currentUser?.name || 'Giáo Viên'}</span>
+                  <Edit3 size={12} color="#0284c7" />
                 </div>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap', marginTop: '2px' }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '5px', flexWrap: 'wrap', marginTop: '2px' }}>
                   <span className={isAdmin ? 'role-tag admin' : 'role-tag teacher'}>
                     {isAdmin ? 'ADMIN' : 'GIÁO VIÊN'}
                   </span>
                   {isAdmin ? null : (currentUser?.accessTier === 'unlimited' || currentUser?.isPaid === true) ? (
-                    <span style={{ fontSize: '0.68rem', fontWeight: 900, background: 'linear-gradient(135deg, #10b981 0%, #059669 100%)', color: '#ffffff', padding: '1px 6px', borderRadius: '6px' }}>
-                      💎 Không giới hạn
-                    </span>
+                    <span className="sidebar-tier-tag unlimited">💎 Không giới hạn</span>
                   ) : (currentUser?.authProvider === 'google' || currentUser?.email || (currentUser?.username && String(currentUser.username).includes('@'))) ? (
                     (() => {
                       const usedCount = Object.keys(currentUser?.usedFeatures || {}).length;
                       return (
-                        <span style={{ fontSize: '0.68rem', fontWeight: 900, background: 'linear-gradient(135deg, #f59e0b 0%, #d97706 100%)', color: '#ffffff', padding: '1px 6px', borderRadius: '6px' }}>
-                          {usedCount > 0 ? `⏳ Dùng thử (${usedCount} đã thử)` : '⏳ Dùng thử (1 lần/mục)'}
+                        <span className="sidebar-tier-tag trial">
+                          {usedCount > 0 ? `Dùng thử (${usedCount})` : 'Dùng thử'}
                         </span>
                       );
                     })()
                   ) : null}
-                  <span style={{ fontSize: '0.7rem', color: '#0284c7', fontWeight: 800 }}>
-                    @{currentUser?.username}
-                  </span>
                 </div>
               </div>
             </div>
 
-            {/* ACTION BUTTONS AT BOTTOM-LEFT OF SCREEN */}
             <div style={{ display: 'flex', gap: '6px', width: '100%' }}>
-              <button 
-                onClick={() => { onOpenChangePassword(); setIsMobileOpen(false); }}
-                title="Sửa họ tên giáo viên và đổi mật khẩu tài khoản"
-                style={{
-                  flex: 1,
-                  background: 'rgba(2, 132, 199, 0.12)',
-                  color: '#0284c7',
-                  border: '1px solid rgba(2, 132, 199, 0.25)',
-                  borderRadius: '10px',
-                  padding: '7px 8px',
-                  fontSize: '0.78rem',
-                  fontWeight: 800,
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  gap: '5px',
-                  cursor: 'pointer',
-                  whiteSpace: 'nowrap'
+              <button
+                type="button"
+                onClick={() => {
+                  onOpenChangePassword();
+                  setIsMobileOpen(false);
                 }}
+                title="Sửa họ tên giáo viên và đổi mật khẩu tài khoản"
+                className="sidebar-footer-btn primary"
               >
-                <User size={14} />
-                <span>Sửa Họ Tên & Pass</span>
+                <User size={13} />
+                <span>Tài khoản</span>
               </button>
 
-              <button 
+              <button
+                type="button"
                 onClick={onLogout}
                 title="Đăng xuất khỏi hệ thống"
-                style={{
-                  flex: 1,
-                  background: 'rgba(239, 68, 68, 0.1)',
-                  color: '#ef4444',
-                  border: '1px solid rgba(239, 68, 68, 0.2)',
-                  borderRadius: '10px',
-                  padding: '7px 8px',
-                  fontSize: '0.78rem',
-                  fontWeight: 800,
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  gap: '5px',
-                  cursor: 'pointer',
-                  whiteSpace: 'nowrap'
-                }}
+                className="sidebar-footer-btn danger"
               >
-                <LogOut size={14} />
+                <LogOut size={13} />
                 <span>Đăng xuất</span>
               </button>
             </div>
           </div>
-
         </div>
-
       </aside>
     </>
   );
