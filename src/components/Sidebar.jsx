@@ -259,7 +259,7 @@ export function Sidebar({
               title={isAdmin ? 'Đổi ảnh đại diện tác giả' : 'Tác giả & Quản trị hệ thống'}
             >
               {authorPhoto ? (
-                <img src={authorPhoto} alt="Tác giả Thầy Hảo" className="author-img" />
+                <img src={authorPhoto} alt="Thầy Hảo Địa Lí" className="author-img" />
               ) : (
                 <div className="author-placeholder">👨‍🏫</div>
               )}
@@ -281,7 +281,7 @@ export function Sidebar({
               <span className="sidebar-author-mini-badge">
                 <Award size={10} color="#d97706" /> Tác giả & Quản trị
               </span>
-              <span className="sidebar-author-mini-name">Thầy Hảo</span>
+              <span className="sidebar-author-mini-name">Thầy Hảo Địa Lí</span>
             </div>
           </div>
 

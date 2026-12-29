@@ -941,7 +941,7 @@ export function App() {
                 ĐỒ NGHỀ DẠY HỌC
               </div>
               <div style={{ fontSize: '0.68rem', color: '#0d9488', fontWeight: 700 }}>
-                Tác giả & Quản trị: Thầy Hảo
+                Tác giả & Quản trị: Thầy Hảo Địa Lí
               </div>
             </div>
           </div>
@@ -1360,7 +1360,7 @@ export function App() {
         {/* Footer */}
         <footer className="app-main-footer">
           <p style={{ margin: 0 }}>
-            © 2026 <strong>HỆ THỐNG HỖ TRỢ DẠY VÀ HỌC</strong> • Tác giả & Quản trị: <strong style={{ color: '#0d9488' }}>Thầy Hảo</strong> | Zalo hỗ trợ:{' '}
+            © 2026 <strong>HỆ THỐNG HỖ TRỢ DẠY VÀ HỌC</strong> • Tác giả & Quản trị: <strong style={{ color: '#0d9488' }}>Thầy Hảo Địa Lí</strong> | Zalo hỗ trợ:{' '}
             <a href="https://zalo.me/0387806954" target="_blank" rel="noopener noreferrer" style={{ color: '#0284c7', textDecoration: 'underline', fontWeight: 800 }}>
               0387806954
             </a>
@@ -1616,12 +1616,12 @@ export function App() {
             }}>
               <img 
                 src="/assets/thayhaodiali.jpg" 
-                alt="Tác giả & Quản trị: Thầy Hảo"
+                alt="Thầy Hảo Địa Lí"
                 style={{ width: '42px', height: '42px', borderRadius: '50%', border: '2px solid #d97706', objectFit: 'cover' }} 
               />
               <div>
                 <div style={{ fontSize: '0.72rem', color: '#b45309', fontWeight: 800 }}>TÁC GIẢ & QUẢN TRỊ</div>
-                <div style={{ fontSize: '0.88rem', fontWeight: 900, color: '#0f172a' }}>Thầy Hảo</div>
+                <div style={{ fontSize: '0.88rem', fontWeight: 900, color: '#0f172a' }}>Thầy Hảo Địa Lí</div>
               </div>
             </div>
 
