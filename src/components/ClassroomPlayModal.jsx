@@ -1041,7 +1041,7 @@ export function ClassroomPlayModal({
       )}
 
       {/* Main Presentation Stage */}
-      <div style={{ flex: 1, overflowY: 'auto', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '20px' }}>
+      <div style={{ flex: 1, overflowY: 'auto', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'flex-start', padding: '16px 20px 28px 20px' }}>
         {renderGameEngine()}
       </div>
 

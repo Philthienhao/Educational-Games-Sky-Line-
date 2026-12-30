@@ -169,7 +169,7 @@ export function CrosswordGame({ questions: propQuestions = [], teams = [], onAdd
   };
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '24px', padding: '20px', maxWidth: '950px', margin: '0 auto', width: '100%' }}>
+    <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '18px', padding: '8px 16px 24px 16px', maxWidth: '1000px', margin: '0 auto', width: '100%' }}>
       
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', width: '100%', flexWrap: 'wrap', gap: '12px' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
@@ -177,35 +177,54 @@ export function CrosswordGame({ questions: propQuestions = [], teams = [], onAdd
             <button
               className="btn btn-secondary btn-sm"
               onClick={onClose}
-              style={{ background: 'rgba(255,255,255,0.15)', color: '#fff', border: '1px solid rgba(255,255,255,0.2)' }}
+              style={{ background: 'rgba(255,255,255,0.14)', color: '#f8fafc', border: '1px solid rgba(255,255,255,0.28)' }}
             >
               <ArrowLeft size={16} /> Quay lại
             </button>
           )}
           <div>
-            <h2 style={{ fontSize: '1.4rem', fontWeight: 800, color: 'var(--text-bright)', margin: 0 }}>
+            <h2 style={{ fontSize: '1.35rem', fontWeight: 900, color: '#f8fafc', margin: 0, textShadow: '0 2px 6px rgba(0,0,0,0.4)' }}>
               🧩 Ô Chữ Bí Mật - Giải Mã Từ Khóa
             </h2>
-            <p style={{ fontSize: '0.85rem', color: 'var(--text-muted)', margin: 0 }}>
+            <p style={{ fontSize: '0.86rem', color: '#cbd5e1', margin: '3px 0 0 0', fontWeight: 600 }}>
               Mỗi câu hỏi có đúng số lượng ô tương ứng với từng chữ cái trong đáp án.
             </p>
           </div>
         </div>
 
-        <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-          <label className="btn btn-secondary btn-sm" style={{ background: 'rgba(16, 185, 129, 0.2)', border: '1px solid #10b981', color: '#6ee7b7', cursor: 'pointer' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
+          <label className="btn btn-secondary btn-sm" style={{ background: 'rgba(16, 185, 129, 0.2)', border: '1.5px solid #10b981', color: '#a7f3d0', cursor: 'pointer', fontWeight: 800 }}>
             <Upload size={14} /> Nhập File Câu Hỏi
             <input type="file" accept=".xlsx,.xls,.docx,.doc,.txt" onChange={handleFileUpload} style={{ display: 'none' }} />
           </label>
 
-          <div className="badge badge-accent" style={{ fontSize: '0.9rem', padding: '8px 16px' }}>
+          <div style={{
+            fontSize: '0.88rem',
+            padding: '7px 14px',
+            borderRadius: '999px',
+            fontWeight: 900,
+            background: 'rgba(245, 158, 11, 0.2)',
+            border: '1.5px solid #f59e0b',
+            color: '#fde047',
+            whiteSpace: 'nowrap'
+          }}>
             🔑 ĐÃ GIẢI: {solvedRows.length} / {rows.length} Ô
           </div>
         </div>
       </div>
 
-      {/* Crossword Grid */}
-      <div className="glass-panel" style={{ padding: '28px', width: '100%', display: 'flex', flexDirection: 'column', gap: '12px' }}>
+      {/* Crossword Grid — High Contrast Dark Board */}
+      <div style={{
+        padding: '22px 24px',
+        width: '100%',
+        display: 'flex',
+        flexDirection: 'column',
+        gap: '10px',
+        borderRadius: '22px',
+        background: 'rgba(15, 23, 42, 0.92)',
+        border: '1.5px solid rgba(148, 163, 184, 0.28)',
+        boxShadow: '0 14px 40px rgba(0, 0, 0, 0.45)'
+      }}>
         {rows.map((row, rIdx) => {
           const isSolved = solvedRows.includes(rIdx);
           const letters = (row.answerText || 'CAUHOI').split('');
@@ -218,12 +237,12 @@ export function CrosswordGame({ questions: propQuestions = [], teams = [], onAdd
                 display: 'flex',
                 alignItems: 'center',
                 gap: '12px',
-                padding: '10px 16px',
+                padding: '10px 14px',
                 borderRadius: '14px',
-                background: isSolved ? 'rgba(16, 185, 129, 0.12)' : 'rgba(255,255,255,0.03)',
-                border: isSolved ? '1px solid #10b981' : '1px solid rgba(255,255,255,0.08)',
+                background: isSolved ? 'rgba(16, 185, 129, 0.16)' : 'rgba(30, 41, 59, 0.85)',
+                border: isSolved ? '1.5px solid #10b981' : '1.5px solid rgba(148, 163, 184, 0.28)',
                 cursor: isSolved ? 'default' : 'pointer',
-                transition: 'all 0.2s ease'
+                transition: 'background-color 0.18s ease, border-color 0.18s ease'
               }}
             >
               {/* Row Index Badge */}
@@ -231,12 +250,14 @@ export function CrosswordGame({ questions: propQuestions = [], teams = [], onAdd
                 width: '36px',
                 height: '36px',
                 borderRadius: '10px',
-                background: isSolved ? '#10b981' : 'rgba(255,255,255,0.1)',
+                background: isSolved ? '#10b981' : '#334155',
+                border: isSolved ? '1.5px solid #6ee7b7' : '1.5px solid #64748b',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
                 fontWeight: 900,
-                color: '#fff',
+                fontSize: '0.98rem',
+                color: '#ffffff',
                 flexShrink: 0
               }}>
                 {rIdx + 1}
@@ -245,14 +266,13 @@ export function CrosswordGame({ questions: propQuestions = [], teams = [], onAdd
               {/* Letter Boxes (Matching exact answer length) */}
               <div style={{ display: 'flex', gap: '6px', flex: 1, flexWrap: 'wrap', alignItems: 'center' }}>
                 {letters.map((char, cIdx) => {
-                  // Blank separator for space character
                   if (char === ' ') {
                     return (
                       <div
                         key={cIdx}
                         style={{
                           width: '14px',
-                          height: '38px',
+                          height: '40px',
                           display: 'flex',
                           alignItems: 'center',
                           justifyContent: 'center'
@@ -266,21 +286,25 @@ export function CrosswordGame({ questions: propQuestions = [], teams = [], onAdd
                     <div
                       key={cIdx}
                       style={{
-                        width: '38px',
-                        height: '38px',
-                        borderRadius: '8px',
-                        background: isSolved 
-                          ? (isHighlight ? '#f59e0b' : 'rgba(16, 185, 129, 0.25)')
-                          : (isHighlight ? 'rgba(245, 158, 11, 0.3)' : 'rgba(255,255,255,0.06)'),
-                        border: isHighlight ? '2px solid #f59e0b' : (isSolved ? '1px solid #10b981' : '1px solid rgba(255,255,255,0.18)'),
+                        width: '40px',
+                        height: '40px',
+                        borderRadius: '9px',
+                        background: isSolved
+                          ? (isHighlight ? 'linear-gradient(135deg, #f59e0b 0%, #d97706 100%)' : 'linear-gradient(135deg, #059669 0%, #10b981 100%)')
+                          : (isHighlight ? 'rgba(245, 158, 11, 0.28)' : 'rgba(51, 65, 85, 0.92)'),
+                        border: isHighlight
+                          ? '2px solid #fbbf24'
+                          : (isSolved ? '1.5px solid #6ee7b7' : '1.5px solid #64748b'),
                         display: 'flex',
                         alignItems: 'center',
                         justifyContent: 'center',
                         fontWeight: 900,
-                        fontSize: '1.15rem',
-                        color: isSolved ? '#ffffff' : 'rgba(255,255,255,0.25)',
-                        textShadow: isSolved ? '0 2px 4px rgba(0,0,0,0.5)' : 'none',
-                        boxShadow: isSolved ? '0 4px 12px rgba(16, 185, 129, 0.3)' : 'none'
+                        fontSize: '1.18rem',
+                        color: isSolved ? '#ffffff' : (isHighlight ? '#fde047' : '#e2e8f0'),
+                        textShadow: isSolved ? '0 2px 4px rgba(0,0,0,0.4)' : 'none',
+                        boxShadow: isSolved
+                          ? (isHighlight ? '0 4px 12px rgba(245, 158, 11, 0.4)' : '0 4px 12px rgba(16, 185, 129, 0.3)')
+                          : 'none'
                       }}
                     >
                       {isSolved ? char : '?'}
@@ -289,8 +313,18 @@ export function CrosswordGame({ questions: propQuestions = [], teams = [], onAdd
                 })}
               </div>
 
-              <span style={{ fontSize: '0.85rem', color: isSolved ? '#6ee7b7' : 'var(--text-muted)', fontWeight: 600, flexShrink: 0 }}>
-                {isSolved ? '✓ ĐÃ GIẢI' : 'Bấm để giải ô này'}
+              <span style={{
+                fontSize: '0.84rem',
+                color: isSolved ? '#6ee7b7' : '#e2e8f0',
+                fontWeight: 800,
+                flexShrink: 0,
+                whiteSpace: 'nowrap',
+                background: isSolved ? 'rgba(16, 185, 129, 0.2)' : 'rgba(14, 165, 233, 0.2)',
+                border: isSolved ? '1px solid rgba(110, 231, 183, 0.5)' : '1px solid rgba(56, 189, 248, 0.45)',
+                padding: '6px 12px',
+                borderRadius: '10px'
+              }}>
+                {isSolved ? '✓ ĐÃ GIẢI' : 'Bấm giải ô này →'}
               </span>
             </div>
           );
@@ -298,28 +332,36 @@ export function CrosswordGame({ questions: propQuestions = [], teams = [], onAdd
       </div>
 
       {/* SHUFFLED KEY LETTERS TRAY (KHAY CHỮ CÁI CHÌA KHÓA XÁO TRỘN) */}
-      <div className="glass-panel" style={{
+      <div style={{
         width: '100%',
-        padding: '24px',
-        borderRadius: '24px',
-        background: 'linear-gradient(135deg, rgba(245, 158, 11, 0.15) 0%, rgba(217, 119, 6, 0.1) 100%)',
-        border: '2px solid rgba(245, 158, 11, 0.4)',
+        padding: '20px 24px',
+        borderRadius: '22px',
+        background: 'linear-gradient(135deg, rgba(120, 53, 15, 0.48) 0%, rgba(15, 23, 42, 0.94) 100%)',
+        border: '2px solid rgba(251, 191, 36, 0.55)',
         display: 'flex',
         flexDirection: 'column',
-        gap: '16px',
-        boxShadow: '0 8px 30px rgba(245, 158, 11, 0.2)'
+        gap: '14px',
+        boxShadow: '0 10px 30px rgba(0, 0, 0, 0.4)'
       }}>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '12px' }}>
           <div>
-            <h3 style={{ fontSize: '1.15rem', fontWeight: 800, color: '#fbbf24', display: 'flex', alignItems: 'center', gap: '8px' }}>
+            <h3 style={{ fontSize: '1.1rem', fontWeight: 900, color: '#fde047', display: 'flex', alignItems: 'center', gap: '8px', margin: 0 }}>
               🔑 KHAY CHỮ CÁI CHÌA KHÓA BÍ MẬT (ĐÃ XÁO TRỘN)
             </h3>
-            <p style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>
+            <p style={{ fontSize: '0.84rem', color: '#e2e8f0', margin: '4px 0 0 0', fontWeight: 600 }}>
               Mỗi hàng ngang giải đúng sẽ tự động gửi 1 chữ cái chìa khóa vào khay bên dưới theo thứ tự ngẫu nhiên để học sinh đoán từ khóa!
             </p>
           </div>
 
-          <span className="badge badge-accent" style={{ background: '#f59e0b', color: '#000', fontWeight: 900, padding: '6px 14px' }}>
+          <span style={{
+            background: '#f59e0b',
+            color: '#0f172a',
+            fontWeight: 900,
+            padding: '6px 14px',
+            borderRadius: '999px',
+            fontSize: '0.84rem',
+            whiteSpace: 'nowrap'
+          }}>
             {unlockedKeyLetters.length} / {rows.length} Ô CHÌA KHÓA
           </span>
         </div>
@@ -331,11 +373,11 @@ export function CrosswordGame({ questions: propQuestions = [], teams = [], onAdd
           flexWrap: 'wrap',
           alignItems: 'center',
           justifyContent: 'center',
-          minHeight: '68px',
+          minHeight: '72px',
           padding: '16px',
-          background: 'rgba(15, 23, 42, 0.6)',
+          background: 'rgba(15, 23, 42, 0.78)',
           borderRadius: '16px',
-          border: '1.5px dashed rgba(245, 158, 11, 0.4)'
+          border: '1.5px dashed rgba(251, 191, 36, 0.55)'
         }}>
           {rows.map((row, rIdx) => {
             const isUnlocked = solvedRows.includes(rIdx);
@@ -345,20 +387,20 @@ export function CrosswordGame({ questions: propQuestions = [], teams = [], onAdd
               <div
                 key={rIdx}
                 style={{
-                  width: '46px',
-                  height: '46px',
+                  width: '48px',
+                  height: '48px',
                   borderRadius: '12px',
-                  background: isUnlocked ? 'linear-gradient(135deg, #f59e0b 0%, #d97706 100%)' : 'rgba(255,255,255,0.05)',
-                  border: isUnlocked ? '2px solid #fef08a' : '1.5px dashed rgba(255,255,255,0.2)',
+                  background: isUnlocked ? 'linear-gradient(135deg, #f59e0b 0%, #d97706 100%)' : 'rgba(51, 65, 85, 0.85)',
+                  border: isUnlocked ? '2px solid #fef08a' : '1.5px dashed #94a3b8',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
                   fontWeight: 900,
-                  fontSize: '1.3rem',
-                  color: isUnlocked ? '#ffffff' : 'rgba(255,255,255,0.2)',
-                  boxShadow: isUnlocked ? '0 0 16px rgba(245, 158, 11, 0.6)' : 'none',
-                  transition: 'all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1)',
-                  transform: isUnlocked ? 'scale(1.05)' : 'scale(1)'
+                  fontSize: '1.35rem',
+                  color: isUnlocked ? '#ffffff' : '#cbd5e1',
+                  boxShadow: isUnlocked ? '0 0 16px rgba(245, 158, 11, 0.55)' : 'none',
+                  transition: 'transform 0.3s ease, background-color 0.3s ease',
+                  transform: isUnlocked ? 'scale(1.06)' : 'scale(1)'
                 }}
               >
                 {isUnlocked && itemObj ? itemObj.char : '?'}
@@ -389,10 +431,46 @@ export function CrosswordGame({ questions: propQuestions = [], teams = [], onAdd
           overflowY: 'auto'
         }}>
             
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '20px' }}>
-              <span className="badge badge-accent">
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '20px', gap: '12px', flexWrap: 'wrap' }}>
+              <span style={{
+                background: 'rgba(245, 158, 11, 0.2)',
+                border: '1.5px solid #f59e0b',
+                color: '#fde047',
+                fontWeight: 900,
+                padding: '7px 14px',
+                borderRadius: '999px',
+                fontSize: '0.88rem'
+              }}>
                 🧩 HÀNG NGANG SỐ #{activeRowIndex + 1} ({rows[activeRowIndex].answerText.replace(/\s+/g, '').length} CHỮ CÁI)
               </span>
+
+              <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+                <span style={{
+                  background: timeLeft <= 5 ? 'rgba(239, 68, 68, 0.25)' : 'rgba(14, 165, 233, 0.2)',
+                  border: `1.5px solid ${timeLeft <= 5 ? '#ef4444' : '#38bdf8'}`,
+                  color: timeLeft <= 5 ? '#fca5a5' : '#bae6fd',
+                  fontWeight: 900,
+                  padding: '7px 14px',
+                  borderRadius: '999px',
+                  fontSize: '0.9rem'
+                }}>
+                  ⏱️ {timeLeft}s
+                </span>
+                <button
+                  onClick={handleCloseModal}
+                  style={{
+                    background: 'rgba(255,255,255,0.12)',
+                    border: '1px solid rgba(255,255,255,0.28)',
+                    color: '#f8fafc',
+                    padding: '7px 14px',
+                    borderRadius: '10px',
+                    fontWeight: 800,
+                    cursor: 'pointer'
+                  }}
+                >
+                  ✕ Đóng
+                </button>
+              </div>
             </div>
 
             <h3 style={{ fontSize: '2.3rem', fontWeight: 900, color: '#fff', marginBottom: '24px', lineHeight: 1.4, textShadow: '0 2px 8px rgba(0,0,0,0.5)' }}>
@@ -467,9 +545,13 @@ export function CrosswordGame({ questions: propQuestions = [], teams = [], onAdd
             </div>
 
             {answerState && (
-              <div style={{ padding: '16px', borderRadius: '14px', background: answerState === 'correct' ? 'rgba(16,185,129,0.15)' : 'rgba(239,68,68,0.15)', display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '10px' }}>
-                <div style={{ fontWeight: 800, color: answerState === 'correct' ? '#6ee7b7' : '#fca5a5' }}>
-                  {answerState === 'correct' ? `🎉 ĐÚNG RỒI! GIẢI THÀNH CÔNG Ô HÀNG NGANG SỐ #${activeRowIndex + 1}: "${rows[activeRowIndex].answerText}"` : `❌ TIẾC QUÁ!`}
+              <div style={{ padding: '16px 20px', borderRadius: '14px', background: answerState === 'correct' ? 'rgba(16,185,129,0.2)' : 'rgba(239,68,68,0.2)', border: `1.5px solid ${answerState === 'correct' ? '#10b981' : '#ef4444'}`, display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '10px' }}>
+                <div style={{ fontWeight: 800, fontSize: '1.05rem', color: answerState === 'correct' ? '#6ee7b7' : '#fca5a5' }}>
+                  {answerState === 'correct'
+                    ? `🎉 ĐÚNG RỒI! GIẢI THÀNH CÔNG Ô HÀNG NGANG SỐ #${activeRowIndex + 1}: "${rows[activeRowIndex].answerText}"`
+                    : (answerState === 'timeout'
+                        ? `⏰ HẾT GIỜ! Đáp án đúng là: "${rows[activeRowIndex].answerText}"`
+                        : `❌ CHƯA ĐÚNG! Đáp án đúng là: "${rows[activeRowIndex].answerText}"`)}
                 </div>
                 <button className="btn btn-primary" onClick={handleCloseModal}>
                   Đóng Hàng Ngang
