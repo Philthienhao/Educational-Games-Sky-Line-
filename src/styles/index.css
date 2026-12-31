@@ -2197,4 +2197,12 @@ body.is-modal-open .app-main-content,
   }
 }
 
+/* Hide floating support bubble when fullscreen experiments/games/modals are active */
+body.is-experiment-active .floating-thayhao-bubble-container,
+body.is-game-playing .floating-thayhao-bubble-container,
+body.is-modal-open .floating-thayhao-bubble-container {
+  display: none !important;
+}
+
+
 

@@ -220,12 +220,59 @@
     renderCatalog();
   }
 
+  // Shared offscreen canvas & cache for catalog thumbnails — avoids mounting 111
+  // simultaneous GPU <canvas> backing stores in Chromium (which drops tiles/badges).
+  const thumbDataUrlCache = new Map();
+  let sharedThumbCanvas = null;
+  let thumbObserver = null;
+
+  function getThumbDataUrl(thumbType, expObj) {
+    if (!NS.ThumbRenderer) return '';
+    const cacheKey = `${thumbType || 'default'}|${expObj ? expObj.id : 'custom'}|${expObj && Array.isArray(expObj.reagents) ? expObj.reagents.join(',') : ''}`;
+    if (thumbDataUrlCache.has(cacheKey)) return thumbDataUrlCache.get(cacheKey);
+    if (!sharedThumbCanvas) {
+      sharedThumbCanvas = document.createElement('canvas');
+      sharedThumbCanvas.width = 560;
+      sharedThumbCanvas.height = 350;
+    }
+    try {
+      NS.ThumbRenderer.drawThumb(sharedThumbCanvas, thumbType, expObj);
+      let dataUrl = '';
+      try {
+        dataUrl = sharedThumbCanvas.toDataURL('image/webp', 0.86);
+        if (!dataUrl || !dataUrl.startsWith('data:image/webp')) {
+          dataUrl = sharedThumbCanvas.toDataURL('image/jpeg', 0.88);
+        }
+      } catch (e) {
+        dataUrl = sharedThumbCanvas.toDataURL('image/png');
+      }
+      thumbDataUrlCache.set(cacheKey, dataUrl);
+      return dataUrl;
+    } catch (e) {
+      return '';
+    }
+  }
+
+  function applyThumbToImg(imgEl, thumbType, expObj) {
+    if (!imgEl || imgEl.dataset.rendered === '1') return;
+    const url = getThumbDataUrl(thumbType, expObj);
+    if (url) {
+      imgEl.src = url;
+      imgEl.dataset.rendered = '1';
+    }
+  }
+
   function renderCatalog() {
     if (!el.catalogGrid) return;
     const isMy = ui.catalogTab === 'my';
     el.catalogSubLabel.textContent = isMy ? I18n.t('catalogSubMy') : I18n.t('catalogSubPremium');
     el.catalogGradeBar.hidden = isMy;
     el.catalogTopicFilter.hidden = isMy;
+
+    if (thumbObserver) {
+      thumbObserver.disconnect();
+      thumbObserver = null;
+    }
 
     const q = (ui.catalogSearch || '').trim().toLowerCase();
     let items = [];
@@ -262,7 +309,26 @@
       return;
     }
 
-    items.forEach((item) => {
+    const pendingThumbs = new Map();
+    if ('IntersectionObserver' in global) {
+      thumbObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            const img = entry.target;
+            const meta = pendingThumbs.get(img);
+            if (meta) {
+              applyThumbToImg(img, meta.thumbType, meta.expObj);
+              pendingThumbs.delete(img);
+            }
+            thumbObserver.unobserve(img);
+          });
+        },
+        { root: el.catalogGridWrap || null, rootMargin: '420px 0px' }
+      );
+    }
+
+    items.forEach((item, index) => {
       const card = document.createElement('article');
       card.className = 'exp-card';
       const title = isMy ? item.name : I18n.pick(item.title);
@@ -281,7 +347,7 @@
 
       card.innerHTML = `
         <div class="exp-card-thumb">
-          <canvas width="560" height="350"></canvas>
+          <img class="exp-card-thumb-img" alt="${escapeHtml(title)}" decoding="async" />
           <span class="exp-card-mode-tag">${modeTag}</span>
           <span class="exp-card-badge ${isMy ? 'badge-sandbox' : ''}">${escapeHtml(badge)}</span>
         </div>
@@ -296,8 +362,14 @@
         </div>
       `;
 
-      const thumbCanvas = card.querySelector('canvas');
-      if (NS.ThumbRenderer) NS.ThumbRenderer.drawThumb(thumbCanvas, thumbType, isMy ? null : item);
+      const thumbImg = card.querySelector('img.exp-card-thumb-img');
+      const expObjForThumb = isMy ? null : item;
+      if (index < 12 || !thumbObserver) {
+        applyThumbToImg(thumbImg, thumbType, expObjForThumb);
+      } else {
+        pendingThumbs.set(thumbImg, { thumbType, expObj: expObjForThumb });
+        thumbObserver.observe(thumbImg);
+      }
 
       card.addEventListener('click', (e) => {
         const delBtn = e.target.closest('.exp-card-del');

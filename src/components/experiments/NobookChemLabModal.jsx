@@ -34,6 +34,7 @@ export function NobookChemLabModal({ experiment, initialFilter = {}, onClose }) 
   const iframeSrc = useMemo(() => {
     const params = new URLSearchParams();
     params.set('host', 'donghedayhoc');
+    params.set('v', '20261231fix');
 
     if (viewMode === 'experiment' && experiment?.nobookId) {
       params.set('exp', experiment.nobookId);
@@ -257,7 +258,6 @@ export function NobookChemLabModal({ experiment, initialFilter = {}, onClose }) 
         src={iframeSrc}
         title={displayTitle}
         allow="fullscreen; autoplay"
-        allowFullScreen
         style={{
           flex: 1,
           width: '100%',
