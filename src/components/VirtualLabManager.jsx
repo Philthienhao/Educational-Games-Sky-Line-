@@ -328,21 +328,21 @@ export function VirtualLabManager({ currentUser, onOpenGeoExperiments, onCheckTr
                 })
               }
               style={{
-                background: 'linear-gradient(135deg, #0f172a 0%, #0369a1 100%)',
+                background: 'linear-gradient(135deg, #f59e0b 0%, #ea580c 100%)',
                 color: '#ffffff',
-                border: '1.5px solid rgba(56, 189, 248, 0.45)',
-                borderRadius: '12px',
-                padding: '12px 18px',
+                border: '1.5px solid rgba(254, 240, 138, 0.75)',
+                borderRadius: '14px',
+                padding: '13px 22px',
                 fontWeight: 900,
-                fontSize: '0.86rem',
+                fontSize: '0.92rem',
                 cursor: 'pointer',
                 display: 'flex',
                 alignItems: 'center',
                 gap: '8px',
-                boxShadow: '0 4px 16px rgba(2, 132, 199, 0.3)'
+                boxShadow: '0 6px 20px rgba(234, 88, 12, 0.35)'
               }}
             >
-              <FlaskConical size={18} color="#7dd3fc" /> Kho ChemLab 2.5D ({nobookCount} TN)
+              <FlaskConical size={19} color="#fef08a" /> Mở Kho ChemLab 2.5D ({nobookCount} TN)
             </button>
 
             <button 
@@ -413,34 +413,228 @@ export function VirtualLabManager({ currentUser, onOpenGeoExperiments, onCheckTr
         </div>
       </div>
 
-      {/* Featured 3D NOBOOK Whiteboard Experiment Hero Card */}
+      {/* FLAGSHIP #1 HERO SHOWCASE: Kho ChemLab 2.5D (112 Thí Nghiệm) */}
+      <div
+        style={{
+          background: 'linear-gradient(135deg, #0b192e 0%, #0f3d73 52%, #0d7a7b 100%)',
+          borderRadius: '24px',
+          padding: '28px 32px',
+          border: '2px solid rgba(56, 189, 248, 0.72)',
+          boxShadow: '0 14px 36px rgba(11, 25, 46, 0.24)',
+          marginBottom: '20px',
+          color: '#ffffff',
+          display: 'flex',
+          flexDirection: 'column',
+          gap: '20px',
+          position: 'relative',
+          overflow: 'hidden',
+        }}
+      >
+        <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: '22px' }}>
+          <div style={{ flex: '1 1 420px', minWidth: '280px' }}>
+            <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '8px', marginBottom: '10px' }}>
+              <span
+                style={{
+                  background: '#f59e0b',
+                  color: '#0f172a',
+                  fontSize: '0.72rem',
+                  fontWeight: 900,
+                  padding: '4px 10px',
+                  borderRadius: '999px',
+                  letterSpacing: '0.4px',
+                  textTransform: 'uppercase',
+                }}
+              >
+                ★ KHO CHÍNH NỔI BẬT
+              </span>
+              <span
+                style={{
+                  background: 'rgba(56, 189, 248, 0.18)',
+                  color: '#bae6fd',
+                  border: '1px solid rgba(125, 211, 252, 0.45)',
+                  fontSize: '0.76rem',
+                  fontWeight: 800,
+                  padding: '3px 10px',
+                  borderRadius: '999px',
+                }}
+              >
+                KNTT · GDPT 2018 · Toàn màn hình
+              </span>
+            </div>
+
+            <h2 style={{ fontSize: 'clamp(1.35rem, 2.2vw, 1.8rem)', fontWeight: 900, color: '#ffffff', margin: '0 0 8px 0', lineHeight: 1.25 }}>
+              Kho Thí Nghiệm Hóa Học &amp; KHTN 2.5D — ChemLab Studio
+            </h2>
+            <p style={{ fontSize: '0.92rem', color: '#e2e8f0', margin: '0 0 14px 0', lineHeight: 1.5, maxWidth: '720px', fontWeight: 500 }}>
+              Thao tác trực tiếp trên bàn thí nghiệm 2.5D sinh động: kéo thả dụng cụ &amp; hóa chất, đun đèn cồn, đo pH, xem sổ thí nghiệm kèm PTHH, nhật ký quan sát và làm bài trắc nghiệm ngay sau khi thực hành.
+            </p>
+
+            {/* 4 Key Stats Row */}
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px' }}>
+              {[
+                { num: `${nobookCount}`, lbl: 'Bài thí nghiệm' },
+                { num: '120', lbl: 'Hóa chất thực tế' },
+                { num: '560', lbl: 'Câu trắc nghiệm' },
+                { num: '2', lbl: 'Lab chuyên sâu' },
+              ].map((stat) => (
+                <div
+                  key={stat.lbl}
+                  style={{
+                    background: 'rgba(15, 23, 42, 0.42)',
+                    border: '1px solid rgba(148, 197, 244, 0.3)',
+                    borderRadius: '12px',
+                    padding: '8px 14px',
+                    display: 'flex',
+                    alignItems: 'baseline',
+                    gap: '6px',
+                  }}
+                >
+                  <span style={{ fontSize: '1.08rem', fontWeight: 900, color: '#fde047' }}>{stat.num}</span>
+                  <span style={{ fontSize: '0.78rem', fontWeight: 700, color: '#e2e8f0' }}>{stat.lbl}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', alignItems: 'stretch', minWidth: '240px' }}>
+            <button
+              onClick={() =>
+                handleLaunchExperiment({
+                  id: 'nobook_chemlab_catalog',
+                  title: 'ChemLab Studio 2.5D — Thư Viện 112 Thí Nghiệm Hóa Học & KHTN',
+                  openFullCatalog: true,
+                })
+              }
+              style={{
+                background: 'linear-gradient(135deg, #f59e0b 0%, #ea580c 100%)',
+                color: '#ffffff',
+                border: '2px solid rgba(254, 240, 138, 0.85)',
+                borderRadius: '16px',
+                padding: '16px 28px',
+                fontWeight: 900,
+                fontSize: '1.02rem',
+                cursor: 'pointer',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                gap: '10px',
+                boxShadow: '0 8px 24px rgba(234, 88, 12, 0.45)',
+                whiteSpace: 'nowrap',
+              }}
+            >
+              <Play size={20} fill="#ffffff" /> Mở Kho ChemLab 2.5D ({nobookCount} TN)
+            </button>
+
+            <button
+              onClick={() =>
+                handleLaunchExperiment({
+                  id: 'nobook_sandbox',
+                  nobookId: 'sandbox',
+                  isSandbox: true,
+                  title: 'Phòng Thí Nghiệm Tự Do — ChemLab Sandbox 2.5D',
+                  source: 'nobook-chem-lab',
+                  interactiveType: 'nobook_chem_lab',
+                })
+              }
+              style={{
+                background: 'rgba(255, 255, 255, 0.12)',
+                color: '#ffffff',
+                border: '1.5px solid rgba(186, 230, 253, 0.5)',
+                borderRadius: '12px',
+                padding: '10px 18px',
+                fontWeight: 800,
+                fontSize: '0.86rem',
+                cursor: 'pointer',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                gap: '7px',
+                whiteSpace: 'nowrap',
+              }}
+            >
+              <Sparkles size={16} color="#7dd3fc" /> Vào Sandbox Tự Do 2.5D
+            </button>
+          </div>
+        </div>
+
+        {/* Quick Grade Launch Chips */}
+        <div
+          style={{
+            display: 'flex',
+            flexWrap: 'wrap',
+            alignItems: 'center',
+            gap: '8px',
+            paddingTop: '14px',
+            borderTop: '1px solid rgba(186, 230, 253, 0.22)',
+          }}
+        >
+          <span style={{ fontSize: '0.78rem', fontWeight: 800, color: '#bae6fd', marginRight: '4px' }}>
+            Mở nhanh theo khối:
+          </span>
+          {[
+            { grade: '8', label: 'KHTN 8 (20)' },
+            { grade: '9', label: 'KHTN 9 (16)' },
+            { grade: '10', label: 'Hóa 10 (15)' },
+            { grade: '11', label: 'Hóa 11 (31)' },
+            { grade: '12', label: 'Hóa 12 (29)' },
+          ].map((item) => (
+            <button
+              key={item.grade}
+              onClick={() => {
+                setSelectedGrade(item.grade);
+                setSelectedSource('nobook');
+                handleLaunchExperiment({
+                  id: `nobook_catalog_${item.grade}`,
+                  title: `ChemLab Studio 2.5D — ${item.label}`,
+                  openFullCatalog: true,
+                  initialGrade: GRADE_TO_NOBOOK_KEY[item.grade] || 'all',
+                });
+              }}
+              style={{
+                background: 'rgba(15, 23, 42, 0.45)',
+                color: '#f8fafc',
+                border: '1px solid rgba(125, 211, 252, 0.42)',
+                borderRadius: '999px',
+                padding: '6px 14px',
+                fontSize: '0.8rem',
+                fontWeight: 800,
+                cursor: 'pointer',
+              }}
+            >
+              {item.label}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {/* Secondary Compact Card: Fe₂O₃ 3D Interactive Experiment */}
       <div style={{
-        background: 'linear-gradient(135deg, #0f172a 0%, #064e3b 50%, #0d9488 100%)',
-        borderRadius: '20px',
-        padding: '22px 28px',
-        border: '2px solid rgba(245, 158, 11, 0.6)',
-        boxShadow: '0 8px 32px rgba(245, 158, 11, 0.25)',
-        marginBottom: '28px',
+        background: 'linear-gradient(135deg, #f8fafc 0%, #f0fdfa 100%)',
+        borderRadius: '18px',
+        padding: '16px 22px',
+        border: '1.5px solid rgba(13, 148, 136, 0.3)',
+        boxShadow: '0 4px 16px rgba(15, 23, 42, 0.05)',
+        marginBottom: '24px',
         display: 'flex',
         flexWrap: 'wrap',
         justifyContent: 'space-between',
         alignItems: 'center',
-        gap: '16px'
+        gap: '14px'
       }}>
         <div style={{ flex: 1, minWidth: '280px' }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '6px' }}>
-            <span style={{ background: '#0284c7', color: '#fff', fontSize: '0.72rem', fontWeight: 900, padding: '3px 8px', borderRadius: '6px', textTransform: 'uppercase' }}>
-              MÔ PHỎNG 3D TƯƠNG TÁC
+          <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '4px' }}>
+            <span style={{ background: '#0d9488', color: '#fff', fontSize: '0.68rem', fontWeight: 900, padding: '2px 8px', borderRadius: '6px', textTransform: 'uppercase' }}>
+              3D TƯƠNG TÁC
             </span>
-            <span style={{ color: '#fde047', fontSize: '0.8rem', fontWeight: 800 }}>
+            <span style={{ color: '#0f766e', fontSize: '0.78rem', fontWeight: 800 }}>
               Bảng Tương Tác Cảm Ứng
             </span>
           </div>
-          <h2 style={{ fontSize: '1.25rem', fontWeight: 900, color: '#ffffff', margin: '0 0 6px 0' }}>
+          <h2 style={{ fontSize: '1.06rem', fontWeight: 900, color: '#0f172a', margin: '0 0 3px 0' }}>
             🧪 Thí Nghiệm 3D: Khử Sắt(III) Oxit (Fe₂O₃) Bằng Khí CO
           </h2>
-          <p style={{ fontSize: '0.85rem', color: '#e2e8f0', margin: 0, lineHeight: 1.4, fontWeight: 500 }}>
-            Mô phỏng 3D trực quan như trong video: Thìa Spatula đong bột, quẹt diêm đốt đèn cồn, điều chỉnh giá nâng lò xo Scissor Jack, bình khí CO, kính hiển vi phân tử & bảng thông số real-time.
+          <p style={{ fontSize: '0.82rem', color: '#475569', margin: 0, lineHeight: 1.4, fontWeight: 500 }}>
+            Thìa Spatula đong bột, quẹt diêm đốt đèn cồn, điều chỉnh giá nâng lò xo, bình khí CO, kính hiển vi phân tử &amp; bảng thông số real-time.
           </p>
         </div>
 
@@ -474,22 +668,22 @@ export function VirtualLabManager({ currentUser, onOpenGeoExperiments, onCheckTr
             interactiveType: 'chem9_fe2o3_co'
           })}
           style={{
-            background: 'linear-gradient(135deg, #f59e0b 0%, #ef4444 100%)',
+            background: '#0f766e',
             color: '#ffffff',
             border: 'none',
-            borderRadius: '14px',
-            padding: '14px 24px',
-            fontWeight: 900,
-            fontSize: '0.95rem',
+            borderRadius: '12px',
+            padding: '10px 18px',
+            fontWeight: 800,
+            fontSize: '0.86rem',
             cursor: 'pointer',
             display: 'flex',
             alignItems: 'center',
-            gap: '10px',
-            boxShadow: '0 6px 20px rgba(245, 158, 11, 0.45)',
+            gap: '8px',
+            boxShadow: '0 4px 12px rgba(15, 118, 110, 0.25)',
             whiteSpace: 'nowrap'
           }}
         >
-          <Play size={20} fill="#ffffff" /> ▶️ Trải Nghiệm Thí Nghiệm 3D NOBOOK Ngay!
+          <Play size={16} fill="#ffffff" /> Mở thí nghiệm 3D
         </button>
       </div>
 

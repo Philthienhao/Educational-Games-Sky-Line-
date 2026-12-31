@@ -41,8 +41,9 @@ export function NobookChemLabModal({ experiment, initialFilter = {}, onClose }) 
     } else if (viewMode === 'sandbox') {
       params.set('tab', 'sandbox');
     } else {
-      if (initialFilter.grade && initialFilter.grade !== 'all') {
-        params.set('grade', initialFilter.grade);
+      const targetGrade = experiment?.initialGrade || initialFilter.grade;
+      if (targetGrade && targetGrade !== 'all') {
+        params.set('grade', targetGrade);
       }
       if (initialFilter.topic && initialFilter.topic !== 'all') {
         params.set('topic', initialFilter.topic);
@@ -50,7 +51,7 @@ export function NobookChemLabModal({ experiment, initialFilter = {}, onClose }) 
     }
 
     return `/nobook-chem-lab/index.html?${params.toString()}`;
-  }, [viewMode, experiment?.nobookId, initialFilter.grade, initialFilter.topic]);
+  }, [viewMode, experiment?.nobookId, experiment?.initialGrade, initialFilter.grade, initialFilter.topic]);
 
   const toggleFullscreen = () => {
     try {
