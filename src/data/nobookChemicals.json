@@ -1,0 +1,2419 @@
+{
+  "KMnO4": {
+    "id": "KMnO4",
+    "formula": "KMnO₄",
+    "name": {
+      "vi": "Potassium permanganate (Thuốc tím)",
+      "en": "Potassium Permanganate"
+    },
+    "state": "solid",
+    "category": "solids",
+    "solidForm": "crystals",
+    "color": "#34133e",
+    "accent": "#a855f7",
+    "bottleStyle": "amber",
+    "ghs": [
+      "oxidizer",
+      "irritant"
+    ],
+    "desc": {
+      "vi": "Tinh thể tím đen, nhiệt phân tạo O₂",
+      "en": "Dark purple crystals; yields O₂ on heating"
+    }
+  },
+  "CaCO3": {
+    "id": "CaCO3",
+    "formula": "CaCO₃ (viên)",
+    "name": {
+      "vi": "Đá vôi dạng viên (CaCO₃)",
+      "en": "Marble Chips (CaCO₃)"
+    },
+    "state": "solid",
+    "category": "solids",
+    "solidForm": "chips",
+    "color": "#e5e7eb",
+    "accent": "#cbd5e1",
+    "bottleStyle": "clear",
+    "ghs": [],
+    "desc": {
+      "vi": "Mảnh đá vôi 1,0 g, phản ứng với acid tạo CO₂",
+      "en": "Marble chips (1.0 g); reacts with acid to give CO₂"
+    }
+  },
+  "CaCO3_pwd": {
+    "id": "CaCO3_pwd",
+    "formula": "CaCO₃ (bột)",
+    "name": {
+      "vi": "Đá vôi dạng bột mịn",
+      "en": "Powdered CaCO₃"
+    },
+    "state": "solid",
+    "category": "solids",
+    "solidForm": "powder",
+    "color": "#f1f5f9",
+    "accent": "#e2e8f0",
+    "bottleStyle": "clear",
+    "ghs": [],
+    "desc": {
+      "vi": "Bột mịn 1,0 g — diện tích tiếp xúc lớn, phản ứng rất nhanh",
+      "en": "Fine powder (1.0 g) — high surface area; reacts rapidly with HCl"
+    }
+  },
+  "Mg": {
+    "id": "Mg",
+    "formula": "Mg",
+    "name": {
+      "vi": "Kim loại Magnesium (Dải/phoi)",
+      "en": "Magnesium Ribbon (Mg)"
+    },
+    "state": "solid",
+    "category": "solids",
+    "solidForm": "ribbon",
+    "color": "#d8e2ec",
+    "accent": "#f8fafc",
+    "bottleStyle": "clear",
+    "ghs": [
+      "flammable"
+    ],
+    "desc": {
+      "vi": "Ánh kim trắng bạc, cháy sáng trắng chói & phản ứng mạnh với acid",
+      "en": "Silvery ribbon; burns blinding white & reacts vigorously with acid"
+    }
+  },
+  "Zn": {
+    "id": "Zn",
+    "formula": "Zn",
+    "name": {
+      "vi": "Kim loại Zinc (Hạt kẽm)",
+      "en": "Zinc Granules (Zn)"
+    },
+    "state": "solid",
+    "category": "solids",
+    "solidForm": "granules",
+    "color": "#9ca8b8",
+    "accent": "#cbd5e1",
+    "bottleStyle": "clear",
+    "ghs": [],
+    "desc": {
+      "vi": "Hạt kẽm xám bạc, điều chế H₂ với HCl/H₂SO₄",
+      "en": "Bluish-silver granules for steady H₂ generation"
+    }
+  },
+  "Fe": {
+    "id": "Fe",
+    "formula": "Fe (bột)",
+    "name": {
+      "vi": "Bột sắt (Fe)",
+      "en": "Iron Powder (Fe)"
+    },
+    "state": "solid",
+    "category": "solids",
+    "solidForm": "powder",
+    "color": "#4b5563",
+    "accent": "#94a3b8",
+    "bottleStyle": "clear",
+    "ghs": [],
+    "desc": {
+      "vi": "Bột sắt màu xám đen mịn, bị nam châm hút, phản ứng với acid và lưu huỳnh",
+      "en": "Fine dark-grey magnetic iron powder; reacts with acids & sulfur"
+    }
+  },
+  "Fe_nail": {
+    "id": "Fe_nail",
+    "formula": "Đinh Fe",
+    "name": {
+      "vi": "Đinh sắt sạch (Fe)",
+      "en": "Clean Iron Nails (Fe)"
+    },
+    "state": "solid",
+    "category": "solids",
+    "solidForm": "nail",
+    "color": "#788496",
+    "accent": "#cbd5e1",
+    "bottleStyle": "clear",
+    "ghs": [],
+    "desc": {
+      "vi": "Đinh sắt đã đánh sạch gỉ, dùng panh gắp thả vào dd CuSO₄/HCl",
+      "en": "Sanded clean steel iron nails; pick with forceps"
+    }
+  },
+  "Fe_Cu_nail": {
+    "id": "Fe_Cu_nail",
+    "formula": "Đinh Fe–Cu",
+    "name": {
+      "vi": "Đinh sắt quấn dây đồng (Fe–Cu)",
+      "en": "Copper-Wrapped Iron Nail (Fe–Cu)"
+    },
+    "state": "solid",
+    "category": "solids",
+    "solidForm": "nail_cu",
+    "color": "#8b7355",
+    "accent": "#e29563",
+    "bottleStyle": "clear",
+    "ghs": [],
+    "desc": {
+      "vi": "Đinh Fe tiếp xúc trực tiếp dây Cu → ăn mòn điện hóa cực nhanh trong NaCl",
+      "en": "Iron nail wrapped with copper wire → rapid galvanic corrosion in NaCl"
+    }
+  },
+  "Fe_Zn_nail": {
+    "id": "Fe_Zn_nail",
+    "formula": "Đinh Fe–Zn",
+    "name": {
+      "vi": "Đinh sắt quấn dây kẽm (Fe–Zn)",
+      "en": "Zinc-Wrapped Iron Nail (Fe–Zn)"
+    },
+    "state": "solid",
+    "category": "solids",
+    "solidForm": "nail_zn",
+    "color": "#94a3b8",
+    "accent": "#cbd5e1",
+    "bottleStyle": "clear",
+    "ghs": [],
+    "desc": {
+      "vi": "Đinh Fe tiếp xúc trực tiếp dây Zn → Zn hy sinh bảo vệ Fe không gỉ",
+      "en": "Iron nail wrapped with zinc wire → cathodic sacrificial protection"
+    }
+  },
+  "CuSO4_s": {
+    "id": "CuSO4_s",
+    "formula": "CuSO₄ (r)",
+    "name": {
+      "vi": "Tinh thể CuSO₄ (Hạt xanh)",
+      "en": "Copper(II) Sulfate Granules"
+    },
+    "state": "solid",
+    "category": "solids",
+    "solidForm": "granules",
+    "color": "#0ea5e9",
+    "accent": "#38bdf8",
+    "bottleStyle": "clear",
+    "ghs": [
+      "irritant"
+    ],
+    "desc": {
+      "vi": "Hạt tinh thể màu xanh lam, tan trong nước tạo dung dịch màu xanh lam",
+      "en": "Blue crystalline granules; dissolves in water to sky-blue solution"
+    }
+  },
+  "Cu": {
+    "id": "Cu",
+    "formula": "Cu",
+    "name": {
+      "vi": "Kim loại Copper (Lá/phoi đồng)",
+      "en": "Copper Turnings / Foil (Cu)"
+    },
+    "state": "solid",
+    "category": "solids",
+    "solidForm": "chips",
+    "color": "#c8713e",
+    "accent": "#e29563",
+    "bottleStyle": "clear",
+    "ghs": [],
+    "desc": {
+      "vi": "Đỏ cam ánh kim; đẩy Ag từ AgNO₃, tan trong H₂SO₄ đặc nóng",
+      "en": "Reddish metal; displaces Ag, reacts with hot conc. H₂SO₄"
+    }
+  },
+  "Cu_wire": {
+    "id": "Cu_wire",
+    "formula": "Dây Cu xoắn",
+    "name": {
+      "vi": "Dây đồng xoắn (Cu)",
+      "en": "Coiled Copper Wire (Cu)"
+    },
+    "state": "solid",
+    "category": "solids",
+    "solidForm": "cu_wire",
+    "color": "#d97736",
+    "accent": "#f59e0b",
+    "bottleStyle": "clear",
+    "ghs": [],
+    "desc": {
+      "vi": "Dây đồng đỏ xoắn lò xo dùng cho phản ứng đẩy bạc (cây bạc Ag)",
+      "en": "Coiled copper wire for dendritic silver crystal growth in AgNO₃"
+    }
+  },
+  "Al": {
+    "id": "Al",
+    "formula": "Al",
+    "name": {
+      "vi": "Kim loại Aluminium (Bột nhôm)",
+      "en": "Aluminium Powder (Al)"
+    },
+    "state": "solid",
+    "category": "solids",
+    "solidForm": "powder",
+    "color": "#cbd5e1",
+    "accent": "#e2e8f0",
+    "bottleStyle": "clear",
+    "ghs": [
+      "flammable"
+    ],
+    "desc": {
+      "vi": "Bột trắng bạc, cháy mạnh với S khi đun nóng",
+      "en": "Silvery powder; reacts exothermically with sulfur"
+    }
+  },
+  "Li": {
+    "id": "Li",
+    "formula": "Li",
+    "name": {
+      "vi": "Kim loại Lithium (Nhóm IA)",
+      "en": "Lithium Metal (Li)"
+    },
+    "state": "solid",
+    "category": "solids",
+    "solidForm": "alkali_chunk",
+    "color": "#cbd5e1",
+    "accent": "#f43f5e",
+    "bottleStyle": "amber",
+    "ghs": [
+      "flammable",
+      "corrosive"
+    ],
+    "desc": {
+      "vi": "Kim loại nhẹ nhất bảo quản trong dầu, sủi bọt nhanh trên mặt nước",
+      "en": "Lightest alkali metal stored under oil; fizzes briskly on water"
+    }
+  },
+  "Na": {
+    "id": "Na",
+    "formula": "Na",
+    "name": {
+      "vi": "Kim loại Sodium (Natri)",
+      "en": "Sodium Metal (Na)"
+    },
+    "state": "solid",
+    "category": "solids",
+    "solidForm": "alkali_chunk",
+    "color": "#dbe2ea",
+    "accent": "#f59e0b",
+    "bottleStyle": "amber",
+    "ghs": [
+      "flammable",
+      "corrosive"
+    ],
+    "desc": {
+      "vi": "Bảo quản trong dầu hỏa; dùng panh gắp & thấm dầu trước khi thả nước/cồn khan",
+      "en": "Stored under oil; handle with forceps and blot dry before water/ethanol"
+    }
+  },
+  "K": {
+    "id": "K",
+    "formula": "K",
+    "name": {
+      "vi": "Kim loại Potassium (Kali)",
+      "en": "Potassium Metal (K)"
+    },
+    "state": "solid",
+    "category": "solids",
+    "solidForm": "alkali_chunk",
+    "color": "#e2e8f0",
+    "accent": "#c084fc",
+    "bottleStyle": "amber",
+    "ghs": [
+      "flammable",
+      "corrosive"
+    ],
+    "desc": {
+      "vi": "Hoạt động cực mạnh với nước kèm ngọn lửa tím hoa cà",
+      "en": "Reacts violently with water with lilac flame & sparks"
+    }
+  },
+  "S": {
+    "id": "S",
+    "formula": "S",
+    "name": {
+      "vi": "Bột Sulfur (Lưu huỳnh vàng)",
+      "en": "Sulfur Powder (S)"
+    },
+    "state": "solid",
+    "category": "solids",
+    "solidForm": "powder",
+    "color": "#eab308",
+    "accent": "#facc15",
+    "bottleStyle": "clear",
+    "ghs": [
+      "flammable"
+    ],
+    "desc": {
+      "vi": "Bột màu vàng, phản ứng với Fe/Al/O₂ khi đun nóng",
+      "en": "Yellow powder; reacts with Fe, Al, and O₂ on heating"
+    }
+  },
+  "CuO": {
+    "id": "CuO",
+    "formula": "CuO",
+    "name": {
+      "vi": "Copper(II) oxide (Bột đen)",
+      "en": "Copper(II) Oxide (CuO)"
+    },
+    "state": "solid",
+    "category": "solids",
+    "solidForm": "powder",
+    "color": "#1e2126",
+    "accent": "#475569",
+    "bottleStyle": "clear",
+    "ghs": [],
+    "desc": {
+      "vi": "Bột đen, tan trong acid nóng tạo dd Cu²⁺ xanh lam",
+      "en": "Black powder; dissolves in warm acid to blue Cu²⁺"
+    }
+  },
+  "Fe2O3": {
+    "id": "Fe2O3",
+    "formula": "Fe₂O₃",
+    "name": {
+      "vi": "Iron(III) oxide (Bột đỏ nâu)",
+      "en": "Iron(III) Oxide (Fe₂O₃)"
+    },
+    "state": "solid",
+    "category": "solids",
+    "solidForm": "powder",
+    "color": "#8f3422",
+    "accent": "#b44830",
+    "bottleStyle": "clear",
+    "ghs": [],
+    "desc": {
+      "vi": "Bột đỏ nâu, tan trong acid nóng tạo dd vàng nâu",
+      "en": "Rust-red powder; dissolves in warm acid to amber Fe³⁺"
+    }
+  },
+  "CaO": {
+    "id": "CaO",
+    "formula": "CaO",
+    "name": {
+      "vi": "Calcium oxide (Vôi sống)",
+      "en": "Quicklime (CaO)"
+    },
+    "state": "solid",
+    "category": "solids",
+    "solidForm": "chips",
+    "color": "#f1f5f9",
+    "accent": "#e2e8f0",
+    "bottleStyle": "clear",
+    "ghs": [
+      "corrosive"
+    ],
+    "desc": {
+      "vi": "Chất rắn trắng tỏa nhiệt mạnh khi tác dụng với nước tạo Ca(OH)₂",
+      "en": "White solid reacting exothermically with water to form Ca(OH)₂"
+    }
+  },
+  "MnO2": {
+    "id": "MnO2",
+    "formula": "MnO₂",
+    "name": {
+      "vi": "Bột Manganese(IV) oxide",
+      "en": "Manganese Dioxide Catalyst"
+    },
+    "state": "solid",
+    "category": "solids",
+    "solidForm": "powder",
+    "color": "#1f242c",
+    "accent": "#64748b",
+    "bottleStyle": "clear",
+    "ghs": [
+      "oxidizer"
+    ],
+    "desc": {
+      "vi": "Chất xúc tác đen (không bị tiêu hao) phân hủy nhanh H₂O₂ thành O₂",
+      "en": "Black catalyst (unconsumed) accelerating H₂O₂ decomposition"
+    }
+  },
+  "NaCl_s": {
+    "id": "NaCl_s",
+    "formula": "NaCl (r)",
+    "name": {
+      "vi": "Muối ăn khan (NaCl rắn)",
+      "en": "Solid Sodium Chloride"
+    },
+    "state": "solid",
+    "category": "solids",
+    "solidForm": "crystals",
+    "color": "#f8fafc",
+    "accent": "#cbd5e1",
+    "bottleStyle": "clear",
+    "ghs": [],
+    "desc": {
+      "vi": "Tinh thể trắng, độ tan ≈36 g/100 mL nước ở 25°C; khan không dẫn điện",
+      "en": "White crystals; solubility ~36 g/100 mL at 25°C; non-conductive dry"
+    }
+  },
+  "NaHCO3": {
+    "id": "NaHCO3",
+    "formula": "NaHCO₃",
+    "name": {
+      "vi": "Baking soda rắn (NaHCO₃)",
+      "en": "Sodium Bicarbonate Solid"
+    },
+    "state": "solid",
+    "category": "solids",
+    "solidForm": "powder",
+    "color": "#f8fafc",
+    "accent": "#e2e8f0",
+    "bottleStyle": "clear",
+    "ghs": [],
+    "desc": {
+      "vi": "Bột trắng, trung hòa acid dư (sủi CO₂) và thử HCl thu nhiệt nhẹ",
+      "en": "White powder; neutralizes excess acid with CO₂ fizz (slightly endothermic)"
+    }
+  },
+  "Na2SO3": {
+    "id": "Na2SO3",
+    "formula": "Na₂SO₃",
+    "name": {
+      "vi": "Sodium sulfite (Na₂SO₃)",
+      "en": "Sodium Sulfite Solid"
+    },
+    "state": "solid",
+    "category": "solids",
+    "solidForm": "crystals",
+    "color": "#f1f5f9",
+    "accent": "#cbd5e1",
+    "bottleStyle": "clear",
+    "ghs": [],
+    "desc": {
+      "vi": "Muối rắn phản ứng với H₂SO₄ loãng điều chế khí SO₂",
+      "en": "White crystalline salt reacting with dilute acid to evolve SO₂"
+    }
+  },
+  "NH4Cl_s": {
+    "id": "NH4Cl_s",
+    "formula": "NH₄Cl",
+    "name": {
+      "vi": "Phân đạm NH₄Cl rắn",
+      "en": "Ammonium Chloride Solid"
+    },
+    "state": "solid",
+    "category": "solids",
+    "solidForm": "crystals",
+    "color": "#f1f5f9",
+    "accent": "#93c5fd",
+    "bottleStyle": "clear",
+    "ghs": [
+      "irritant"
+    ],
+    "desc": {
+      "vi": "Giải phóng NH₃ khi đun NaOH; hòa tan vào nước là quá trình thu nhiệt",
+      "en": "Releases NH₃ with warm NaOH; dissolves endothermically in water"
+    }
+  },
+  "KNO3_s": {
+    "id": "KNO3_s",
+    "formula": "KNO₃",
+    "name": {
+      "vi": "Phân đạm KNO₃ rắn",
+      "en": "Potassium Nitrate Solid"
+    },
+    "state": "solid",
+    "category": "solids",
+    "solidForm": "crystals",
+    "color": "#f1f5f9",
+    "accent": "#cbd5e1",
+    "bottleStyle": "clear",
+    "ghs": [
+      "oxidizer"
+    ],
+    "desc": {
+      "vi": "Không giải phóng khí NH₃ khi đun với NaOH (mẫu đối chứng)",
+      "en": "Does not release NH₃ gas when warmed with NaOH (control)"
+    }
+  },
+  "CH3COONa_s": {
+    "id": "CH3COONa_s",
+    "formula": "CH₃COONa",
+    "name": {
+      "vi": "Tinh thể Sodium acetate",
+      "en": "Sodium Acetate Crystals"
+    },
+    "state": "solid",
+    "category": "solids",
+    "solidForm": "crystals",
+    "color": "#f8fafc",
+    "accent": "#f472b6",
+    "bottleStyle": "clear",
+    "ghs": [],
+    "desc": {
+      "vi": "Làm chuyển dịch cân bằng thủy phân về phía OH⁻ khi tan",
+      "en": "Shifts hydrolysis equilibrium toward pink OH⁻ as it dissolves"
+    }
+  },
+  "CaC2": {
+    "id": "CaC2",
+    "formula": "CaC₂",
+    "name": {
+      "vi": "Đất đèn (Calcium carbide)",
+      "en": "Calcium Carbide (CaC₂)"
+    },
+    "state": "solid",
+    "category": "solids",
+    "solidForm": "chips",
+    "color": "#57534e",
+    "accent": "#78716c",
+    "bottleStyle": "amber",
+    "ghs": [
+      "flammable"
+    ],
+    "desc": {
+      "vi": "Phản ứng mạnh với nước sinh khí acetylene C₂H₂ và vẩn đục Ca(OH)₂",
+      "en": "Reacts vigorously with water producing C₂H₂ gas & white Ca(OH)₂"
+    }
+  },
+  "Sucrose_s": {
+    "id": "Sucrose_s",
+    "formula": "Đường mía",
+    "name": {
+      "vi": "Đường mía (C₁₂H₂₂O₁₁)",
+      "en": "Cane Sugar (Sucrose)"
+    },
+    "state": "solid",
+    "category": "solids",
+    "solidForm": "crystals",
+    "color": "#fefce8",
+    "accent": "#fde68a",
+    "bottleStyle": "clear",
+    "ghs": [],
+    "desc": {
+      "vi": "Bị H₂SO₄ đặc than hóa thành khối bọt carbon đen xốp trào lên cao",
+      "en": "Dehydrated into rising porous black carbon sponge by conc. H₂SO₄"
+    }
+  },
+  "Cotton": {
+    "id": "Cotton",
+    "formula": "Cellulose",
+    "name": {
+      "vi": "Bông sạch (Cellulose)",
+      "en": "Cotton (Cellulose)"
+    },
+    "state": "solid",
+    "category": "solids",
+    "solidForm": "cotton",
+    "color": "#ffffff",
+    "accent": "#e2e8f0",
+    "bottleStyle": "clear",
+    "ghs": [],
+    "desc": {
+      "vi": "Tan trong nước Schweizer, thủy phân trong H₂SO₄ 70%, nitro hóa thành bông thuốc súng",
+      "en": "Dissolves in Schweizer reagent; hydrolyzes in 70% H₂SO₄; nitrates to guncotton"
+    }
+  },
+  "VitC": {
+    "id": "VitC",
+    "formula": "Viên C sủi",
+    "name": {
+      "vi": "Viên Vitamin C sủi",
+      "en": "Effervescent Vitamin C"
+    },
+    "state": "solid",
+    "category": "solids",
+    "solidForm": "tablet",
+    "color": "#fb923c",
+    "accent": "#f97316",
+    "bottleStyle": "clear",
+    "ghs": [],
+    "desc": {
+      "vi": "Viên nén sủi bọt nhanh hơn 3–4 lần trong nước nóng",
+      "en": "Tablet effervesces 3–4× faster in hot water"
+    }
+  },
+  "MilkPwd": {
+    "id": "MilkPwd",
+    "formula": "Sữa bột",
+    "name": {
+      "vi": "Sữa bột / Bột gạo",
+      "en": "Milk / Rice Starch Powder"
+    },
+    "state": "solid",
+    "category": "solids",
+    "solidForm": "powder",
+    "color": "#fef9c3",
+    "accent": "#fde047",
+    "bottleStyle": "clear",
+    "ghs": [],
+    "desc": {
+      "vi": "Tạo huyền phù/hệ keo đục lắng dần theo thời gian (hiệu ứng Tyndall)",
+      "en": "Forms cloudy suspension/colloid showing settling & Tyndall scattering"
+    }
+  },
+  "Ice": {
+    "id": "Ice",
+    "formula": "Nước đá",
+    "name": {
+      "vi": "Nước đá viên (0°C)",
+      "en": "Ice Cubes (0°C)"
+    },
+    "state": "solid",
+    "category": "solids",
+    "solidForm": "ice_cube",
+    "color": "#bae6fd",
+    "accent": "#7dd3fc",
+    "bottleStyle": "clear",
+    "ghs": [],
+    "desc": {
+      "vi": "Tan chảy ổn định ở 0°C và sôi ổn định ở 100°C",
+      "en": "Melts at 0°C plateau and boils at 100°C plateau"
+    }
+  },
+  "BoilingChips": {
+    "id": "BoilingChips",
+    "formula": "Đá bọt",
+    "name": {
+      "vi": "Đá bọt chống sôi giật",
+      "en": "Boiling Chips (Pumice)"
+    },
+    "state": "solid",
+    "category": "solids",
+    "solidForm": "chips",
+    "color": "#94a3b8",
+    "accent": "#cbd5e1",
+    "bottleStyle": "clear",
+    "ghs": [],
+    "desc": {
+      "vi": "Giúp hỗn hợp chất lỏng sôi êm, tránh sôi bồng trào khi đun nóng",
+      "en": "Promotes smooth boiling and prevents bumping"
+    }
+  },
+  "DrySand": {
+    "id": "DrySand",
+    "formula": "Cát khô",
+    "name": {
+      "vi": "Cát khô mịn (lót đáy bình)",
+      "en": "Dry Fine Sand (Base Cushion)"
+    },
+    "state": "solid",
+    "category": "solids",
+    "solidForm": "powder",
+    "color": "#d6b47c",
+    "accent": "#eab308",
+    "bottleStyle": "clear",
+    "ghs": [],
+    "desc": {
+      "vi": "Lót đáy bình tam giác khí Cl₂/O₂ bảo vệ thủy tinh khi đốt Na, Fe, Mg",
+      "en": "Dry sand bed protecting Erlenmeyer base during Na/Fe/Mg combustion"
+    }
+  },
+  "NaOH_cotton": {
+    "id": "NaOH_cotton",
+    "formula": "Bông NaOH",
+    "name": {
+      "vi": "Bông tẩm dd NaOH (hấp thụ khí độc)",
+      "en": "NaOH-Soaked Cotton Plug"
+    },
+    "state": "solid",
+    "category": "solids",
+    "solidForm": "cotton",
+    "color": "#e0f2fe",
+    "accent": "#38bdf8",
+    "bottleStyle": "clear",
+    "ghs": [
+      "corrosive"
+    ],
+    "desc": {
+      "vi": "Đặt trên miệng bình/ống nghiệm hấp thụ khí độc Cl₂, SO₂, HCl dư",
+      "en": "Absorbs toxic Cl₂/SO₂/HCl fumes at vessel mouth"
+    }
+  },
+  "WoodCharcoal": {
+    "id": "WoodCharcoal",
+    "formula": "Mồi than",
+    "name": {
+      "vi": "Mẩu than gỗ mồi lửa",
+      "en": "Wood Charcoal Igniter"
+    },
+    "state": "solid",
+    "category": "solids",
+    "solidForm": "chips",
+    "color": "#1f2937",
+    "accent": "#475569",
+    "bottleStyle": "clear",
+    "ghs": [],
+    "desc": {
+      "vi": "Gắn chóp dây sắt giúp dễ bùng cháy mãnh liệt trong khí O₂",
+      "en": "Attached to iron wire tip as ignition primer in O₂"
+    }
+  },
+  "RosePetal": {
+    "id": "RosePetal",
+    "formula": "Cánh hoa",
+    "name": {
+      "vi": "Cánh hoa hồng ẩm (thử tẩy màu)",
+      "en": "Moist Rose Petal (Bleach Test)"
+    },
+    "state": "solid",
+    "category": "solids",
+    "solidForm": "petal",
+    "color": "#f43f5e",
+    "accent": "#fb7185",
+    "bottleStyle": "clear",
+    "ghs": [],
+    "desc": {
+      "vi": "Nhúng vào nước Javel / khí SO₂ hoặc Cl₂ ẩm để kiểm chứng tính tẩy màu",
+      "en": "Tests bleaching power of Javel water, moist Cl₂, or SO₂"
+    }
+  },
+  "HCl": {
+    "id": "HCl",
+    "formula": "HCl 1 M",
+    "name": {
+      "vi": "Acid HCl 1 M",
+      "en": "Hydrochloric Acid 1 M"
+    },
+    "state": "liquid",
+    "category": "liquids",
+    "color": "rgba(232,242,252,0.34)",
+    "pH": 0.5,
+    "accent": "#60a5fa",
+    "bottleStyle": "clear",
+    "ghs": [
+      "corrosive"
+    ],
+    "desc": {
+      "vi": "Acid mạnh 1 M, làm quỳ tím hóa đỏ đậm",
+      "en": "Strong 1 M acid; turns litmus deep crimson"
+    }
+  },
+  "HCl_05": {
+    "id": "HCl_05",
+    "formula": "HCl 0,5 M",
+    "name": {
+      "vi": "Acid HCl 0,5 M",
+      "en": "Hydrochloric Acid 0.5 M"
+    },
+    "state": "liquid",
+    "category": "liquids",
+    "color": "rgba(232,242,252,0.32)",
+    "pH": 0.8,
+    "accent": "#60a5fa",
+    "bottleStyle": "clear",
+    "ghs": [
+      "corrosive"
+    ],
+    "desc": {
+      "vi": "Nồng độ 0,5 M chuẩn SGK khảo sát diện tích bề mặt CaCO₃",
+      "en": "0.5 M HCl for CaCO₃ surface-area kinetics lab"
+    }
+  },
+  "HCl_01": {
+    "id": "HCl_01",
+    "formula": "HCl 0,1 M",
+    "name": {
+      "vi": "Acid HCl loãng 0,1 M",
+      "en": "Dilute HCl 0.1 M"
+    },
+    "state": "liquid",
+    "category": "liquids",
+    "color": "rgba(232,242,252,0.30)",
+    "pH": 1,
+    "accent": "#93c5fd",
+    "bottleStyle": "clear",
+    "ghs": [
+      "irritant"
+    ],
+    "desc": {
+      "vi": "Nồng độ 0,10 M cho chuẩn độ acid–base & so sánh tốc độ phản ứng",
+      "en": "0.10 M HCl for titration & reaction rate comparison"
+    }
+  },
+  "HCl_conc": {
+    "id": "HCl_conc",
+    "formula": "HCl đặc 37%",
+    "name": {
+      "vi": "Acid HCl đặc (37%)",
+      "en": "Concentrated HCl (37%)"
+    },
+    "state": "liquid",
+    "category": "liquids",
+    "color": "rgba(226,238,250,0.38)",
+    "pH": 0.1,
+    "accent": "#f59e0b",
+    "bottleStyle": "amber",
+    "ghs": [
+      "corrosive",
+      "toxic"
+    ],
+    "desc": {
+      "vi": "Bốc khói mạnh; tạo phức [CuCl₄]²⁻ vàng lục & rửa dây Pt thử ngọn lửa",
+      "en": "Fuming conc. HCl; forms [CuCl₄]²⁻ & cleans Pt flame-test loops"
+    }
+  },
+  "H2SO4": {
+    "id": "H2SO4",
+    "formula": "H₂SO₄ loãng",
+    "name": {
+      "vi": "Acid H₂SO₄ loãng (1 M)",
+      "en": "Dilute Sulfuric Acid (1 M)"
+    },
+    "state": "liquid",
+    "category": "liquids",
+    "color": "rgba(232,242,252,0.34)",
+    "pH": 0.7,
+    "accent": "#60a5fa",
+    "bottleStyle": "clear",
+    "ghs": [
+      "corrosive"
+    ],
+    "desc": {
+      "vi": "Tác dụng với kim loại, CuO, BaCl₂, Na₂S₂O₃",
+      "en": "Reacts with metals, CuO, BaCl₂, and thiosulfate"
+    }
+  },
+  "H2SO4_10": {
+    "id": "H2SO4_10",
+    "formula": "H₂SO₄ 10%",
+    "name": {
+      "vi": "Acid H₂SO₄ loãng 10%",
+      "en": "Dilute Sulfuric Acid 10%"
+    },
+    "state": "liquid",
+    "category": "liquids",
+    "color": "rgba(232,242,252,0.34)",
+    "pH": 0.7,
+    "accent": "#60a5fa",
+    "bottleStyle": "clear",
+    "ghs": [
+      "corrosive"
+    ],
+    "desc": {
+      "vi": "H₂SO₄ loãng 10% dùng cho Zn + H₂SO₄ và môi trường chuẩn độ KMnO₄",
+      "en": "10% H₂SO₄ for Zn reaction and KMnO₄ redox titration medium"
+    }
+  },
+  "H2SO4_20": {
+    "id": "H2SO4_20",
+    "formula": "H₂SO₄ 20%",
+    "name": {
+      "vi": "Acid H₂SO₄ 20%",
+      "en": "Sulfuric Acid 20%"
+    },
+    "state": "liquid",
+    "category": "liquids",
+    "color": "rgba(234,242,252,0.36)",
+    "pH": 0.5,
+    "accent": "#38bdf8",
+    "bottleStyle": "clear",
+    "ghs": [
+      "corrosive"
+    ],
+    "desc": {
+      "vi": "Nồng độ chuẩn 20% cho thủy phân thuận nghịch Ethyl acetate",
+      "en": "20% H₂SO₄ for reversible acid-catalyzed ester hydrolysis"
+    }
+  },
+  "H2SO4_70": {
+    "id": "H2SO4_70",
+    "formula": "H₂SO₄ 70%",
+    "name": {
+      "vi": "Acid H₂SO₄ 70%",
+      "en": "Sulfuric Acid 70%"
+    },
+    "state": "liquid",
+    "category": "liquids",
+    "color": "rgba(236,242,250,0.40)",
+    "pH": 0.2,
+    "accent": "#f59e0b",
+    "bottleStyle": "amber",
+    "ghs": [
+      "corrosive"
+    ],
+    "desc": {
+      "vi": "Nồng độ chuẩn 70% để hòa tan & thủy phân Cellulose (không làm đen bông!)",
+      "en": "70% H₂SO₄ that hydrolyzes cotton cellulose cleanly without charring"
+    }
+  },
+  "H2SO4_conc": {
+    "id": "H2SO4_conc",
+    "formula": "H₂SO₄ đặc 98%",
+    "name": {
+      "vi": "Acid H₂SO₄ đặc (98%)",
+      "en": "Concentrated H₂SO₄ (98%)"
+    },
+    "state": "liquid",
+    "category": "liquids",
+    "color": "rgba(238,242,248,0.44)",
+    "pH": 0.1,
+    "accent": "#ef4444",
+    "bottleStyle": "amber",
+    "ghs": [
+      "corrosive"
+    ],
+    "desc": {
+      "vi": "Háo nước mạnh (than hóa đường/bông), oxi hóa Cu, xúc tác este & nitro hóa",
+      "en": "Strong dehydrating/oxidizing agent (chars sugar/cotton) & ester catalyst"
+    }
+  },
+  "HNO3": {
+    "id": "HNO3",
+    "formula": "HNO₃ loãng",
+    "name": {
+      "vi": "Acid HNO₃ loãng",
+      "en": "Dilute Nitric Acid"
+    },
+    "state": "liquid",
+    "category": "liquids",
+    "color": "rgba(232,242,252,0.32)",
+    "pH": 0.9,
+    "accent": "#60a5fa",
+    "bottleStyle": "clear",
+    "ghs": [
+      "corrosive"
+    ],
+    "desc": {
+      "vi": "Acid mạnh; dùng với Na₂CO₃ và acid hóa sau thủy phân bromoethane",
+      "en": "Strong acid; for Na₂CO₃ test and acidifying hydrolyzed bromoethane"
+    }
+  },
+  "HNO3_conc": {
+    "id": "HNO3_conc",
+    "formula": "HNO₃ đặc 68%",
+    "name": {
+      "vi": "Acid HNO₃ đặc (68%)",
+      "en": "Concentrated Nitric Acid (68%)"
+    },
+    "state": "liquid",
+    "category": "liquids",
+    "color": "rgba(250,245,215,0.40)",
+    "pH": 0.2,
+    "accent": "#eab308",
+    "bottleStyle": "amber",
+    "ghs": [
+      "corrosive",
+      "oxidizer"
+    ],
+    "desc": {
+      "vi": "Nitro hóa benzene/phenol/cellulose; làm vàng da & protein (xanthoproteic)",
+      "en": "Nitrates aromatics/cellulose; turns protein bright yellow"
+    }
+  },
+  "CH3COOH": {
+    "id": "CH3COOH",
+    "formula": "CH₃COOH 10%",
+    "name": {
+      "vi": "Acetic acid 10% (Giấm ăn)",
+      "en": "Acetic Acid 10% (Vinegar)"
+    },
+    "state": "liquid",
+    "category": "liquids",
+    "color": "rgba(236,245,252,0.32)",
+    "pH": 2.7,
+    "accent": "#fb7185",
+    "bottleStyle": "clear",
+    "ghs": [
+      "irritant"
+    ],
+    "desc": {
+      "vi": "Acid hữu cơ yếu (pH ≈ 2,7), làm quỳ tím hóa đỏ hồng dịu, dẫn điện rất yếu",
+      "en": "Weak organic acid (pH ~2.7); soft rose-red litmus; weak electrolyte"
+    }
+  },
+  "NaOH": {
+    "id": "NaOH",
+    "formula": "NaOH 1 M",
+    "name": {
+      "vi": "Dung dịch Base NaOH 1 M",
+      "en": "Sodium Hydroxide 1 M"
+    },
+    "state": "liquid",
+    "category": "liquids",
+    "color": "rgba(232,244,255,0.34)",
+    "pH": 13.5,
+    "accent": "#38bdf8",
+    "bottleStyle": "clear",
+    "ghs": [
+      "corrosive"
+    ],
+    "desc": {
+      "vi": "Base mạnh, hóa xanh quỳ tím và hồng phenolphthalein",
+      "en": "Strong alkali; blue litmus, pink phenolphthalein"
+    }
+  },
+  "NaOH_01": {
+    "id": "NaOH_01",
+    "formula": "NaOH ~0,1 M",
+    "name": {
+      "vi": "Dung dịch NaOH chuẩn độ (~0,1 M)",
+      "en": "Titration NaOH (~0.1 M)"
+    },
+    "state": "liquid",
+    "category": "liquids",
+    "color": "rgba(232,244,255,0.32)",
+    "pH": 13,
+    "accent": "#38bdf8",
+    "bottleStyle": "clear",
+    "ghs": [
+      "corrosive"
+    ],
+    "desc": {
+      "vi": "Dung dịch NaOH cần xác định nồng độ bằng chuẩn độ HCl 0,10 M",
+      "en": "Standard NaOH (~0.1 M) for acid-base burette titration"
+    }
+  },
+  "NaOH_30": {
+    "id": "NaOH_30",
+    "formula": "NaOH 30%",
+    "name": {
+      "vi": "Dung dịch NaOH 30%",
+      "en": "Sodium Hydroxide 30%"
+    },
+    "state": "liquid",
+    "category": "liquids",
+    "color": "rgba(232,244,255,0.38)",
+    "pH": 13.8,
+    "accent": "#0284c7",
+    "bottleStyle": "clear",
+    "ghs": [
+      "corrosive"
+    ],
+    "desc": {
+      "vi": "Nồng độ chuẩn 30% cho thủy phân một chiều Ethyl acetate",
+      "en": "30% NaOH for irreversible alkaline ester hydrolysis"
+    }
+  },
+  "NaOH_40": {
+    "id": "NaOH_40",
+    "formula": "NaOH 40%",
+    "name": {
+      "vi": "Dung dịch NaOH 40%",
+      "en": "Sodium Hydroxide 40%"
+    },
+    "state": "liquid",
+    "category": "liquids",
+    "color": "rgba(234,244,255,0.40)",
+    "pH": 14,
+    "accent": "#0369a1",
+    "bottleStyle": "clear",
+    "ghs": [
+      "corrosive"
+    ],
+    "desc": {
+      "vi": "Nồng độ chuẩn 40% đun xà phòng hóa dầu thực vật / chất béo",
+      "en": "40% NaOH for vegetable oil saponification in porcelain dish"
+    }
+  },
+  "CaOH2": {
+    "id": "CaOH2",
+    "formula": "Ca(OH)₂",
+    "name": {
+      "vi": "Nước vôi trong Ca(OH)₂",
+      "en": "Limewater Ca(OH)₂"
+    },
+    "state": "liquid",
+    "category": "liquids",
+    "color": "rgba(235,246,254,0.34)",
+    "pH": 12.2,
+    "accent": "#38bdf8",
+    "bottleStyle": "clear",
+    "ghs": [
+      "irritant"
+    ],
+    "desc": {
+      "vi": "Hóa trắng đục khi gặp khí CO₂ (tạo CaCO₃↓), dư CO₂ tan lại trong suốt",
+      "en": "Turns milky white with CO₂ (CaCO₃↓), redissolves in excess CO₂"
+    }
+  },
+  "BaOH2": {
+    "id": "BaOH2",
+    "formula": "Ba(OH)₂",
+    "name": {
+      "vi": "Dung dịch Barium hydroxide",
+      "en": "Barium Hydroxide Solution"
+    },
+    "state": "liquid",
+    "category": "liquids",
+    "color": "rgba(235,246,254,0.34)",
+    "pH": 12.8,
+    "accent": "#38bdf8",
+    "bottleStyle": "clear",
+    "ghs": [
+      "corrosive"
+    ],
+    "desc": {
+      "vi": "Dung dịch kiềm mạnh nhận biết CO₂ và SO₄²⁻",
+      "en": "Strong alkaline solution detecting CO₂ and SO₄²⁻"
+    }
+  },
+  "NH3": {
+    "id": "NH3",
+    "formula": "NH₃",
+    "name": {
+      "vi": "Dung dịch Ammonia (NH₃)",
+      "en": "Aqueous Ammonia (NH₃)"
+    },
+    "state": "liquid",
+    "category": "liquids",
+    "color": "rgba(230,242,252,0.32)",
+    "pH": 11.4,
+    "accent": "#60a5fa",
+    "bottleStyle": "clear",
+    "ghs": [
+      "irritant",
+      "toxic"
+    ],
+    "desc": {
+      "vi": "Mùi khai; tạo thuốc thử Tollens (2 nấc) & phức xanh thẫm [Cu(NH₃)₄]²⁺",
+      "en": "Pungent; prepares Tollens reagent (2 steps) & royal-blue [Cu(NH₃)₄]²⁺"
+    }
+  },
+  "H2O2": {
+    "id": "H2O2",
+    "formula": "H₂O₂ 3%",
+    "name": {
+      "vi": "Nước oxy già (H₂O₂ 3%)",
+      "en": "Hydrogen Peroxide 3%"
+    },
+    "state": "liquid",
+    "category": "liquids",
+    "color": "rgba(228,242,254,0.34)",
+    "pH": 6.2,
+    "accent": "#38bdf8",
+    "bottleStyle": "amber",
+    "ghs": [
+      "oxidizer"
+    ],
+    "desc": {
+      "vi": "Phân hủy nhanh thành bọt O₂ không màu khi có xúc tác MnO₂",
+      "en": "Decomposes rapidly into colorless O₂ bubbles with MnO₂"
+    }
+  },
+  "H2O2_10": {
+    "id": "H2O2_10",
+    "formula": "H₂O₂ 10%",
+    "name": {
+      "vi": "Dung dịch H₂O₂ 10%",
+      "en": "Hydrogen Peroxide 10%"
+    },
+    "state": "liquid",
+    "category": "liquids",
+    "color": "rgba(228,242,254,0.35)",
+    "pH": 5.8,
+    "accent": "#38bdf8",
+    "bottleStyle": "amber",
+    "ghs": [
+      "oxidizer",
+      "irritant"
+    ],
+    "desc": {
+      "vi": "H₂O₂ 10% sủi bọt khí O₂ mạnh & ấm nhẹ khi thêm 0,20 g MnO₂",
+      "en": "10% H₂O₂ evolves brisk colorless O₂ bubbles + mild heat with MnO₂"
+    }
+  },
+  "CuSO4": {
+    "id": "CuSO4",
+    "formula": "CuSO₄ 1 M",
+    "name": {
+      "vi": "Dung dịch CuSO₄ (Xanh lam)",
+      "en": "Copper(II) Sulfate 1 M"
+    },
+    "state": "liquid",
+    "category": "liquids",
+    "color": "rgba(34,152,232,0.72)",
+    "pH": 4.8,
+    "accent": "#38bdf8",
+    "bottleStyle": "clear",
+    "ghs": [
+      "irritant"
+    ],
+    "desc": {
+      "vi": "Màu xanh lam Cu²⁺; tạo Cu(OH)₂↓, phức NH₃, phức Cl⁻, pin Daniell",
+      "en": "Sky-blue Cu²⁺ solution"
+    }
+  },
+  "ZnSO4": {
+    "id": "ZnSO4",
+    "formula": "ZnSO₄ 1 M",
+    "name": {
+      "vi": "Dung dịch Zinc sulfate 1 M",
+      "en": "Zinc Sulfate 1 M"
+    },
+    "state": "liquid",
+    "category": "liquids",
+    "color": "rgba(234,244,252,0.34)",
+    "pH": 5.5,
+    "accent": "#60a5fa",
+    "bottleStyle": "clear",
+    "ghs": [],
+    "desc": {
+      "vi": "Dung dịch điện li không màu cho bán pin Zn | ZnSO₄ trong Pin Daniell",
+      "en": "Colorless electrolyte for Zn | ZnSO₄ half-cell in Daniell cell"
+    }
+  },
+  "AgNO3": {
+    "id": "AgNO3",
+    "formula": "AgNO₃",
+    "name": {
+      "vi": "Dung dịch Silver nitrate",
+      "en": "Silver Nitrate (AgNO₃)"
+    },
+    "state": "liquid",
+    "category": "liquids",
+    "color": "rgba(232,240,248,0.32)",
+    "pH": 6.2,
+    "accent": "#94a3b8",
+    "bottleStyle": "amber",
+    "ghs": [
+      "corrosive",
+      "oxidizer"
+    ],
+    "desc": {
+      "vi": "Lọ nâu tránh sáng; nhận biết halide (AgCl/AgBr/AgI), tráng bạc, đẩy Ag",
+      "en": "Amber bottle; tests halides, silver mirror, and Cu displacement"
+    }
+  },
+  "BaCl2": {
+    "id": "BaCl2",
+    "formula": "BaCl₂",
+    "name": {
+      "vi": "Dung dịch Barium chloride",
+      "en": "Barium Chloride"
+    },
+    "state": "liquid",
+    "category": "liquids",
+    "color": "rgba(232,242,250,0.32)",
+    "pH": 6.8,
+    "accent": "#94a3b8",
+    "bottleStyle": "clear",
+    "ghs": [
+      "toxic"
+    ],
+    "desc": {
+      "vi": "Nhận biết SO₄²⁻ tạo kết tủa trắng mịn BaSO₄↓ không tan trong HCl",
+      "en": "Precipitates white BaSO₄ insoluble in HCl"
+    }
+  },
+  "CaCl2": {
+    "id": "CaCl2",
+    "formula": "CaCl₂ 1 M",
+    "name": {
+      "vi": "Dung dịch Calcium chloride 1 M",
+      "en": "Calcium Chloride 1 M"
+    },
+    "state": "liquid",
+    "category": "liquids",
+    "color": "rgba(232,242,250,0.32)",
+    "pH": 6.9,
+    "accent": "#60a5fa",
+    "bottleStyle": "clear",
+    "ghs": [],
+    "desc": {
+      "vi": "So sánh độ tan CaSO₄ vs BaSO₄; tạo CaCO₃↓ tan trong HCl",
+      "en": "Compares CaSO₄ vs BaSO₄ solubility; forms acid-soluble CaCO₃↓"
+    }
+  },
+  "Na2SO4": {
+    "id": "Na2SO4",
+    "formula": "Na₂SO₄ 1 M",
+    "name": {
+      "vi": "Dung dịch Sodium sulfate 1 M",
+      "en": "Sodium Sulfate 1 M"
+    },
+    "state": "liquid",
+    "category": "liquids",
+    "color": "rgba(234,243,252,0.32)",
+    "pH": 7,
+    "accent": "#60a5fa",
+    "bottleStyle": "clear",
+    "ghs": [],
+    "desc": {
+      "vi": "Không màu, chứa SO₄²⁻ đối chứng độ đục CaSO₄ và tủa BaSO₄",
+      "en": "Colorless SO₄²⁻ source for comparing CaSO₄ vs BaSO₄"
+    }
+  },
+  "NaCl": {
+    "id": "NaCl",
+    "formula": "dd NaCl",
+    "name": {
+      "vi": "Dung dịch Sodium chloride",
+      "en": "Sodium Chloride Solution"
+    },
+    "state": "liquid",
+    "category": "liquids",
+    "color": "rgba(234,244,252,0.32)",
+    "pH": 7,
+    "accent": "#60a5fa",
+    "bottleStyle": "clear",
+    "ghs": [],
+    "desc": {
+      "vi": "Tạo AgCl trắng với AgNO₃; dẫn điện mạnh; chất điện li ăn mòn điện hóa",
+      "en": "Forms white AgCl; strong electrolyte"
+    }
+  },
+  "NaCl_sat": {
+    "id": "NaCl_sat",
+    "formula": "NaCl bh",
+    "name": {
+      "vi": "Dung dịch NaCl bão hòa",
+      "en": "Saturated NaCl Solution"
+    },
+    "state": "liquid",
+    "category": "liquids",
+    "color": "rgba(234,244,252,0.38)",
+    "pH": 7,
+    "accent": "#60a5fa",
+    "bottleStyle": "clear",
+    "ghs": [],
+    "desc": {
+      "vi": "Tách lớp ester & kết tủa xà phòng (salting-out); điện phân tạo Javel",
+      "en": "Salts out esters & soap; electrolyzes to Javel bleach"
+    }
+  },
+  "NaF": {
+    "id": "NaF",
+    "formula": "NaF",
+    "name": {
+      "vi": "Dung dịch Sodium fluoride",
+      "en": "Sodium Fluoride (NaF)"
+    },
+    "state": "liquid",
+    "category": "liquids",
+    "color": "rgba(234,244,252,0.32)",
+    "pH": 7.4,
+    "accent": "#94a3b8",
+    "bottleStyle": "clear",
+    "ghs": [
+      "toxic"
+    ],
+    "desc": {
+      "vi": "Không tạo kết tủa với AgNO₃ (AgF tan trong nước)",
+      "en": "No precipitate with AgNO₃ (AgF is soluble)"
+    }
+  },
+  "NaBr": {
+    "id": "NaBr",
+    "formula": "NaBr",
+    "name": {
+      "vi": "Dung dịch Sodium bromide",
+      "en": "Sodium Bromide (NaBr)"
+    },
+    "state": "liquid",
+    "category": "liquids",
+    "color": "rgba(234,244,252,0.32)",
+    "pH": 7,
+    "accent": "#60a5fa",
+    "bottleStyle": "clear",
+    "ghs": [],
+    "desc": {
+      "vi": "Tạo AgBr vàng kem với AgNO₃; bị Cl₂ đẩy ra Br₂",
+      "en": "Pale cream-yellow AgBr with AgNO₃; displaced by Cl₂"
+    }
+  },
+  "NaI": {
+    "id": "NaI",
+    "formula": "dd NaI",
+    "name": {
+      "vi": "Dung dịch Sodium iodide (NaI)",
+      "en": "Sodium Iodide (NaI)"
+    },
+    "state": "liquid",
+    "category": "liquids",
+    "color": "rgba(234,244,252,0.32)",
+    "pH": 7,
+    "accent": "#60a5fa",
+    "bottleStyle": "clear",
+    "ghs": [],
+    "desc": {
+      "vi": "Tạo AgI vàng đậm với AgNO₃; bị Cl₂/Br₂ đẩy ra I₂",
+      "en": "Deep yellow AgI with AgNO₃; displaced by Cl₂/Br₂"
+    }
+  },
+  "KI": {
+    "id": "KI",
+    "formula": "dd KI",
+    "name": {
+      "vi": "Dung dịch Potassium iodide (KI)",
+      "en": "Potassium Iodide (KI)"
+    },
+    "state": "liquid",
+    "category": "liquids",
+    "color": "rgba(234,244,252,0.32)",
+    "pH": 7,
+    "accent": "#60a5fa",
+    "bottleStyle": "clear",
+    "ghs": [],
+    "desc": {
+      "vi": "Nhận biết tính oxi hóa mạnh hơn của Cl₂ (tạo I₂ vàng nâu + hồ tinh bột xanh tím)",
+      "en": "Reacts with Cl₂ water to displace brown I₂ (blue-violet with starch)"
+    }
+  },
+  "Cl2_aq": {
+    "id": "Cl2_aq",
+    "formula": "Nước Cl₂",
+    "name": {
+      "vi": "Nước Chlorine (Cl₂)",
+      "en": "Chlorine Water"
+    },
+    "state": "liquid",
+    "category": "liquids",
+    "color": "rgba(218,242,168,0.46)",
+    "pH": 3.2,
+    "accent": "#a3e635",
+    "bottleStyle": "amber",
+    "ghs": [
+      "toxic",
+      "oxidizer"
+    ],
+    "desc": {
+      "vi": "Lọ nâu tránh phân hủy HClO; màu vàng lục cực nhạt, đẩy Br₂ và I₂",
+      "en": "Amber bottle; pale yellow-green oxidizer displacing Br₂ & I₂"
+    }
+  },
+  "Br2_aq": {
+    "id": "Br2_aq",
+    "formula": "Nước Br₂",
+    "name": {
+      "vi": "Nước Bromine (Br₂)",
+      "en": "Bromine Water"
+    },
+    "state": "liquid",
+    "category": "liquids",
+    "color": "rgba(217,119,6,0.68)",
+    "pH": 3.5,
+    "accent": "#d97706",
+    "bottleStyle": "amber",
+    "ghs": [
+      "toxic",
+      "corrosive"
+    ],
+    "desc": {
+      "vi": "Lọ nâu; màu vàng cam nâu; mất màu với alkene, phenol, aniline, glucose",
+      "en": "Amber bottle; orange-brown; decolorized by alkenes, phenol, aniline, glucose"
+    }
+  },
+  "I2_aq": {
+    "id": "I2_aq",
+    "formula": "dd I₂/KI",
+    "name": {
+      "vi": "Dung dịch Iodine trong KI",
+      "en": "Iodine in KI Solution"
+    },
+    "state": "liquid",
+    "category": "liquids",
+    "color": "rgba(146,64,14,0.78)",
+    "pH": 6.5,
+    "accent": "#b45309",
+    "bottleStyle": "amber",
+    "ghs": [
+      "irritant"
+    ],
+    "desc": {
+      "vi": "Màu nâu đỏ; làm hồ tinh bột xanh tím thuận nghịch nhiệt & tạo CHI₃ vàng",
+      "en": "Red-brown; reversible blue-violet starch test & yellow CHI₃"
+    }
+  },
+  "KMnO4_aq": {
+    "id": "KMnO4_aq",
+    "formula": "dd KMnO₄",
+    "name": {
+      "vi": "Dung dịch KMnO₄ loãng",
+      "en": "Dilute KMnO₄ Solution"
+    },
+    "state": "liquid",
+    "category": "liquids",
+    "color": "rgba(147,51,234,0.78)",
+    "pH": 7,
+    "accent": "#a855f7",
+    "bottleStyle": "amber",
+    "ghs": [
+      "oxidizer"
+    ],
+    "desc": {
+      "vi": "Màu tím đậm; oxi hóa alkene/toluene/Fe²⁺",
+      "en": "Vivid purple oxidizer for alkenes, toluene & Fe²⁺"
+    }
+  },
+  "KMnO4_002": {
+    "id": "KMnO4_002",
+    "formula": "KMnO₄ 0,02 M",
+    "name": {
+      "vi": "Dung dịch KMnO₄ 0,02 M",
+      "en": "Standard KMnO₄ 0.02 M"
+    },
+    "state": "liquid",
+    "category": "liquids",
+    "color": "rgba(147,51,234,0.82)",
+    "pH": 7,
+    "accent": "#a855f7",
+    "bottleStyle": "amber",
+    "ghs": [
+      "oxidizer"
+    ],
+    "desc": {
+      "vi": "Dung dịch chuẩn 0,02 M (lọ nâu) dùng cho burette chuẩn độ FeSO₄",
+      "en": "Standard 0.02 M KMnO₄ (amber bottle) for Fe²⁺ burette titration"
+    }
+  },
+  "FeCl3": {
+    "id": "FeCl3",
+    "formula": "FeCl₃ 1 M",
+    "name": {
+      "vi": "Dung dịch Iron(III) chloride",
+      "en": "Iron(III) Chloride 1 M"
+    },
+    "state": "liquid",
+    "category": "liquids",
+    "color": "rgba(202,120,24,0.72)",
+    "pH": 2.4,
+    "accent": "#d97706",
+    "bottleStyle": "clear",
+    "ghs": [
+      "corrosive"
+    ],
+    "desc": {
+      "vi": "Màu vàng nâu Fe³⁺; tạo kết tủa nâu đỏ gỉ sắt Fe(OH)₃ với base/amine",
+      "en": "Amber Fe³⁺ solution; forms rust-brown Fe(OH)₃↓"
+    }
+  },
+  "FeSO4": {
+    "id": "FeSO4",
+    "formula": "FeSO₄ 0,1 M",
+    "name": {
+      "vi": "Dung dịch Iron(II) sulfate",
+      "en": "Iron(II) Sulfate 0.1 M"
+    },
+    "state": "liquid",
+    "category": "liquids",
+    "color": "rgba(176,232,196,0.52)",
+    "pH": 4.5,
+    "accent": "#4ade80",
+    "bottleStyle": "clear",
+    "ghs": [],
+    "desc": {
+      "vi": "Màu xanh lục nhạt; chuẩn độ bằng KMnO₄; tạo Fe(OH)₂ trắng xanh hóa nâu",
+      "en": "Pale green Fe²⁺; titrated by KMnO₄; forms air-oxidizing Fe(OH)₂"
+    }
+  },
+  "K3FeCN6": {
+    "id": "K3FeCN6",
+    "formula": "K₃[Fe(CN)₆]",
+    "name": {
+      "vi": "Thuốc thử K₃[Fe(CN)₆]",
+      "en": "Potassium Ferricyanide"
+    },
+    "state": "liquid",
+    "category": "liquids",
+    "color": "rgba(250,204,21,0.56)",
+    "pH": 7,
+    "accent": "#eab308",
+    "bottleStyle": "amber",
+    "ghs": [],
+    "desc": {
+      "vi": "Nhận biết ion Fe²⁺ sinh ra khi ăn mòn điện hóa (hiện màu xanh Turnbull)",
+      "en": "Detects Fe²⁺ during galvanic corrosion (Turnbull blue)"
+    }
+  },
+  "Na2CO3_aq": {
+    "id": "Na2CO3_aq",
+    "formula": "dd Na₂CO₃",
+    "name": {
+      "vi": "Dung dịch Sodium carbonate",
+      "en": "Sodium Carbonate 1 M"
+    },
+    "state": "liquid",
+    "category": "liquids",
+    "color": "rgba(232,242,252,0.34)",
+    "pH": 11.5,
+    "accent": "#60a5fa",
+    "bottleStyle": "clear",
+    "ghs": [],
+    "desc": {
+      "vi": "Môi trường base; tạo CO₂ với acid (có độ trễ nếu nhỏ ngược acid vào dư muối)",
+      "en": "Alkaline carbonate; fizzes CO₂ with acid"
+    }
+  },
+  "CH3COONa_aq": {
+    "id": "CH3COONa_aq",
+    "formula": "CH₃COONa 0,5 M",
+    "name": {
+      "vi": "Dung dịch CH₃COONa 0,5 M",
+      "en": "Sodium Acetate 0.5 M"
+    },
+    "state": "liquid",
+    "category": "liquids",
+    "color": "rgba(234,244,252,0.34)",
+    "pH": 8.9,
+    "accent": "#60a5fa",
+    "bottleStyle": "clear",
+    "ghs": [],
+    "desc": {
+      "vi": "Thủy phân tạo kiềm rất yếu ở 25°C (hồng cực nhạt), đậm hồng khi đun nóng",
+      "en": "Weakly alkaline hydrolysis equilibrium (faint pink at 25°C, deeper hot)"
+    }
+  },
+  "Na2S2O3_005": {
+    "id": "Na2S2O3_005",
+    "formula": "Na₂S₂O₃ 0,05 M",
+    "name": {
+      "vi": "Na₂S₂O₃ 0,05 M (loãng)",
+      "en": "Sodium Thiosulfate 0.05 M"
+    },
+    "state": "liquid",
+    "category": "liquids",
+    "color": "rgba(232,242,252,0.30)",
+    "pH": 7,
+    "accent": "#60a5fa",
+    "bottleStyle": "clear",
+    "ghs": [],
+    "desc": {
+      "vi": "Che khuất chữ X chậm nhất khi thêm H₂SO₄",
+      "en": "Slowest sulfur clouding over X mark"
+    }
+  },
+  "Na2S2O3_01": {
+    "id": "Na2S2O3_01",
+    "formula": "Na₂S₂O₃ 0,10 M",
+    "name": {
+      "vi": "Na₂S₂O₃ 0,10 M (vừa)",
+      "en": "Sodium Thiosulfate 0.10 M"
+    },
+    "state": "liquid",
+    "category": "liquids",
+    "color": "rgba(232,242,252,0.33)",
+    "pH": 7,
+    "accent": "#60a5fa",
+    "bottleStyle": "clear",
+    "ghs": [],
+    "desc": {
+      "vi": "Che khuất chữ X tốc độ trung bình khi thêm H₂SO₄",
+      "en": "Medium sulfur clouding rate over X mark"
+    }
+  },
+  "Na2S2O3_03": {
+    "id": "Na2S2O3_03",
+    "formula": "Na₂S₂O₃ 0,30 M",
+    "name": {
+      "vi": "Na₂S₂O₃ 0,30 M (đặc)",
+      "en": "Sodium Thiosulfate 0.30 M"
+    },
+    "state": "liquid",
+    "category": "liquids",
+    "color": "rgba(232,242,252,0.36)",
+    "pH": 7,
+    "accent": "#60a5fa",
+    "bottleStyle": "clear",
+    "ghs": [],
+    "desc": {
+      "vi": "Che khuất chữ X nhanh nhất khi thêm H₂SO₄",
+      "en": "Fastest sulfur clouding over X mark"
+    }
+  },
+  "LiCl": {
+    "id": "LiCl",
+    "formula": "LiCl",
+    "name": {
+      "vi": "Dung dịch LiCl bão hòa",
+      "en": "Saturated LiCl (Flame Test)"
+    },
+    "state": "liquid",
+    "category": "liquids",
+    "color": "rgba(232,242,252,0.34)",
+    "pH": 7,
+    "accent": "#f43f5e",
+    "bottleStyle": "clear",
+    "ghs": [],
+    "desc": {
+      "vi": "Cho ngọn lửa màu đỏ tía (#e11d48) đặc trưng của ion Li⁺",
+      "en": "Gives crimson-red Li⁺ flame test"
+    }
+  },
+  "KCl": {
+    "id": "KCl",
+    "formula": "KCl",
+    "name": {
+      "vi": "Dung dịch KCl bão hòa",
+      "en": "Saturated KCl (Flame Test)"
+    },
+    "state": "liquid",
+    "category": "liquids",
+    "color": "rgba(232,242,252,0.34)",
+    "pH": 7,
+    "accent": "#c084fc",
+    "bottleStyle": "clear",
+    "ghs": [],
+    "desc": {
+      "vi": "Cho ngọn lửa màu tím hoa cà (#c084fc) đặc trưng của ion K⁺ (xem qua kính cobalt)",
+      "en": "Gives lilac-violet K⁺ flame test (view through cobalt glass)"
+    }
+  },
+  "Schweizer": {
+    "id": "Schweizer",
+    "formula": "Nước Schweizer",
+    "name": {
+      "vi": "Nước Schweizer [Cu(NH₃)₄](OH)₂",
+      "en": "Schweizer Reagent"
+    },
+    "state": "liquid",
+    "category": "liquids",
+    "color": "rgba(29,78,216,0.82)",
+    "pH": 12.6,
+    "accent": "#3b82f6",
+    "bottleStyle": "clear",
+    "ghs": [
+      "corrosive"
+    ],
+    "desc": {
+      "vi": "Dung dịch xanh lam thẫm hòa tan hoàn toàn sợi bông cellulose",
+      "en": "Deep royal-blue reagent that dissolves cellulose"
+    }
+  },
+  "Ethanol": {
+    "id": "Ethanol",
+    "formula": "Cồn 96°",
+    "name": {
+      "vi": "Ethylic alcohol (Cồn 96°)",
+      "en": "Ethanol (96%)"
+    },
+    "state": "liquid",
+    "category": "organics",
+    "color": "rgba(236,246,254,0.30)",
+    "pH": 7,
+    "accent": "#60a5fa",
+    "bottleStyle": "clear",
+    "ghs": [
+      "flammable"
+    ],
+    "desc": {
+      "vi": "Cháy ngọn lửa xanh lam sạch trong suốt; tham gia phản ứng ester hóa",
+      "en": "Burns clean pale blue; used in combustion & esterification"
+    }
+  },
+  "Ethanol_90": {
+    "id": "Ethanol_90",
+    "formula": "Cồn 90°",
+    "name": {
+      "vi": "Ethanol 90° (Đốt cháy)",
+      "en": "Ethanol 90%"
+    },
+    "state": "liquid",
+    "category": "organics",
+    "color": "rgba(236,246,254,0.30)",
+    "pH": 7,
+    "accent": "#60a5fa",
+    "bottleStyle": "clear",
+    "ghs": [
+      "flammable"
+    ],
+    "desc": {
+      "vi": "Cồn 90° đốt cháy tỏa nhiệt ΔrH = −1367 kJ/mol trong bát sứ",
+      "en": "90% ethanol burning cleanly in porcelain dish"
+    }
+  },
+  "Ethanol_abs": {
+    "id": "Ethanol_abs",
+    "formula": "C₂H₅OH khan",
+    "name": {
+      "vi": "Ethanol tuyệt đối (Khan 99,5%)",
+      "en": "Absolute Ethanol (99.5%)"
+    },
+    "state": "liquid",
+    "category": "organics",
+    "color": "rgba(236,246,254,0.28)",
+    "pH": 7,
+    "accent": "#38bdf8",
+    "bottleStyle": "clear",
+    "ghs": [
+      "flammable"
+    ],
+    "desc": {
+      "vi": "Ethanol khan không chứa nước — thử phản ứng với Na (chìm & sủi H₂ êm dịu)",
+      "en": "Anhydrous ethanol (99.5%) for clean Na metal reaction"
+    }
+  },
+  "EthylAcetate": {
+    "id": "EthylAcetate",
+    "formula": "CH₃COOC₂H₅",
+    "name": {
+      "vi": "Ethyl acetate (Ester)",
+      "en": "Ethyl Acetate"
+    },
+    "state": "liquid",
+    "category": "organics",
+    "color": "rgba(242,248,255,0.30)",
+    "pH": 7,
+    "accent": "#93c5fd",
+    "bottleStyle": "clear",
+    "ghs": [
+      "flammable"
+    ],
+    "desc": {
+      "vi": "Chất lỏng không màu nổi trên nước (ts ≈ 77°C); thủy phân trong H₂SO₄ 20% / NaOH 30%",
+      "en": "Colorless ester floating on water; hydrolyzes on heating"
+    }
+  },
+  "Hexane": {
+    "id": "Hexane",
+    "formula": "C₆H₁₄",
+    "name": {
+      "vi": "Hexane (Alkane lỏng)",
+      "en": "Hexane (C₆H₁₄)"
+    },
+    "state": "liquid",
+    "category": "organics",
+    "color": "rgba(238,246,254,0.28)",
+    "pH": 7,
+    "accent": "#f59e0b",
+    "bottleStyle": "clear",
+    "ghs": [
+      "flammable",
+      "irritant"
+    ],
+    "desc": {
+      "vi": "Dễ cháy; không tan nước; chiết β-carotene, thế Br₂ khi đun ấm/UV",
+      "en": "Flammable nonpolar alkane; extracts β-carotene, brominates at 50°C/UV"
+    }
+  },
+  "Benzene": {
+    "id": "Benzene",
+    "formula": "C₆H₆",
+    "name": {
+      "vi": "Benzene (Arene)",
+      "en": "Benzene (C₆H₆)"
+    },
+    "state": "liquid",
+    "category": "organics",
+    "color": "rgba(238,246,254,0.30)",
+    "pH": 7,
+    "accent": "#f43f5e",
+    "bottleStyle": "amber",
+    "ghs": [
+      "flammable",
+      "toxic"
+    ],
+    "desc": {
+      "vi": "Độc & dễ bay hơi; tách lớp trên nước; không mất màu KMnO₄; nitro hóa tạo dầu nặng",
+      "en": "Toxic volatile arene; floats on water; resists KMnO₄; nitrates to dense oil"
+    }
+  },
+  "Toluene": {
+    "id": "Toluene",
+    "formula": "C₇H₈",
+    "name": {
+      "vi": "Toluene (Methylbenzene)",
+      "en": "Toluene (C₇H₈)"
+    },
+    "state": "liquid",
+    "category": "organics",
+    "color": "rgba(238,246,254,0.30)",
+    "pH": 7,
+    "accent": "#f59e0b",
+    "bottleStyle": "amber",
+    "ghs": [
+      "flammable",
+      "irritant"
+    ],
+    "desc": {
+      "vi": "Nổi trên nước; làm mất màu KMnO₄ nóng (trong suốt nếu có H₂SO₄; MnO₂↓ nếu trung tính)",
+      "en": "Floats on water; decolorizes hot KMnO₄ (clear w/ H₂SO₄; MnO₂↓ if neutral)"
+    }
+  },
+  "Bromoethane": {
+    "id": "Bromoethane",
+    "formula": "C₂H₅Br",
+    "name": {
+      "vi": "Bromoethane",
+      "en": "Bromoethane (C₂H₅Br)"
+    },
+    "state": "liquid",
+    "category": "organics",
+    "color": "rgba(236,244,252,0.36)",
+    "pH": 7,
+    "accent": "#f59e0b",
+    "bottleStyle": "amber",
+    "ghs": [
+      "flammable",
+      "toxic"
+    ],
+    "desc": {
+      "vi": "Nặng hơn nước (d = 1,46 g/mL, chìm lớp dưới); thủy phân NaOH → acid hóa HNO₃ → AgBr↓",
+      "en": "Denser than water (sinks below); hydrolyzes in NaOH → acidify HNO₃ → AgBr↓"
+    }
+  },
+  "Glycerol": {
+    "id": "Glycerol",
+    "formula": "Glycerol",
+    "name": {
+      "vi": "Glycerol C₃H₅(OH)₃",
+      "en": "Glycerol"
+    },
+    "state": "liquid",
+    "category": "organics",
+    "color": "rgba(238,246,254,0.44)",
+    "pH": 7,
+    "accent": "#60a5fa",
+    "bottleStyle": "clear",
+    "ghs": [],
+    "desc": {
+      "vi": "Chất lỏng sánh không màu; hòa tan Cu(OH)₂ tạo phức xanh sapphire",
+      "en": "Viscous polyalcohol dissolving Cu(OH)₂ into sapphire-blue complex"
+    }
+  },
+  "Phenol_aq": {
+    "id": "Phenol_aq",
+    "formula": "Phenol 5%",
+    "name": {
+      "vi": "Dung dịch Phenol 5% (huyền phù)",
+      "en": "Phenol Suspension 5%"
+    },
+    "state": "liquid",
+    "category": "organics",
+    "color": "rgba(244,238,244,0.58)",
+    "pH": 5.6,
+    "accent": "#f472b6",
+    "bottleStyle": "amber",
+    "ghs": [
+      "toxic",
+      "corrosive"
+    ],
+    "desc": {
+      "vi": "Ban đầu trắng đục nhẹ; tan trong suốt với NaOH/Na₂CO₃ (không sủi CO₂); tủa trắng với Br₂",
+      "en": "Slightly turbid initially; clarifies with NaOH/Na₂CO₃; white ppt with Br₂"
+    }
+  },
+  "CH3CHO": {
+    "id": "CH3CHO",
+    "formula": "CH₃CHO 5%",
+    "name": {
+      "vi": "Acetaldehyde 5%",
+      "en": "Ethanal (CH₃CHO 5%)"
+    },
+    "state": "liquid",
+    "category": "organics",
+    "color": "rgba(234,244,252,0.32)",
+    "pH": 7,
+    "accent": "#60a5fa",
+    "bottleStyle": "clear",
+    "ghs": [
+      "flammable",
+      "irritant"
+    ],
+    "desc": {
+      "vi": "Tráng bạc với Tollens; tạo vàng cam CuOH → đỏ gạch Cu₂O với Cu(OH)₂ nóng",
+      "en": "Silver mirror with Tollens; yellow-orange CuOH → brick-red Cu₂O"
+    }
+  },
+  "Acetone": {
+    "id": "Acetone",
+    "formula": "Acetone",
+    "name": {
+      "vi": "Acetone (CH₃COCH₃)",
+      "en": "Acetone"
+    },
+    "state": "liquid",
+    "category": "organics",
+    "color": "rgba(236,246,254,0.30)",
+    "pH": 7,
+    "accent": "#facc15",
+    "bottleStyle": "clear",
+    "ghs": [
+      "flammable",
+      "irritant"
+    ],
+    "desc": {
+      "vi": "Dễ bay hơi/cháy; tạo kết tủa tinh thể iodoform CHI₃ màu vàng tươi với I₂ + NaOH",
+      "en": "Volatile/flammable; gives bright yellow CHI₃ iodoform crystals"
+    }
+  },
+  "Glucose": {
+    "id": "Glucose",
+    "formula": "Glucose 10%",
+    "name": {
+      "vi": "Dung dịch Glucose 10%",
+      "en": "Glucose Solution 10%"
+    },
+    "state": "liquid",
+    "category": "organics",
+    "color": "rgba(236,246,254,0.34)",
+    "pH": 7,
+    "accent": "#60a5fa",
+    "bottleStyle": "clear",
+    "ghs": [],
+    "desc": {
+      "vi": "Hòa tan Cu(OH)₂ xanh lam; đun tạo Cu₂O đỏ gạch; tráng bạc; mất màu nước Br₂",
+      "en": "Blue Cu(OH)₂ complex, brick-red Cu₂O, silver mirror, decolorizes Br₂"
+    }
+  },
+  "Fructose": {
+    "id": "Fructose",
+    "formula": "Fructose 10%",
+    "name": {
+      "vi": "Dung dịch Fructose 10%",
+      "en": "Fructose Solution 10%"
+    },
+    "state": "liquid",
+    "category": "organics",
+    "color": "rgba(236,246,254,0.34)",
+    "pH": 7,
+    "accent": "#60a5fa",
+    "bottleStyle": "clear",
+    "ghs": [],
+    "desc": {
+      "vi": "Đồng phân của Glucose: hòa tan Cu(OH)₂ & tráng bạc nhưng KHÔNG làm mất màu nước Br₂",
+      "en": "Glucose isomer: dissolves Cu(OH)₂ & Tollens but does NOT decolorize Br₂"
+    }
+  },
+  "Saccharose": {
+    "id": "Saccharose",
+    "formula": "Saccharose",
+    "name": {
+      "vi": "Dung dịch Saccharose",
+      "en": "Sucrose Solution"
+    },
+    "state": "liquid",
+    "category": "organics",
+    "color": "rgba(236,246,254,0.34)",
+    "pH": 7,
+    "accent": "#60a5fa",
+    "bottleStyle": "clear",
+    "ghs": [],
+    "desc": {
+      "vi": "Hòa tan Cu(OH)₂ tạo phức xanh lam bền (đun nóng KHÔNG tạo Cu₂O); không dẫn điện",
+      "en": "Dissolves Cu(OH)₂ (no Cu₂O on heating); non-electrolyte"
+    }
+  },
+  "Starch": {
+    "id": "Starch",
+    "formula": "Tinh bột 1%",
+    "name": {
+      "vi": "Dung dịch Hồ tinh bột 1%",
+      "en": "Starch Solution 1%"
+    },
+    "state": "liquid",
+    "category": "organics",
+    "color": "rgba(240,244,248,0.52)",
+    "pH": 7,
+    "accent": "#60a5fa",
+    "bottleStyle": "clear",
+    "ghs": [],
+    "desc": {
+      "vi": "Hóa xanh tím với I₂ (phai màu khi đun nóng, hồi màu khi làm lạnh)",
+      "en": "Turns blue-violet with I₂ (reversibly fades on heating, returns on cooling)"
+    }
+  },
+  "EggWhite": {
+    "id": "EggWhite",
+    "formula": "Protein",
+    "name": {
+      "vi": "Lòng trắng trứng (Albumin)",
+      "en": "Egg White (Protein)"
+    },
+    "state": "liquid",
+    "category": "organics",
+    "color": "rgba(248,244,224,0.56)",
+    "pH": 7.6,
+    "accent": "#60a5fa",
+    "bottleStyle": "clear",
+    "ghs": [],
+    "desc": {
+      "vi": "Đông tụ khi đun ≥58°C hoặc thêm HCl; Biuret màu tím; HNO₃ đặc màu vàng",
+      "en": "Coagulates on heat/HCl; purple Biuret; yellow with conc. HNO₃"
+    }
+  },
+  "Methylamine": {
+    "id": "Methylamine",
+    "formula": "CH₃NH₂ 0,1 M",
+    "name": {
+      "vi": "Dung dịch Methylamine 0,1 M",
+      "en": "Methylamine 0.1 M"
+    },
+    "state": "liquid",
+    "category": "organics",
+    "color": "rgba(232,244,252,0.34)",
+    "pH": 11.8,
+    "accent": "#60a5fa",
+    "bottleStyle": "clear",
+    "ghs": [
+      "flammable",
+      "irritant"
+    ],
+    "desc": {
+      "vi": "Tính base mạnh (quỳ xanh, PP hồng), tạo Fe(OH)₃ & phức đồng 2 nấc",
+      "en": "Alkaline amine; forms Fe(OH)₃ & 2-step deep blue Cu complex"
+    }
+  },
+  "Aniline": {
+    "id": "Aniline",
+    "formula": "C₆H₅NH₂",
+    "name": {
+      "vi": "Dung dịch Aniline loãng",
+      "en": "Aniline Solution"
+    },
+    "state": "liquid",
+    "category": "organics",
+    "color": "rgba(244,234,218,0.44)",
+    "pH": 7.8,
+    "accent": "#d97706",
+    "bottleStyle": "amber",
+    "ghs": [
+      "toxic"
+    ],
+    "desc": {
+      "vi": "Lọ nâu (hơi ánh vàng kem); không đổi màu quỳ tím; tủa trắng bông với nước Br₂",
+      "en": "Amber bottle (pale cream tint); no litmus change; white ppt with Br₂"
+    }
+  },
+  "VegetableOil": {
+    "id": "VegetableOil",
+    "formula": "Chất béo",
+    "name": {
+      "vi": "Dầu thực vật (Chất béo)",
+      "en": "Vegetable Oil (Lipid)"
+    },
+    "state": "liquid",
+    "category": "organics",
+    "color": "rgba(245,196,66,0.74)",
+    "pH": 7,
+    "accent": "#eab308",
+    "bottleStyle": "clear",
+    "ghs": [],
+    "desc": {
+      "vi": "Đun khuấy với NaOH 40% trong bát sứ, thêm NaCl bão hòa tách lớp xà phòng trắng ngà",
+      "en": "Saponifies with hot 40% NaOH in porcelain dish; salts out ivory soap with NaCl"
+    }
+  },
+  "CarrotJuice": {
+    "id": "CarrotJuice",
+    "formula": "Ép cà rốt",
+    "name": {
+      "vi": "Nước ép cà rốt (β-carotene)",
+      "en": "Carrot Juice"
+    },
+    "state": "liquid",
+    "category": "organics",
+    "color": "rgba(249,115,22,0.78)",
+    "pH": 6.2,
+    "accent": "#f97316",
+    "bottleStyle": "clear",
+    "ghs": [],
+    "desc": {
+      "vi": "Chiết lỏng–lỏng trong phễu chiết bằng hexane tách β-carotene cam lên lớp trên",
+      "en": "Extracted in separatory funnel with hexane into bright orange upper layer"
+    }
+  },
+  "H2O": {
+    "id": "H2O",
+    "formula": "H₂O cất",
+    "name": {
+      "vi": "Nước cất tinh khiết",
+      "en": "Distilled Water"
+    },
+    "state": "liquid",
+    "category": "indicators",
+    "color": "rgba(228,242,255,0.30)",
+    "pH": 7,
+    "accent": "#7dd3fc",
+    "bottleStyle": "clear",
+    "ghs": [],
+    "desc": {
+      "vi": "Môi trường trung tính (pH = 7,00); không dẫn điện; dùng tráng rửa đầu dò",
+      "en": "Neutral distilled water (pH 7.00); non-conductive; rinses probes"
+    }
+  },
+  "Phenolphthalein": {
+    "id": "Phenolphthalein",
+    "formula": "PP",
+    "name": {
+      "vi": "Chỉ thị Phenolphthalein",
+      "en": "Phenolphthalein Indicator"
+    },
+    "state": "liquid",
+    "category": "indicators",
+    "color": "rgba(240,246,252,0.34)",
+    "pH": 7,
+    "accent": "#f472b6",
+    "bottleStyle": "dropper_amber",
+    "ghs": [],
+    "desc": {
+      "vi": "Hóa hồng cánh sen trong môi trường base (pH > 8,2)",
+      "en": "Turns vivid magenta-pink in alkaline solution (pH > 8.2)"
+    }
+  },
+  "MethylOrange": {
+    "id": "MethylOrange",
+    "formula": "MO",
+    "name": {
+      "vi": "Chỉ thị Methyl da cam",
+      "en": "Methyl Orange Indicator"
+    },
+    "state": "liquid",
+    "category": "indicators",
+    "color": "rgba(249,115,22,0.70)",
+    "pH": 7,
+    "accent": "#fb923c",
+    "bottleStyle": "dropper_amber",
+    "ghs": [],
+    "desc": {
+      "vi": "Đỏ trong acid (pH < 3,1), cam trung gian, vàng ở pH > 4,4",
+      "en": "Red below pH 3.1, orange transition, yellow above pH 4.4"
+    }
+  },
+  "RedCabbage": {
+    "id": "RedCabbage",
+    "formula": "Hoa đậu biếc",
+    "name": {
+      "vi": "Chỉ thị Hoa đậu biếc / Bắp cải tím",
+      "en": "Butterfly Pea / Red Cabbage Indicator"
+    },
+    "state": "liquid",
+    "category": "indicators",
+    "color": "rgba(79,70,229,0.76)",
+    "pH": 7,
+    "accent": "#818cf8",
+    "bottleStyle": "clear",
+    "ghs": [],
+    "desc": {
+      "vi": "Dải màu anthocyanin liên tục: đỏ hồng (pH 2) → tím (4) → lam (7) → xanh ngọc (9) → vàng lục (12)",
+      "en": "Continuous anthocyanin spectrum from crimson (pH 2) to yellow-green (pH 12)"
+    }
+  },
+  "LemonJuice": {
+    "id": "LemonJuice",
+    "formula": "Nước chanh",
+    "name": {
+      "vi": "Nước chanh tươi (pH ≈ 2,4)",
+      "en": "Fresh Lemon Juice (pH ~2.4)"
+    },
+    "state": "liquid",
+    "category": "indicators",
+    "color": "rgba(250,240,175,0.52)",
+    "pH": 2.4,
+    "accent": "#facc15",
+    "bottleStyle": "clear",
+    "ghs": [],
+    "desc": {
+      "vi": "Mẫu thực tế có tính acid rõ rệt (pH ≈ 2,40)",
+      "en": "Acidic everyday sample (pH ~2.40)"
+    }
+  },
+  "SodaWater": {
+    "id": "SodaWater",
+    "formula": "Nước ngọt gas",
+    "name": {
+      "vi": "Nước ngọt có gas (pH ≈ 3,5)",
+      "en": "Carbonated Soda (pH ~3.5)"
+    },
+    "state": "liquid",
+    "category": "indicators",
+    "color": "rgba(232,240,248,0.36)",
+    "pH": 3.5,
+    "accent": "#60a5fa",
+    "bottleStyle": "clear",
+    "ghs": [],
+    "desc": {
+      "vi": "Chứa H₂CO₃ có tính acid nhẹ (pH ≈ 3,50)",
+      "en": "Mildly acidic sample (pH ~3.50)"
+    }
+  },
+  "RainWater": {
+    "id": "RainWater",
+    "formula": "Nước mưa",
+    "name": {
+      "vi": "Nước mưa (pH ≈ 5,8)",
+      "en": "Rainwater (pH ~5.8)"
+    },
+    "state": "liquid",
+    "category": "indicators",
+    "color": "rgba(226,240,252,0.30)",
+    "pH": 5.8,
+    "accent": "#60a5fa",
+    "bottleStyle": "clear",
+    "ghs": [],
+    "desc": {
+      "vi": "Hơi acid nhẹ do hòa tan CO₂ không khí (pH ≈ 5,80)",
+      "en": "Slightly acidic rainwater (pH ~5.80)"
+    }
+  },
+  "TapWater": {
+    "id": "TapWater",
+    "formula": "Nước máy",
+    "name": {
+      "vi": "Nước máy / Nước lọc (pH ≈ 7,1)",
+      "en": "Tap Water (pH ~7.1)"
+    },
+    "state": "liquid",
+    "category": "indicators",
+    "color": "rgba(226,242,254,0.30)",
+    "pH": 7.1,
+    "accent": "#60a5fa",
+    "bottleStyle": "clear",
+    "ghs": [],
+    "desc": {
+      "vi": "Gần trung tính (pH ≈ 7,10)",
+      "en": "Nearly neutral tap water (pH ~7.10)"
+    }
+  },
+  "BakingSoda_aq": {
+    "id": "BakingSoda_aq",
+    "formula": "dd Baking soda",
+    "name": {
+      "vi": "Dung dịch Baking soda (pH ≈ 8,4)",
+      "en": "Baking Soda Solution (pH ~8.4)"
+    },
+    "state": "liquid",
+    "category": "indicators",
+    "color": "rgba(232,244,252,0.34)",
+    "pH": 8.4,
+    "accent": "#60a5fa",
+    "bottleStyle": "clear",
+    "ghs": [],
+    "desc": {
+      "vi": "Tính kiềm nhẹ (pH ≈ 8,40)",
+      "en": "Mildly alkaline solution (pH ~8.40)"
+    }
+  },
+  "DishSoap": {
+    "id": "DishSoap",
+    "formula": "Nước rửa bát",
+    "name": {
+      "vi": "Nước rửa bát pha loãng (pH ≈ 9,6)",
+      "en": "Dilute Dish Soap (pH ~9.6)"
+    },
+    "state": "liquid",
+    "category": "indicators",
+    "color": "rgba(190,242,210,0.44)",
+    "pH": 9.6,
+    "accent": "#34d399",
+    "bottleStyle": "clear",
+    "ghs": [],
+    "desc": {
+      "vi": "Mẫu thực tế có tính base (pH ≈ 9,60)",
+      "en": "Alkaline household sample (pH ~9.60)"
+    }
+  },
+  "LitmusBook": {
+    "id": "LitmusBook",
+    "formula": "Quỳ tím",
+    "name": {
+      "vi": "Tập giấy quỳ tím",
+      "en": "Purple Litmus Booklet"
+    },
+    "state": "paper",
+    "category": "indicators",
+    "paperType": "litmus",
+    "color": "#8c74b8",
+    "accent": "#a78bfa",
+    "bottleStyle": "booklet",
+    "ghs": [],
+    "desc": {
+      "vi": "Kéo phần giấy trên để rút 1 mẩu giấy quỳ (nhỏ H₂O để làm ẩm khi thử khí)",
+      "en": "Drag top section to pull 1 litmus strip (wet with H₂O for gas tests)"
+    }
+  },
+  "pHBook": {
+    "id": "pHBook",
+    "formula": "Giấy pH 1–14",
+    "name": {
+      "vi": "Tập giấy đo pH vạn năng (Thang 1–14)",
+      "en": "Universal pH Paper Booklet (Scale 1–14)"
+    },
+    "state": "paper",
+    "category": "indicators",
+    "paperType": "ph",
+    "color": "#e5c158",
+    "accent": "#facc15",
+    "bottleStyle": "booklet",
+    "ghs": [],
+    "desc": {
+      "vi": "Đổi màu liên tục 14 bậc kèm bảng so màu pH 1–14 ngay trên vỏ hộp",
+      "en": "Continuous 14-step color spectrum with printed pH 1–14 chart"
+    }
+  }
+}

@@ -1,0 +1,259 @@
+/* ==========================================================================
+   Ethylene Lab — Immersive Fullscreen Focus Mode
+   Maximizes the 2.5D experiment viewport and hides non-essential panels
+   ========================================================================== */
+
+.eth-fs-toolbar {
+  position: fixed;
+  top: 10px;
+  right: 12px;
+  z-index: 80;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 6px;
+  background: rgba(9, 17, 29, 0.86);
+  border: 1px solid rgba(112, 217, 198, 0.32);
+  border-radius: 10px;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.48);
+}
+
+.eth-fs-toolbar .eth-fs-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border-radius: 7px;
+  border: 1px solid #2a4054;
+  background: #122032;
+  color: #dbe8f5;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.eth-fs-toolbar .eth-fs-btn:hover {
+  background: #1a3146;
+  border-color: #4f8e82;
+  color: #e9fff8;
+}
+
+.eth-fs-toolbar .eth-fs-btn.primary-fs {
+  border-color: rgba(100, 219, 192, 0.55);
+  color: #7ee3cc;
+}
+
+.eth-fs-toolbar .eth-fs-only {
+  display: none;
+}
+
+body.is-fullscreen .eth-fs-toolbar .eth-fs-only {
+  display: inline-flex;
+}
+
+/* When embedded inside parent ChemLab Studio, normal-mode fullscreen button lives in parent header */
+body.is-embedded-child:not(.is-fullscreen) .eth-fs-toolbar {
+  display: none;
+}
+
+html.is-fullscreen,
+body.is-fullscreen {
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden !important;
+}
+
+body.is-fullscreen .topbar,
+body.is-fullscreen .workspace-bar,
+body.is-fullscreen .stage-header,
+body.is-fullscreen .observation-grid,
+body.is-fullscreen .science-panel,
+body.is-fullscreen .footer,
+body.is-fullscreen .view-hint,
+body.is-fullscreen .compare,
+body.is-fullscreen .viewport-metrics.external-metrics {
+  display: none !important;
+}
+
+body.is-fullscreen .lab-layout {
+  display: block !important;
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  min-height: 100vh !important;
+  overflow: hidden;
+}
+
+body.is-fullscreen .main-area {
+  width: 100vw;
+  height: 100vh;
+  padding: 0 !important;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+body.is-fullscreen .viewport {
+  flex: 1 1 auto !important;
+  height: auto !important;
+  min-height: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+}
+
+body.is-fullscreen .viewport-top {
+  right: 320px;
+}
+
+body.is-fullscreen .branch-strip {
+  padding: 6px 12px !important;
+  background: rgba(9, 17, 29, 0.95);
+  border-top: 1px solid #203042;
+  flex-shrink: 0;
+  gap: 8px;
+}
+
+body.is-fullscreen .branch-strip > .outlet-drag-source > small {
+  display: none;
+}
+
+body.is-fullscreen .branch-targets > button {
+  min-height: 36px;
+  padding: 6px 8px;
+}
+
+/* Floating slide-over drawers for Controls & Warehouse when toggled in Fullscreen */
+body.is-fullscreen .control-panel,
+body.is-fullscreen .library-panel {
+  position: fixed !important;
+  top: 52px;
+  bottom: 58px;
+  width: 280px !important;
+  max-height: calc(100vh - 110px);
+  overflow-y: auto;
+  z-index: 70;
+  padding: 16px 14px !important;
+  border: 1px solid #2a4356 !important;
+  border-radius: 12px;
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.76);
+  transition: transform 0.22s ease, opacity 0.18s ease;
+}
+
+body.is-fullscreen .control-panel {
+  left: 10px;
+}
+
+body.is-fullscreen .library-panel {
+  right: 10px;
+}
+
+body.is-fullscreen:not(.fs-show-controls) .control-panel {
+  transform: translateX(calc(-100% - 20px));
+  opacity: 0;
+  pointer-events: none;
+}
+
+body.is-fullscreen:not(.fs-show-library) .library-panel {
+  transform: translateX(calc(100% + 20px));
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Compact optional inline controls in fullscreen if opened */
+body.is-fullscreen .ignition-controls,
+body.is-fullscreen .equipment-move-controls,
+body.is-fullscreen .handling-controls {
+  display: none !important;
+}
+
+/* Non-invasive SGK KNTT Safety & Responsive Bar */
+.eth-safety-bar {
+  position: fixed;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 75;
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  max-width: 96vw;
+  padding: 5px 9px;
+  background: rgba(9, 17, 29, 0.90);
+  border: 1px solid rgba(56, 189, 248, 0.34);
+  border-radius: 999px;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+.eth-safe-tag {
+  font-size: 11px;
+  font-weight: 700;
+  color: #bae6fd;
+  padding: 2px 7px;
+  white-space: nowrap;
+}
+.eth-safe-pill {
+  border: 1px solid #334155;
+  background: #132236;
+  color: #cbd5e1;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 999px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.eth-safe-pill.active {
+  background: rgba(16, 185, 129, 0.22);
+  border-color: #34d399;
+  color: #6ee7b7;
+}
+.eth-safe-alert {
+  font-size: 11px;
+  font-weight: 700;
+  color: #fef3c7;
+  background: rgba(217, 119, 6, 0.32);
+  border: 1px solid #f59e0b;
+  border-radius: 999px;
+  padding: 3px 10px;
+}
+.eth-safe-alert.danger {
+  color: #fee2e2;
+  background: rgba(220, 38, 38, 0.42);
+  border-color: #f87171;
+}
+
+/* Compact Classroom Projector Mode (1280x720) */
+body.eth-compact-ui .science-panel,
+body.eth-compact-ui .observation-grid,
+body.eth-compact-ui .footer,
+body.eth-compact-ui .compare {
+  display: none !important;
+}
+
+/* Classroom Daylight Theme Override */
+body.theme-light {
+  background: #f1f5f9 !important;
+  color: #0f172a !important;
+}
+body.theme-light .topbar,
+body.theme-light .control-panel,
+body.theme-light .library-panel,
+body.theme-light .science-panel,
+body.theme-light .branch-strip {
+  background: #ffffff !important;
+  color: #0f172a !important;
+  border-color: rgba(15, 23, 42, 0.14) !important;
+}
+body.theme-light .eth-safety-bar {
+  background: rgba(255, 255, 255, 0.94);
+  border-color: rgba(15, 23, 42, 0.18);
+}
+body.theme-light .eth-safe-tag { color: #0369a1; }
+body.theme-light .eth-safe-pill { background: #f1f5f9; color: #334155; border-color: #cbd5e1; }
+body.theme-light .eth-safe-pill.active { background: #ccfbf1; color: #0f766e; border-color: #14b8a6; }

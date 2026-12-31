@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>ChemLab Studio 2.5D — Phòng Thí Nghiệm Hóa Học Ảo (GDPT 2018)</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%230b192e'/%3E%3Cpath d='M25 14h14v4l-2 2v10l11 17c1.6 2.5-.2 5.8-3.2 5.8H18.2c-3 0-4.8-3.3-3.2-5.8l11-17V20l-2-2v-4z' fill='none' stroke='%2338bdf8' stroke-width='3'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="css/styles.css?v=20261222c" />
+</head>
+<body>
+  <!-- =====================================================================
+       VIEW 1: NOBOOK-STYLE RESOURCE CATALOG HUB
+       ===================================================================== -->
+  <div id="catalogView" class="catalog-shell">
+    <aside class="catalog-sidebar" aria-label="Điều hướng thư viện">
+      <div class="cat-logo-wrap" id="catLogoHome" title="ChemLab Studio 2.5D">
+        <div class="cat-logo-orb">
+          <svg viewBox="0 0 64 64" width="44" height="44" aria-hidden="true">
+            <defs>
+              <linearGradient id="orbGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#38bdf8" />
+                <stop offset="100%" stop-color="#2563eb" />
+              </linearGradient>
+            </defs>
+            <circle cx="32" cy="32" r="30" fill="url(#orbGrad)" opacity="0.22" />
+            <path d="M25 14h14v4l-2 2v10l11 17c1.6 2.5-.2 5.8-3.2 5.8H18.2c-3 0-4.8-3.3-3.2-5.8l11-17V20l-2-2v-4z" fill="none" stroke="#e0f2fe" stroke-width="2.6" stroke-linejoin="round" />
+            <path d="M19.5 44h25l3 4.8c.7 1.2-.1 2.7-1.5 2.7H18c-1.4 0-2.2-1.5-1.5-2.7l3-4.8z" fill="#2dd4bf" opacity="0.88" />
+            <circle cx="29" cy="40" r="2" fill="#e0f2fe" />
+            <circle cx="36" cy="35" r="1.5" fill="#bae6fd" />
+          </svg>
+        </div>
+        <span class="cat-curriculum-ribbon" data-i18n="curriculumBadge">GDPT 2018</span>
+      </div>
+
+      <nav class="cat-nav">
+        <button type="button" class="cat-nav-btn active" data-cat-tab="premium">
+          <span class="cat-nav-ico">💎</span>
+          <span class="cat-nav-label" data-i18n="navPremium">Thí nghiệm mẫu</span>
+        </button>
+        <button type="button" class="cat-nav-btn" data-cat-tab="my">
+          <span class="cat-nav-ico">🧪</span>
+          <span class="cat-nav-label" data-i18n="navMyExp">Thí nghiệm của tôi</span>
+          <span id="myExpBadge" class="cat-count-badge" hidden>0</span>
+        </button>
+        <button type="button" class="cat-nav-btn" id="btnSidebarSandbox">
+          <span class="cat-nav-ico">✨</span>
+          <span class="cat-nav-label" data-i18n="navSandbox">Tạo thí nghiệm mới</span>
+        </button>
+      </nav>
+
+      <div class="cat-sidebar-foot">
+        <button type="button" id="btnCatalogLang" class="cat-nav-btn cat-lang-btn">
+          <span class="cat-nav-ico">🌐</span>
+          <span id="catLangText" class="cat-nav-label">Tiếng Việt</span>
+        </button>
+      </div>
+    </aside>
+
+    <main class="catalog-sheet">
+      <header class="catalog-topbar">
+        <div class="catalog-title-row">
+          <h1 class="catalog-heading">
+            <span data-i18n="catalogHeading">Thí Nghiệm Hóa Học</span>
+            <span class="catalog-dot">·</span>
+            <span id="catalogSubLabel">Thí nghiệm chuẩn GDPT 2018</span>
+          </h1>
+          <span id="catalogCountLabel" class="catalog-count">111 thí nghiệm</span>
+        </div>
+
+        <div class="catalog-toolbar">
+          <div class="catalog-search-box">
+            <span class="search-ico" aria-hidden="true">🔍</span>
+            <input id="catalogSearch" type="search" autocomplete="off" placeholder="Tìm kiếm thí nghiệm (O₂, CO₂, H₂, Kim loại, Điện phân...)" />
+          </div>
+
+          <select id="catalogTopicFilter" class="catalog-select" aria-label="Lọc theo chủ đề">
+            <option value="all" data-i18n="filterAll">Tất cả chủ đề</option>
+            <option value="gas" data-i18n="filterGas">Chất khí &amp; Phi kim</option>
+            <option value="metal" data-i18n="filterMetal">Kim loại &amp; Dãy hoạt động</option>
+            <option value="acid_base" data-i18n="filterAcidBase">Acid – Base – Muối – Phức chất</option>
+            <option value="kinetics" data-i18n="filterKinetics">Tốc độ – Cân bằng – Nhiệt</option>
+            <option value="organic" data-i18n="filterOrganic">Hóa học Hữu cơ</option>
+            <option value="electro" data-i18n="filterElectro">Điện phân – Pin – Ăn mòn</option>
+          </select>
+
+          <button type="button" id="btnCatalogImportJson" class="btn-secondary-nobook" data-i18n="btnImportJson">⬆ Nhập .json</button>
+          <input type="file" id="importJsonInput" accept=".json,application/json" hidden />
+          <button type="button" id="btnCatalogNewExp" class="btn-primary-nobook" data-i18n="btnNewExperiment">+ Tạo thí nghiệm mới</button>
+        </div>
+      </header>
+
+      <div class="catalog-grade-bar" id="catalogGradeBar">
+        <button type="button" class="grade-pill active" data-grade="all" data-i18n="gradeAll">Tất cả lớp</button>
+        <button type="button" class="grade-pill" data-grade="khtn8" data-i18n="gradeKhtn8">KHTN 8</button>
+        <button type="button" class="grade-pill" data-grade="khtn9" data-i18n="gradeKhtn9">KHTN 9</button>
+        <button type="button" class="grade-pill" data-grade="hoa10" data-i18n="gradeHoa10">Hóa 10</button>
+        <button type="button" class="grade-pill" data-grade="hoa11" data-i18n="gradeHoa11">Hóa 11</button>
+        <button type="button" class="grade-pill" data-grade="hoa12" data-i18n="gradeHoa12">Hóa 12</button>
+      </div>
+
+      <section id="catalogGridWrap" class="catalog-grid-wrap">
+        <div id="catalogGrid" class="catalog-grid"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- =====================================================================
+       VIEW 2: INTERACTIVE 2.5D LABORATORY WORKBENCH
+       ===================================================================== -->
+  <div id="labApp" class="lab-app" hidden>
+    <header class="app-header">
+      <div class="brand-block">
+        <button type="button" id="btnBackCatalog" class="btn btn-back" data-i18n="backToCatalog">← Thư viện</button>
+        <div class="brand-text">
+          <h1 id="wbHeaderTitle" class="app-title">ChemLab Studio 2.5D</h1>
+          <span id="wbHeaderSubtitle" class="app-subtitle">GDPT 2018 · Phòng thí nghiệm ảo 2.5D</span>
+        </div>
+      </div>
+
+      <div class="header-controls">
+        <div class="segmented" id="modeSegmented" role="group" aria-label="Chế độ học tập">
+          <button type="button" class="seg-btn active" data-mode="guide" data-i18n="modeGuide">Hướng dẫn</button>
+          <button type="button" class="seg-btn" data-mode="practice" data-i18n="modePractice">Tự thực hành</button>
+          <button type="button" class="seg-btn" data-mode="explore" data-i18n="modeExplore">Khám phá</button>
+        </div>
+
+        <div class="segmented speed-seg" id="speedSegmented" role="group" aria-label="Tốc độ phản ứng">
+          <button type="button" class="seg-btn" data-speed="0.5">0.5×</button>
+          <button type="button" class="seg-btn active" data-speed="1">1×</button>
+          <button type="button" class="seg-btn" data-speed="2">2×</button>
+          <button type="button" class="seg-btn" data-speed="4">4×</button>
+        </div>
+
+        <button type="button" id="btnNotebook" class="btn btn-accent" data-i18n="btnNotebook">📖 Sổ thí nghiệm</button>
+        <button type="button" id="btnSafety" class="btn btn-ghost" data-i18n="btnSafety">⚠️ An toàn</button>
+        <button type="button" id="btnSaveExp" class="btn btn-ghost" data-i18n="btnSaveExp">💾 Lưu</button>
+        <button type="button" id="btnClearBench" class="btn btn-ghost" data-i18n="btnClearBench">🧹 Làm trống</button>
+        <button type="button" id="btnReset" class="btn btn-ghost" data-i18n="btnReset">↻ Đặt lại</button>
+        <button type="button" id="btnThemeToggle" class="btn btn-ghost" title="Chuyển nền Sáng / Tối">☀️ Sáng (Lớp học)</button>
+        <button type="button" id="btnGridToggle" class="btn btn-ghost" title="Hiện/Ẩn lưới tọa độ" data-i18n="btnGridToggle">⊞ Lưới</button>
+        <button type="button" id="btnSoundToggle" class="btn btn-ghost" title="Âm thanh">🔊</button>
+        <button type="button" id="btnWbLang" class="btn btn-ghost">VI</button>
+        <button type="button" id="btnFullscreen" class="btn btn-ghost" data-i18n="btnFullscreen">⛶ Toàn màn hình</button>
+      </div>
+    </header>
+
+    <main id="workbenchMain" class="workspace">
+      <aside id="leftPanel" class="side-panel left-panel">
+        <div class="panel-header">
+          <span class="panel-title" data-i18n="panelLeftTitle">NỘI DUNG KHÁM PHÁ</span>
+          <button type="button" id="btnCollapseLeft" class="icon-btn" title="Thu gọn bảng trái">◧</button>
+        </div>
+        <div class="panel-body left-body">
+          <select id="wbGradeFilter" class="wb-grade-select" aria-label="Lọc theo khối lớp">
+            <option value="all" data-i18n="gradeAll">Tất cả lớp</option>
+            <option value="khtn8" data-i18n="gradeKhtn8">KHTN 8</option>
+            <option value="khtn9" data-i18n="gradeKhtn9">KHTN 9</option>
+            <option value="hoa10" data-i18n="gradeHoa10">Hóa 10</option>
+            <option value="hoa11" data-i18n="gradeHoa11">Hóa 11</option>
+            <option value="hoa12" data-i18n="gradeHoa12">Hóa 12</option>
+          </select>
+          <div id="ethyleneDeck" class="ethylene-deck" hidden></div>
+          <div id="quickGuideBox" class="quick-guide-box"></div>
+          <div id="experimentList" class="exp-list"></div>
+        </div>
+      </aside>
+
+      <section class="bench-card">
+        <div class="bench-card-header">
+          <div class="bench-header-left">
+            <button type="button" id="btnToggleLeft" class="icon-btn" title="Ẩn/Hiện Nội dung khám phá">☰</button>
+            <span class="bench-title" data-i18n="benchTitle">BÀN THÍ NGHIỆM</span>
+            <span id="benchExpTag" class="bench-exp-tag">Điều chế O₂ từ KMnO₄</span>
+          </div>
+          <div class="bench-header-right">
+            <button type="button" id="btnFsLeft" class="btn btn-xs fs-only" data-i18n="fsLeftBtn">☰ Bảng</button>
+            <button type="button" id="btnFsRight" class="btn btn-xs fs-only" data-i18n="fsRightBtn">🧪 Kho</button>
+            <button type="button" id="btnFsReset" class="btn btn-xs fs-only" data-i18n="fsResetBtn">↻ Đặt lại</button>
+            <button type="button" id="btnFsSound" class="btn btn-xs fs-only" title="Âm thanh">🔊</button>
+            <button type="button" id="btnFsNotebook" class="btn btn-xs btn-accent fs-only" data-i18n="fsNotebookBtn">📖 Sổ</button>
+            <button type="button" id="btnBenchFullscreen" class="btn btn-xs btn-ghost" data-i18n="btnFullscreen">⛶ Toàn màn hình</button>
+            <button type="button" id="btnToggleRight" class="icon-btn" title="Ẩn/Hiện Kho hóa chất & dụng cụ">◨</button>
+          </div>
+        </div>
+
+        <div id="canvasStage" class="canvas-stage">
+          <canvas id="labCanvas"></canvas>
+
+          <div id="pourVolumeBar" class="pour-volume-bar" hidden>
+            <div class="pour-bar-head">
+              <span class="pour-bar-title">💧 Thể tích nước rót</span>
+              <strong id="pourVolLabel" class="pour-vol-val">100 mL</strong>
+              <button type="button" id="btnPourCancel" class="pour-close-btn" title="Đóng">✕</button>
+            </div>
+            <input id="pourVolSlider" type="range" min="10" max="200" step="10" value="100" />
+            <div class="pour-bar-actions">
+              <div class="pour-presets">
+                <button type="button" class="pour-preset-btn" data-ml="50">50</button>
+                <button type="button" class="pour-preset-btn" data-ml="100">100</button>
+                <button type="button" class="pour-preset-btn" data-ml="150">150</button>
+                <button type="button" class="pour-preset-btn" data-ml="200">200</button>
+              </div>
+              <button type="button" id="btnPourConfirm" class="btn btn-xs btn-accent">💧 Rót</button>
+            </div>
+          </div>
+
+          <div class="bench-bottom-bar">
+            <div id="benchToolStrip" class="bench-tool-strip" aria-label="Lấy nhanh dụng cụ"></div>
+
+            <div class="bench-progress-mini">
+              <button type="button" id="btnZoomReset" class="zoom-pill" title="100%">100%</button>
+              <div class="progress-wrap">
+                <div class="progress-label">
+                  <span data-i18n="progressLabel">Tiến trình</span>
+                  <span id="progressText">0/2</span>
+                </div>
+                <div class="progress-track">
+                  <div id="progressFill" class="progress-fill" style="width: 0%;"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <aside id="rightPanel" class="side-panel right-panel">
+        <div class="panel-header">
+          <span class="panel-title" data-i18n="panelRightTitle">KHO HÓA CHẤT &amp; DỤNG CỤ</span>
+          <button type="button" id="btnCollapseRight" class="icon-btn" title="Thu gọn kho">◨</button>
+        </div>
+
+        <div class="warehouse-tabs">
+          <button type="button" class="wh-tab active" data-tab="chemicals" data-i18n="tabChemicals">Hóa chất</button>
+          <button type="button" class="wh-tab" data-tab="tools" data-i18n="tabTools">Dụng cụ</button>
+        </div>
+
+        <div class="warehouse-search-wrap">
+          <input id="warehouseSearch" type="search" class="warehouse-search" autocomplete="off" placeholder="Tìm nhanh (Fe, HCl, KMnO₄, đèn cồn...)" />
+        </div>
+
+        <div id="warehouseScopeBar" class="warehouse-scope-bar" hidden>
+          <span id="warehouseScopeLabel" class="wh-scope-label">Chỉ đồ dùng bài này</span>
+          <button type="button" id="btnToggleWarehouseScope" class="wh-scope-btn">Xem toàn kho</button>
+        </div>
+
+        <div class="warehouse-body-wrap">
+          <div id="chemicalShelfBody" class="warehouse-list active"></div>
+          <div id="toolShelfBody" class="warehouse-list"></div>
+        </div>
+
+        <div id="stowOverlay" class="stow-overlay" aria-hidden="true">
+          <div class="stow-inner">
+            <div class="stow-icon">📥</div>
+            <div class="stow-text" data-i18n="stowText">Thả vào đây để cất về kho</div>
+          </div>
+        </div>
+      </aside>
+    </main>
+
+    <section id="embeddedLabWrap" class="embedded-lab-wrap" hidden>
+      <iframe id="embeddedLabFrame" class="embedded-lab-frame" title="Mô phỏng thí nghiệm nhúng" allow="fullscreen; autoplay" allowfullscreen></iframe>
+    </section>
+  </div>
+
+  <!-- Floating Drag Ghost -->
+  <div id="dragGhost" class="drag-ghost" hidden></div>
+
+  <!-- Toast feedback -->
+  <div id="toastBanner" class="toast-banner" hidden></div>
+
+  <!-- =====================================================================
+       MODALS: LAB NOTEBOOK, SAFETY, SAVE EXPERIMENT
+       ===================================================================== -->
+  <div id="notebookModal" class="modal-backdrop" hidden>
+    <div class="modal-dialog modal-lg" role="dialog" aria-modal="true" aria-labelledby="nbModalTitle">
+      <div class="modal-header">
+        <h2 id="nbModalTitle" data-i18n="nbModalTitle">📖 Sổ Thí Nghiệm — ChemLab Studio 2.5D</h2>
+        <button type="button" class="icon-btn modal-close" data-close="notebookModal">✕</button>
+      </div>
+      <div class="modal-tabs" id="notebookTabs">
+        <button type="button" class="modal-tab active" data-nbtab="theory" data-i18n="nbTabTheory">Hiện tượng &amp; PTHH</button>
+        <button type="button" class="modal-tab" data-nbtab="log" data-i18n="nbTabLog">Nhật ký quan sát &amp; Ghi chú</button>
+        <button type="button" class="modal-tab" data-nbtab="quiz" data-i18n="nbTabQuiz">Trắc nghiệm (5 câu)</button>
+      </div>
+      <div id="notebookBody" class="modal-body"></div>
+    </div>
+  </div>
+
+  <div id="safetyModal" class="modal-backdrop" hidden>
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="safetyModalTitle">
+      <div class="modal-header">
+        <h2 id="safetyModalTitle" data-i18n="safetyModalTitle">⚠️ Quy Tắc An Toàn Phòng Thí Nghiệm Hóa Học</h2>
+        <button type="button" class="icon-btn modal-close" data-close="safetyModal">✕</button>
+      </div>
+      <div id="safetyBody" class="modal-body"></div>
+    </div>
+  </div>
+
+  <div id="saveModal" class="modal-backdrop" hidden>
+    <div class="modal-dialog modal-sm" role="dialog" aria-modal="true" aria-labelledby="saveModalTitle">
+      <div class="modal-header">
+        <h2 id="saveModalTitle" data-i18n="saveModalTitle">💾 Lưu vào "Thí nghiệm của tôi"</h2>
+        <button type="button" class="icon-btn modal-close" data-close="saveModal">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label for="saveExpName" data-i18n="saveNameLabel">Tên thí nghiệm</label>
+          <input id="saveExpName" type="text" class="form-input" />
+        </div>
+        <div class="form-group">
+          <label for="saveExpDesc" data-i18n="saveDescLabel">Mô tả ngắn</label>
+          <textarea id="saveExpDesc" rows="3" class="form-input"></textarea>
+        </div>
+        <div class="form-actions">
+          <button type="button" id="btnExportJson" class="btn btn-ghost" style="margin-right:auto;" data-i18n="btnExportJson">⬇ Xuất .json</button>
+          <button type="button" class="btn btn-ghost modal-close" data-close="saveModal" data-i18n="saveCancel">Hủy</button>
+          <button type="button" id="btnConfirmSave" class="btn btn-accent" data-i18n="saveConfirm">Lưu thí nghiệm</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Classic script tags: offline-first, zero build step, zero CORS issues -->
+  <script src="js/data/i18n.js?v=20261222c"></script>
+  <script src="js/data/chemicals.js?v=20261222c"></script>
+  <script src="js/data/exp_khtn8.js?v=20261222c"></script>
+  <script src="js/data/exp_khtn9.js?v=20261222c"></script>
+  <script src="js/data/exp_hoa10.js?v=20261222c"></script>
+  <script src="js/data/exp_hoa11.js?v=20261222e"></script>
+  <script src="js/data/exp_hoa12.js?v=20261222d"></script>
+  <script src="js/data/experiments.js?v=20261222d"></script>
+  <script src="js/data/quizzes.js?v=20261222d"></script>
+  <script src="js/engine/soundEngine.js?v=20261222d"></script>
+  <script src="js/engine/chemistryEngine.js?v=20261222e"></script>
+  <script src="js/renderer/renderer25D.js?v=20261222e"></script>
+  <script src="js/renderer/warehouseIcons.js?v=20261222c"></script>
+  <script src="js/renderer/thumbRenderer.js?v=20261222c"></script>
+  <script src="js/ui/app.js?v=20261222e"></script>
+</body>
+</html>

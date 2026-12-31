@@ -19,15 +19,67 @@ import {
 } from 'lucide-react';
 import { ExperimentService } from '../services/experimentService';
 import { InteractiveExperimentCanvas, detectExperimentInteractiveType } from './experiments/InteractiveExperimentCanvas';
+import { NobookChemLabModal } from './experiments/NobookChemLabModal';
+
+const TOPIC_OPTIONS = [
+  { value: 'all', label: 'Tất cả chủ đề Hóa học' },
+  { value: 'gas', label: 'Chất khí & Phi kim' },
+  { value: 'metal', label: 'Kim loại & Dãy hoạt động' },
+  { value: 'acid_base', label: 'Acid – Base – Muối – Phức chất' },
+  { value: 'kinetics', label: 'Tốc độ – Cân bằng – Nhiệt' },
+  { value: 'organic', label: 'Hóa học Hữu cơ' },
+  { value: 'electro', label: 'Điện phân – Pin – Ăn mòn' },
+];
+
+const GRADE_TO_NOBOOK_KEY = {
+  '8': 'khtn8',
+  '9': 'khtn9',
+  '10': 'hoa10',
+  '11': 'hoa11',
+  '12': 'hoa12',
+};
+
+const normalizeSearchText = (str) =>
+  String(str || '')
+    .toLowerCase()
+    .replace(/lý/g, 'lí');
 
 export function VirtualLabManager({ currentUser, onOpenGeoExperiments, onCheckTrialOrRun, onOpenUpgrade, onClose }) {
   const [experiments, setExperiments] = useState([]);
   const [selectedGrade, setSelectedGrade] = useState('all');
   const [selectedSubject, setSelectedSubject] = useState('all');
+  const [selectedSource, setSelectedSource] = useState('all');
+  const [selectedTopic, setSelectedTopic] = useState('all');
   const [searchTerm, setSearchTerm] = useState('');
   
-  // Interactive Lab Modal State
+  // Interactive Lab Modal States
   const [activeExperiment, setActiveExperiment] = useState(null);
+  const [activeNobookExp, setActiveNobookExp] = useState(null);
+
+  const cleanupLabSession = () => {
+    document.body.classList.remove('is-modal-open', 'is-game-playing', 'is-experiment-active', 'is-fullscreen');
+    try {
+      if (document.fullscreenElement) {
+        document.exitFullscreen?.().catch(() => {});
+      }
+    } catch (e) {}
+  };
+
+  useEffect(() => {
+    return () => {
+      cleanupLabSession();
+    };
+  }, []);
+
+  const handleCloseActiveExperiment = () => {
+    setActiveExperiment(null);
+    cleanupLabSession();
+  };
+
+  const handleCloseNobookLab = () => {
+    setActiveNobookExp(null);
+    cleanupLabSession();
+  };
 
   const handleLaunchExperiment = (exp, extraProps = {}) => {
     if (!exp) return;
@@ -50,7 +102,12 @@ export function VirtualLabManager({ currentUser, onOpenGeoExperiments, onCheckTr
     } catch (e) {}
 
     document.body.classList.add('is-modal-open', 'is-game-playing', 'is-experiment-active', 'is-fullscreen');
-    setActiveExperiment({ ...exp, ...extraProps });
+
+    if (exp.openFullCatalog || exp.interactiveType === 'nobook_chem_lab' || exp.source === 'nobook-chem-lab') {
+      setActiveNobookExp({ ...exp, ...extraProps });
+    } else {
+      setActiveExperiment({ ...exp, ...extraProps });
+    }
   };
 
   // Create Custom Experiment Modal State
@@ -123,29 +180,70 @@ export function VirtualLabManager({ currentUser, onOpenGeoExperiments, onCheckTr
     loadExperiments();
   };
 
+  // Counts for source tabs/dropdowns
+  const nobookCount = experiments.filter(exp => exp.source === 'nobook-chem-lab').length;
+  const legacyCount = experiments.length - nobookCount;
+  const hasActiveFilters =
+    selectedGrade !== 'all' ||
+    selectedSubject !== 'all' ||
+    selectedSource !== 'all' ||
+    selectedTopic !== 'all' ||
+    searchTerm.trim() !== '';
+
+  const resetFilters = () => {
+    setSelectedGrade('all');
+    setSelectedSubject('all');
+    setSelectedSource('all');
+    setSelectedTopic('all');
+    setSearchTerm('');
+  };
+
   // Filtering Logic (Pure KHTN Subjects Only)
   const filteredExperiments = experiments.filter(exp => {
-    const matchGrade = selectedGrade === 'all' || String(exp.grade) === String(selectedGrade);
+    const isNobook = exp.source === 'nobook-chem-lab';
+    const matchSource =
+      selectedSource === 'all' ||
+      (selectedSource === 'nobook' && isNobook) ||
+      (selectedSource === 'legacy3d' && !isNobook);
+
+    const matchGrade =
+      selectedGrade === 'all' ||
+      (selectedGrade === 'sandbox'
+        ? Boolean(exp.isSandbox || Number(exp.grade) === 0)
+        : String(exp.grade) === String(selectedGrade));
+
     const isKHTNFilter = selectedSubject === 'KHTN' || selectedSubject === 'Khoa học tự nhiên';
 
-    const matchSubject = selectedSubject === 'all' || 
-      exp.subject === selectedSubject || 
-      (isKHTNFilter && (exp.subjectCategory === 'KHTN' || exp.subject === 'Khoa học tự nhiên' || Number(exp.grade) <= 9));
-    
-    // Normalize diacritics for search matching: treat 'lý' and 'lí' identically
-    const normSearch = (searchTerm || '').trim().toLowerCase().replace(/lý/g, 'lí');
-    const normTitle = (exp.title || '').toLowerCase().replace(/lý/g, 'lí');
-    const normExplanation = (exp.explanation || '').toLowerCase().replace(/lý/g, 'lí');
-    const normObjective = (exp.objective || '').toLowerCase().replace(/lý/g, 'lí');
-    const normChapter = (exp.chapter || '').toLowerCase().replace(/lý/g, 'lí');
+    const matchSubject =
+      selectedSubject === 'all' ||
+      exp.subject === selectedSubject ||
+      (isKHTNFilter &&
+        (exp.subjectCategory === 'KHTN' ||
+          exp.subject === 'Khoa học tự nhiên' ||
+          Number(exp.grade) <= 9));
 
-    const matchSearch = !normSearch || 
-      normTitle.includes(normSearch) || 
-      normExplanation.includes(normSearch) ||
-      normObjective.includes(normSearch) ||
-      normChapter.includes(normSearch);
+    const matchTopic =
+      selectedTopic === 'all' ||
+      (isNobook && exp.topic === selectedTopic);
 
-    return matchGrade && matchSubject && matchSearch;
+    const normSearch = normalizeSearchText(searchTerm).trim();
+    const matchSearch =
+      !normSearch ||
+      normalizeSearchText(exp.title).includes(normSearch) ||
+      normalizeSearchText(exp.shortTitle).includes(normSearch) ||
+      normalizeSearchText(exp.explanation).includes(normSearch) ||
+      normalizeSearchText(exp.objective).includes(normSearch) ||
+      normalizeSearchText(exp.chapter).includes(normSearch) ||
+      normalizeSearchText(exp.lesson).includes(normSearch) ||
+      normalizeSearchText(exp.topicLabel).includes(normSearch) ||
+      (Array.isArray(exp.equations) &&
+        exp.equations.some(eq => normalizeSearchText(eq).includes(normSearch))) ||
+      (Array.isArray(exp.equipment) &&
+        exp.equipment.some(item => normalizeSearchText(item).includes(normSearch))) ||
+      (Array.isArray(exp.reagents) &&
+        exp.reagents.some(r => normalizeSearchText(r).includes(normSearch)));
+
+    return matchSource && matchGrade && matchSubject && matchTopic && matchSearch;
   });
 
   const getSubjectBadgeColor = (subject) => {
@@ -215,12 +313,38 @@ export function VirtualLabManager({ currentUser, onOpenGeoExperiments, onCheckTr
                 Mô phỏng thí nghiệm KHTN
               </h1>
             </div>
-            <p style={{ fontSize: '0.9rem', color: '#334155', margin: 0, fontWeight: 600, maxWidth: '700px' }}>
-              Thư viện mô phỏng thí nghiệm thực hành & biểu diễn trực quan chuẩn bộ SGK GDPT 2018 (Khoa học tự nhiên 6-9, Hóa học - Vật lí - Sinh học 10-12).
+            <p style={{ fontSize: '0.9rem', color: '#334155', margin: 0, fontWeight: 600, maxWidth: '720px' }}>
+              Kho {experiments.length} thí nghiệm thực hành &amp; biểu diễn chuẩn SGK GDPT 2018: {nobookCount} bài Hóa học / KHTN 2.5D (120 hóa chất, 560 câu hỏi trắc nghiệm) và {legacyCount} mô phỏng 3D đa môn.
             </p>
           </div>
 
-          <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap' }}>
+          <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
+            <button
+              onClick={() =>
+                handleLaunchExperiment({
+                  id: 'nobook_chemlab_catalog',
+                  title: 'ChemLab Studio 2.5D — Thư Viện 112 Thí Nghiệm Hóa Học & KHTN',
+                  openFullCatalog: true,
+                })
+              }
+              style={{
+                background: 'linear-gradient(135deg, #0f172a 0%, #0369a1 100%)',
+                color: '#ffffff',
+                border: '1.5px solid rgba(56, 189, 248, 0.45)',
+                borderRadius: '12px',
+                padding: '12px 18px',
+                fontWeight: 900,
+                fontSize: '0.86rem',
+                cursor: 'pointer',
+                display: 'flex',
+                alignItems: 'center',
+                gap: '8px',
+                boxShadow: '0 4px 16px rgba(2, 132, 199, 0.3)'
+              }}
+            >
+              <FlaskConical size={18} color="#7dd3fc" /> Kho ChemLab 2.5D ({nobookCount} TN)
+            </button>
+
             <button 
               onClick={() => handleLaunchExperiment({
                 id: 'exp_chem_sandbox_00',
@@ -305,8 +429,8 @@ export function VirtualLabManager({ currentUser, onOpenGeoExperiments, onCheckTr
       }}>
         <div style={{ flex: 1, minWidth: '280px' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '6px' }}>
-            <span style={{ background: '#ef4444', color: '#fff', fontSize: '0.72rem', fontWeight: 900, padding: '3px 8px', borderRadius: '6px', textTransform: 'uppercase' }}>
-              🔥 MỚI - CHUẨN NOBOOK 3D
+            <span style={{ background: '#0284c7', color: '#fff', fontSize: '0.72rem', fontWeight: 900, padding: '3px 8px', borderRadius: '6px', textTransform: 'uppercase' }}>
+              MÔ PHỎNG 3D TƯƠNG TÁC
             </span>
             <span style={{ color: '#fde047', fontSize: '0.8rem', fontWeight: 800 }}>
               Bảng Tương Tác Cảm Ứng
@@ -375,90 +499,206 @@ export function VirtualLabManager({ currentUser, onOpenGeoExperiments, onCheckTr
         borderRadius: '18px',
         padding: '16px 20px',
         border: '1.5px solid rgba(13, 148, 136, 0.25)',
-        marginBottom: '28px',
+        marginBottom: '18px',
         display: 'flex',
-        flexWrap: 'wrap',
-        gap: '16px',
-        alignItems: 'center',
-        justifyContent: 'space-between',
+        flexDirection: 'column',
+        gap: '12px',
         boxShadow: '0 4px 14px rgba(15, 23, 42, 0.05)'
       }}>
-        {/* Left Filter Dropdowns */}
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px', alignItems: 'center' }}>
-          
-          {/* Grade Selector */}
-          <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-            <span style={{ fontSize: '0.82rem', color: '#475569', fontWeight: 800 }}>Khối lớp:</span>
-            <select 
-              value={selectedGrade} 
-              onChange={(e) => setSelectedGrade(e.target.value)}
-              style={{
-                background: '#ffffff',
-                color: '#0f172a',
-                border: '1.5px solid #0d9488',
-                borderRadius: '10px',
-                padding: '8px 14px',
-                fontSize: '0.85rem',
-                fontWeight: 800,
-                cursor: 'pointer'
-              }}
-            >
-              <option value="all">Tất Cả Khối Lớp (6 - 12)</option>
-              <option value="6">Khối 6 (KHTN)</option>
-              <option value="7">Khối 7 (KHTN)</option>
-              <option value="8">Khối 8 (KHTN)</option>
-              <option value="9">Khối 9 (KHTN)</option>
-              <option value="10">Khối 10 (Hóa / Lý / Sinh)</option>
-              <option value="11">Khối 11 (Hóa / Lý / Sinh)</option>
-              <option value="12">Khối 12 (Hóa / Lý / Sinh)</option>
-            </select>
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px', alignItems: 'center', justifyContent: 'space-between' }}>
+          {/* Left Filter Dropdowns */}
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px', alignItems: 'center' }}>
+            {/* Source Selector */}
+            <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+              <span style={{ fontSize: '0.8rem', color: '#475569', fontWeight: 800 }}>Bộ TN:</span>
+              <select
+                value={selectedSource}
+                onChange={(e) => {
+                  const val = e.target.value;
+                  setSelectedSource(val);
+                  if (val === 'legacy3d') setSelectedTopic('all');
+                }}
+                style={{
+                  background: '#ffffff',
+                  color: '#0f172a',
+                  border: '1.5px solid #0284c7',
+                  borderRadius: '10px',
+                  padding: '8px 12px',
+                  fontSize: '0.83rem',
+                  fontWeight: 800,
+                  cursor: 'pointer'
+                }}
+              >
+                <option value="all">Tất cả ({experiments.length})</option>
+                <option value="nobook">ChemLab 2.5D ({nobookCount})</option>
+                <option value="legacy3d">Mô phỏng 3D gốc ({legacyCount})</option>
+              </select>
+            </div>
+
+            {/* Grade Selector */}
+            <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+              <span style={{ fontSize: '0.8rem', color: '#475569', fontWeight: 800 }}>Khối:</span>
+              <select
+                value={selectedGrade}
+                onChange={(e) => setSelectedGrade(e.target.value)}
+                style={{
+                  background: '#ffffff',
+                  color: '#0f172a',
+                  border: '1.5px solid #0d9488',
+                  borderRadius: '10px',
+                  padding: '8px 12px',
+                  fontSize: '0.83rem',
+                  fontWeight: 800,
+                  cursor: 'pointer'
+                }}
+              >
+                <option value="all">Tất cả lớp (6–12)</option>
+                <option value="6">Khối 6 (KHTN)</option>
+                <option value="7">Khối 7 (KHTN)</option>
+                <option value="8">Khối 8 (KHTN)</option>
+                <option value="9">Khối 9 (KHTN)</option>
+                <option value="10">Khối 10</option>
+                <option value="11">Khối 11</option>
+                <option value="12">Khối 12</option>
+                <option value="sandbox">Sandbox tự do</option>
+              </select>
+            </div>
+
+            {/* Subject Selector */}
+            <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+              <span style={{ fontSize: '0.8rem', color: '#475569', fontWeight: 800 }}>Môn:</span>
+              <select
+                value={selectedSubject}
+                onChange={(e) => {
+                  const val = e.target.value;
+                  setSelectedSubject(val);
+                  if (val === 'Vật lí' || val === 'Sinh học') setSelectedTopic('all');
+                }}
+                style={{
+                  background: '#ffffff',
+                  color: '#0f172a',
+                  border: '1.5px solid #0d9488',
+                  borderRadius: '10px',
+                  padding: '8px 12px',
+                  fontSize: '0.83rem',
+                  fontWeight: 800,
+                  cursor: 'pointer'
+                }}
+              >
+                <option value="all">Tất cả phân môn</option>
+                <option value="Khoa học tự nhiên">KHTN (Lớp 6–9)</option>
+                <option value="Hóa học">Hóa học</option>
+                <option value="Vật lí">Vật lí</option>
+                <option value="Sinh học">Sinh học</option>
+              </select>
+            </div>
+
+            {/* Chemistry Topic Selector (for ChemLab 2.5D) */}
+            {selectedSource !== 'legacy3d' && selectedSubject !== 'Vật lí' && selectedSubject !== 'Sinh học' && (
+              <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+                <span style={{ fontSize: '0.8rem', color: '#475569', fontWeight: 800 }}>Chủ đề:</span>
+                <select
+                  value={selectedTopic}
+                  onChange={(e) => {
+                    setSelectedTopic(e.target.value);
+                    if (e.target.value !== 'all' && selectedSource === 'all') {
+                      setSelectedSource('nobook');
+                    }
+                  }}
+                  style={{
+                    background: '#ffffff',
+                    color: '#0f172a',
+                    border: '1.5px solid #0d9488',
+                    borderRadius: '10px',
+                    padding: '8px 12px',
+                    fontSize: '0.83rem',
+                    fontWeight: 800,
+                    cursor: 'pointer'
+                  }}
+                >
+                  {TOPIC_OPTIONS.map(opt => (
+                    <option key={opt.value} value={opt.value}>{opt.label}</option>
+                  ))}
+                </select>
+              </div>
+            )}
           </div>
 
-          {/* Subject Selector */}
-          <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-            <span style={{ fontSize: '0.82rem', color: '#475569', fontWeight: 800 }}>Phân môn:</span>
-            <select 
-              value={selectedSubject} 
-              onChange={(e) => setSelectedSubject(e.target.value)}
+          {/* Right Search Input */}
+          <div style={{ position: 'relative', minWidth: '280px', flex: '1 1 280px', maxWidth: '380px' }}>
+            <Search size={18} color="#0d9488" style={{ position: 'absolute', left: '12px', top: '50%', transform: 'translateY(-50%)' }} />
+            <input
+              type="text"
+              placeholder="Tìm tên bài, PTHH, hóa chất, bài học..."
+              value={searchTerm}
+              onChange={(e) => setSearchTerm(e.target.value)}
               style={{
+                width: '100%',
                 background: '#ffffff',
-                color: '#0f172a',
                 border: '1.5px solid #0d9488',
                 borderRadius: '10px',
-                padding: '8px 14px',
-                fontSize: '0.85rem',
-                fontWeight: 800,
-                cursor: 'pointer'
+                padding: searchTerm ? '8px 36px 8px 38px' : '8px 14px 8px 38px',
+                color: '#0f172a',
+                fontWeight: 700,
+                fontSize: '0.84rem',
+                boxSizing: 'border-box'
               }}
-            >
-              <option value="all">Tất Cả Phân Môn</option>
-              <option value="Khoa học tự nhiên">KHTN (Lớp 6-9)</option>
-              <option value="Hóa học">Hóa học</option>
-              <option value="Vật lí">Vật lí</option>
-              <option value="Sinh học">Sinh học</option>
-            </select>
+            />
+            {searchTerm && (
+              <button
+                type="button"
+                onClick={() => setSearchTerm('')}
+                aria-label="Xóa từ khóa tìm kiếm"
+                style={{
+                  position: 'absolute',
+                  right: '8px',
+                  top: '50%',
+                  transform: 'translateY(-50%)',
+                  background: '#e2e8f0',
+                  border: 'none',
+                  borderRadius: '50%',
+                  width: '22px',
+                  height: '22px',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  cursor: 'pointer',
+                  color: '#334155',
+                  padding: 0
+                }}
+              >
+                <X size={13} />
+              </button>
+            )}
           </div>
         </div>
 
-        {/* Right Search Input */}
-        <div style={{ position: 'relative', minWidth: '280px' }}>
-          <Search size={18} color="#0d9488" style={{ position: 'absolute', left: '12px', top: '50%', transform: 'translateY(-50%)' }} />
-          <input 
-            type="text"
-            placeholder="Tìm theo tên bài, phương trình, dụng cụ..."
-            value={searchTerm}
-            onChange={(e) => setSearchTerm(e.target.value)}
-            style={{
-              width: '100%',
-              background: '#ffffff',
-              border: '1.5px solid #0d9488',
-              borderRadius: '10px',
-              padding: '8px 14px 8px 38px',
-              color: '#0f172a',
-              fontWeight: 800,
-              fontSize: '0.85rem'
-            }}
-          />
+        {/* Summary Count & Quick Reset */}
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '8px', paddingTop: '8px', borderTop: '1px solid #f1f5f9' }}>
+          <span style={{ fontSize: '0.82rem', color: '#475569', fontWeight: 700 }}>
+            Hiển thị <strong style={{ color: '#0f172a' }}>{filteredExperiments.length}</strong> / {experiments.length} bài thí nghiệm
+          </span>
+          {hasActiveFilters && (
+            <button
+              type="button"
+              onClick={resetFilters}
+              style={{
+                background: '#f1f5f9',
+                color: '#0f172a',
+                border: '1px solid #cbd5e1',
+                borderRadius: '8px',
+                padding: '4px 10px',
+                fontSize: '0.78rem',
+                fontWeight: 800,
+                cursor: 'pointer',
+                display: 'flex',
+                alignItems: 'center',
+                gap: '4px'
+              }}
+            >
+              <X size={13} /> Xóa bộ lọc
+            </button>
+          )}
         </div>
       </div>
 
@@ -477,6 +717,8 @@ export function VirtualLabManager({ currentUser, onOpenGeoExperiments, onCheckTr
         }}>
           {filteredExperiments.map(exp => {
             const badge = getSubjectBadgeColor(exp.subject);
+            const isNobook = exp.source === 'nobook-chem-lab';
+            const isSpecialized = isNobook && Boolean(exp.embeddedUrl);
             return (
               <div 
                 key={exp.id}
@@ -484,11 +726,15 @@ export function VirtualLabManager({ currentUser, onOpenGeoExperiments, onCheckTr
                 style={{
                   background: '#ffffff',
                   borderRadius: '18px',
-                  border: '1.5px solid rgba(13, 148, 136, 0.25)',
+                  border: isSpecialized
+                    ? '1.5px solid rgba(245, 158, 11, 0.55)'
+                    : isNobook
+                      ? '1.5px solid rgba(2, 132, 199, 0.3)'
+                      : '1.5px solid rgba(13, 148, 136, 0.25)',
                   padding: '20px',
                   display: 'flex',
                   flexDirection: 'column',
-                  gap: '14px',
+                  gap: '12px',
                   cursor: 'pointer',
                   transition: 'transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease',
                   position: 'relative',
@@ -496,24 +742,37 @@ export function VirtualLabManager({ currentUser, onOpenGeoExperiments, onCheckTr
                 }}
                 onMouseEnter={(e) => {
                   e.currentTarget.style.transform = 'translateY(-4px)';
-                  e.currentTarget.style.borderColor = 'rgba(13, 148, 136, 0.6)';
-                  e.currentTarget.style.boxShadow = '0 12px 28px rgba(13, 148, 136, 0.15)';
+                  e.currentTarget.style.borderColor = isNobook ? 'rgba(2, 132, 199, 0.7)' : 'rgba(13, 148, 136, 0.6)';
+                  e.currentTarget.style.boxShadow = isNobook ? '0 12px 28px rgba(2, 132, 199, 0.16)' : '0 12px 28px rgba(13, 148, 136, 0.15)';
                 }}
                 onMouseLeave={(e) => {
                   e.currentTarget.style.transform = 'translateY(0)';
-                  e.currentTarget.style.borderColor = 'rgba(13, 148, 136, 0.25)';
+                  e.currentTarget.style.borderColor = isSpecialized
+                    ? 'rgba(245, 158, 11, 0.55)'
+                    : isNobook
+                      ? 'rgba(2, 132, 199, 0.3)'
+                      : 'rgba(13, 148, 136, 0.25)';
                   e.currentTarget.style.boxShadow = '0 6px 20px rgba(15, 23, 42, 0.05)';
                 }}
               >
                 {/* Header Badge */}
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                  <div style={{ display: 'flex', gap: '8px' }}>
-                    <span style={{ background: badge.bg, color: badge.color, border: `1px solid ${badge.border}`, padding: '4px 10px', borderRadius: '8px', fontSize: '0.75rem', fontWeight: 800 }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px' }}>
+                  <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap' }}>
+                    <span style={{ background: badge.bg, color: badge.color, border: `1px solid ${badge.border}`, padding: '3px 9px', borderRadius: '8px', fontSize: '0.73rem', fontWeight: 800 }}>
                       {exp.subject}
                     </span>
-                    <span style={{ background: 'rgba(2, 132, 199, 0.12)', color: '#0284c7', border: '1px solid rgba(2, 132, 199, 0.3)', padding: '4px 10px', borderRadius: '8px', fontSize: '0.75rem', fontWeight: 800 }}>
-                      Khối {exp.grade}
+                    <span style={{ background: 'rgba(2, 132, 199, 0.12)', color: '#0284c7', border: '1px solid rgba(2, 132, 199, 0.3)', padding: '3px 9px', borderRadius: '8px', fontSize: '0.73rem', fontWeight: 800 }}>
+                      {exp.isSandbox || Number(exp.grade) === 0 ? 'Tự do' : `Khối ${exp.grade}`}
                     </span>
+                    {isSpecialized ? (
+                      <span style={{ background: 'rgba(245, 158, 11, 0.14)', color: '#b45309', border: '1px solid rgba(245, 158, 11, 0.45)', padding: '3px 8px', borderRadius: '8px', fontSize: '0.7rem', fontWeight: 900 }}>
+                        LAB CHUYÊN SÂU
+                      </span>
+                    ) : isNobook ? (
+                      <span style={{ background: 'rgba(15, 23, 42, 0.08)', color: '#0f172a', border: '1px solid rgba(15, 23, 42, 0.18)', padding: '3px 8px', borderRadius: '8px', fontSize: '0.7rem', fontWeight: 800 }}>
+                        ChemLab 2.5D
+                      </span>
+                    ) : null}
                   </div>
 
                   {/* Delete button for custom ones */}
@@ -530,10 +789,10 @@ export function VirtualLabManager({ currentUser, onOpenGeoExperiments, onCheckTr
 
                 {/* Title & Chapter */}
                 <div>
-                  <h3 style={{ fontSize: '1.05rem', fontWeight: 900, color: '#0f172a', margin: '0 0 6px 0', lineHeight: 1.35 }}>
+                  <h3 style={{ fontSize: '1.02rem', fontWeight: 900, color: '#0f172a', margin: '0 0 5px 0', lineHeight: 1.35 }}>
                     {exp.title}
                   </h3>
-                  <div style={{ fontSize: '0.78rem', color: '#475569', fontWeight: 600 }}>
+                  <div style={{ fontSize: '0.77rem', color: '#475569', fontWeight: 600 }}>
                     {exp.chapter}
                   </div>
                 </div>
@@ -543,24 +802,55 @@ export function VirtualLabManager({ currentUser, onOpenGeoExperiments, onCheckTr
                   {exp.objective}
                 </p>
 
+                {/* Equation preview snippet for ChemLab experiments */}
+                {isNobook && Array.isArray(exp.equations) && exp.equations.length > 0 && (
+                  <div
+                    style={{
+                      background: '#f0f9ff',
+                      border: '1px solid #bae6fd',
+                      borderRadius: '10px',
+                      padding: '6px 10px',
+                      fontSize: '0.76rem',
+                      fontWeight: 700,
+                      color: '#0369a1',
+                      whiteSpace: 'nowrap',
+                      overflow: 'hidden',
+                      textOverflow: 'ellipsis',
+                    }}
+                    title={exp.equations.join(' | ')}
+                  >
+                    {exp.equations[0]}
+                  </div>
+                )}
+
                 {/* Footer Action */}
                 <div style={{
                   paddingTop: '12px',
                   borderTop: '1px solid #f1f5f9',
                   display: 'flex',
                   alignItems: 'center',
-                  justifyContent: 'space-between'
+                  justifyContent: 'space-between',
+                  gap: '8px'
                 }}>
-                  <span style={{ fontSize: '0.78rem', color: '#0d9488', fontWeight: 800 }}>
-                    {exp.equipment?.length || 0} Dụng cụ & Hóa chất
-                  </span>
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: '2px' }}>
+                    <span style={{ fontSize: '0.77rem', color: '#0d9488', fontWeight: 800 }}>
+                      {exp.equipment?.length || 0} Dụng cụ &amp; Hóa chất
+                    </span>
+                    {exp.quizCount > 0 && (
+                      <span style={{ fontSize: '0.71rem', color: '#64748b', fontWeight: 700 }}>
+                        Kèm {exp.quizCount} câu trắc nghiệm
+                      </span>
+                    )}
+                  </div>
                   <button 
                     onClick={(e) => {
                       e.stopPropagation();
                       handleLaunchExperiment(exp);
                     }}
                     style={{
-                      background: 'linear-gradient(135deg, #0d9488 0%, #0284c7 100%)',
+                      background: isNobook
+                        ? 'linear-gradient(135deg, #0284c7 0%, #0d9488 100%)'
+                        : 'linear-gradient(135deg, #0d9488 0%, #059669 100%)',
                       color: '#ffffff',
                       border: 'none',
                       borderRadius: '10px',
@@ -570,10 +860,11 @@ export function VirtualLabManager({ currentUser, onOpenGeoExperiments, onCheckTr
                       display: 'flex',
                       alignItems: 'center',
                       gap: '6px',
-                      cursor: 'pointer'
+                      cursor: 'pointer',
+                      whiteSpace: 'nowrap'
                     }}
                   >
-                    <Play size={14} fill="#ffffff" /> Trình Chiếu Thí Nghiệm
+                    <Play size={14} fill="#ffffff" /> {isNobook ? 'Thực Hành 2.5D' : 'Trình Chiếu TN'}
                   </button>
                 </div>
               </div>
@@ -582,11 +873,23 @@ export function VirtualLabManager({ currentUser, onOpenGeoExperiments, onCheckTr
         </div>
       )}
 
-      {/* Active Experiment Interactive Canvas Modal */}
+      {/* Active Experiment Interactive Canvas Modal (Legacy 3D simulations) */}
       {activeExperiment && (
         <InteractiveExperimentCanvas 
           experiment={activeExperiment}
-          onClose={() => setActiveExperiment(null)}
+          onClose={handleCloseActiveExperiment}
+        />
+      )}
+
+      {/* Active ChemLab Studio 2.5D Modal (nobook-chem-lab) */}
+      {activeNobookExp && (
+        <NobookChemLabModal
+          experiment={activeNobookExp}
+          initialFilter={{
+            grade: GRADE_TO_NOBOOK_KEY[selectedGrade] || 'all',
+            topic: selectedTopic || 'all',
+          }}
+          onClose={handleCloseNobookLab}
         />
       )}
 

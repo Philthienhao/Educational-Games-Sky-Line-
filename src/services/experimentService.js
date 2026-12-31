@@ -1,4 +1,5 @@
 import defaultExperiments from './experimentCatalog.json';
+import nobookChemCatalog from '../data/nobookChemCatalog.json';
 import { IDBStorageService } from './idbStorage';
 import { CloudStorageService } from './cloudStorage';
 import { StorageService } from './storage';
@@ -17,7 +18,45 @@ export const ExperimentService = {
   },
 
   /**
-   * Get all experiments for a given user (Default catalog + Teacher's custom experiments)
+   * Get summary counts for the integrated ChemLab 2.5D resource pack
+   */
+  getNobookStats() {
+    const byGrade = {};
+    const byTopic = {};
+    let quizQuestions = 0;
+    let embeddedCount = 0;
+    for (const exp of nobookChemCatalog) {
+      byGrade[exp.gradeKey] = (byGrade[exp.gradeKey] || 0) + 1;
+      byTopic[exp.topic] = (byTopic[exp.topic] || 0) + 1;
+      quizQuestions += exp.quizCount || 0;
+      if (exp.embeddedUrl) embeddedCount += 1;
+    }
+    return {
+      total: nobookChemCatalog.length,
+      chemicals: 120,
+      quizSets: nobookChemCatalog.length,
+      quizQuestions,
+      embeddedCount,
+      byGrade,
+      byTopic,
+    };
+  },
+
+  /**
+   * Lazy loaders for full chemical metadata & quiz bank (keeps initial bundle slim)
+   */
+  async loadNobookChemicals() {
+    const mod = await import('../data/nobookChemicals.json');
+    return mod.default || mod;
+  },
+
+  async loadNobookQuizzes() {
+    const mod = await import('../data/nobookQuizzes.json');
+    return mod.default || mod;
+  },
+
+  /**
+   * Get all experiments for a given user (Legacy 3D catalog + ChemLab 2.5D catalog + Teacher's custom experiments)
    */
   getExperiments(userId) {
     const uid = this.getUserId(userId);
@@ -33,11 +72,21 @@ export const ExperimentService = {
       console.warn("ExperimentService.getExperiments parse error:", e);
     }
 
-    // Combine default catalog + custom
-    const all = [...defaultExperiments, ...(Array.isArray(customExps) ? customExps : [])];
+    // Combine default 3D catalog + ChemLab 2.5D catalog + custom (deduplicated by id)
+    const combined = [
+      ...defaultExperiments,
+      ...nobookChemCatalog,
+      ...(Array.isArray(customExps) ? customExps : []),
+    ];
+    const seen = new Set();
+    const unique = [];
+    for (const exp of combined) {
+      if (!exp || !exp.id || seen.has(exp.id) || deletedIds.includes(exp.id)) continue;
+      seen.add(exp.id);
+      unique.push(exp);
+    }
 
-    // Filter out deleted
-    return all.filter(exp => !deletedIds.includes(exp.id));
+    return unique;
   },
 
   /**

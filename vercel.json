@@ -36,7 +36,16 @@
       ]
     },
     {
-      "source": "/((?!assets/|textbooks/|.*\\.(?:pdf|png|jpg|jpeg|svg|ico|js|css|json|mp4|webm|mov)$).*)",
+      "source": "/nobook-chem-lab/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=3600, must-revalidate"
+        }
+      ]
+    },
+    {
+      "source": "/((?!assets/|textbooks/|nobook-chem-lab/|.*\\.(?:pdf|png|jpg|jpeg|svg|ico|js|css|json|mp4|webm|mov|woff|woff2|ttf)$).*)",
       "headers": [
         {
           "key": "Cache-Control",
@@ -47,7 +56,7 @@
   ],
   "rewrites": [
     {
-      "source": "/((?!assets/|textbooks/|textbook_texts/|.*\\.(?:pdf|txt|png|jpg|jpeg|svg|ico|js|css|json|mp4|webm|mov)$).*)",
+      "source": "/((?!assets/|textbooks/|textbook_texts/|nobook-chem-lab/|.*\\.(?:pdf|txt|png|jpg|jpeg|svg|ico|js|css|json|mp4|webm|mov|woff|woff2|ttf)$).*)",
       "destination": "/index.html"
     }
   ],

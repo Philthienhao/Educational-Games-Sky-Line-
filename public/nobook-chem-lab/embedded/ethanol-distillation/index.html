@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Chưng cất ethanol • KHTN Thầy Hoàng</title>
+  <link rel="stylesheet" href="./style.css?v=20261222a" />
+</head>
+<body>
+  <div id="distillApp" class="app-root">
+    <!-- Top Brand & Mode Bar -->
+    <header class="top-bar">
+      <div class="brand-wrap">
+        <div class="brand-hex">H</div>
+        <div>
+          <div class="brand-name">KHTN THẦY HOÀNG</div>
+          <div class="brand-sub">PHÒNG THÍ NGHIỆM KHOA HỌC SỐ</div>
+        </div>
+      </div>
+
+      <div class="mode-pills" id="modePills" role="group" aria-label="Chế độ mô phỏng">
+        <button type="button" class="mode-pill active" data-mode="guide">Xem hướng dẫn</button>
+        <button type="button" class="mode-pill" data-mode="practice">Tự thực hành</button>
+        <button type="button" class="mode-pill" data-mode="explore">Khám phá</button>
+      </div>
+
+      <div class="status-pill"><span class="dot-live"></span> VIRTUAL LAB 2.5D</div>
+    </header>
+
+    <!-- Hero Title & Quick Action Row -->
+    <section class="hero-row">
+      <div>
+        <div class="eyebrow">HÓA HỌC 11 · BÀI 11 · TÁCH CHẤT KHỎI HỖN HỢP</div>
+        <h1 class="hero-title">Chưng cất <span class="serif-accent">ethanol</span> <span class="badge-25d">2.5D</span></h1>
+        <p class="hero-sub">Kéo thả lắp ráp tự do · tự động bắt khớp thủy tinh &amp; kẹp · thu phóng 2 ngón tay · ống sinh hàn thẳng Liebig (Hình 11.2 SGK) &amp; đá bọt điều hòa sôi.</p>
+      </div>
+      <div class="hero-actions">
+        <button type="button" id="btnUndo" class="pill-btn">↶ Quay lại</button>
+        <button type="button" id="btnAudio" class="pill-btn">Âm thanh: bật</button>
+        <button type="button" id="btnReset" class="pill-btn">↺ Đặt lại</button>
+        <button type="button" id="btnFullscreen" class="pill-btn mint-outline">⛶ Toàn màn hình</button>
+      </div>
+    </section>
+
+    <!-- 4-Stage Progress Bar -->
+    <nav class="stage-bar" id="stageBar" aria-label="Tiến trình chưng cất">
+      <div class="stage-step active" data-stage="1"><span class="stage-num">01</span><span>Chuẩn bị &amp; lắp hệ</span></div>
+      <div class="stage-line"></div>
+      <div class="stage-step" data-stage="2"><span class="stage-num">02</span><span>Gia nhiệt &amp; hóa hơi</span></div>
+      <div class="stage-line"></div>
+      <div class="stage-step" data-stage="3"><span class="stage-num">03</span><span>Làm lạnh &amp; ngưng tụ</span></div>
+      <div class="stage-line"></div>
+      <div class="stage-step" data-stage="4"><span class="stage-num">04</span><span>Thu dịch cất</span></div>
+    </nav>
+
+    <!-- 3-Column Interactive Lab Workspace -->
+    <main class="main-grid" id="mainGrid">
+      <!-- LEFT: Control Sidebar -->
+      <aside class="panel left-panel" id="leftPanel">
+        <div class="panel-head">
+          <h2>Điều khiển thí nghiệm</h2>
+          <button type="button" id="btnCollapseLeft" class="mini-icon-btn" title="Thu gọn">‹</button>
+        </div>
+
+        <div class="panel-scroll">
+          <!-- Guided / Practice Card -->
+          <div class="guide-card" id="guideCard">
+            <div class="guide-kicker" id="guideKicker">THAO TÁC 1 / 7</div>
+            <div class="guide-title" id="guideTitle">Lấy ethanol từ kho</div>
+            <p class="guide-desc" id="guideDesc">Kéo chai Ethanol 50° từ kho bên phải ra bàn thí nghiệm (hoặc nhấn +).</p>
+            <button type="button" id="btnStepAssist" class="guide-link-btn">Hỗ trợ thao tác tiếp theo →</button>
+          </div>
+
+          <!-- Initial Ethanol Concentration Slider -->
+          <div class="ctrl-block">
+            <div class="ctrl-row-top">
+              <label for="sliderEthanol">Ethanol ban đầu</label>
+              <strong id="lblEthanolPct">50%</strong>
+            </div>
+            <input id="sliderEthanol" type="range" min="10" max="70" step="5" value="50" />
+            <div class="ctrl-hint">Thay đổi sẽ tạo mẻ mới · tỉ lệ mô hình</div>
+          </div>
+
+          <!-- Rotary Heater Temperature Dial -->
+          <div class="ctrl-block">
+            <div class="ctrl-row-top">
+              <span>Nhiệt độ đặt bếp</span>
+              <strong id="lblTargetTemp">90 °C</strong>
+            </div>
+            <div class="dial-wrap">
+              <div id="tempDial" class="temp-dial" tabindex="0" role="slider" aria-label="Nhiệt độ đặt bếp" aria-valuemin="25" aria-valuemax="100" aria-valuenow="90">
+                <div class="dial-knob" id="dialKnob">
+                  <span class="dial-indicator"></span>
+                </div>
+              </div>
+              <div class="dial-scale"><span>25°</span><span>100°</span></div>
+            </div>
+            <div class="temp-stepper">
+              <button type="button" id="btnTempMinus" class="step-btn">−</button>
+              <input id="inputTargetTemp" type="number" min="25" max="100" step="1" value="90" />
+              <span class="unit-deg">°C</span>
+              <button type="button" id="btnTempPlus" class="step-btn">+</button>
+            </div>
+            <div class="ctrl-hint">Kéo sang phải để tăng · kéo sang trái để giảm nhiệt độ</div>
+            <div class="live-plate-temp">Mặt bếp: <strong id="lblPlateTemp">25.0 °C</strong></div>
+          </div>
+
+          <!-- Lab Jack Height Control -->
+          <div class="ctrl-block">
+            <div class="ctrl-row-top">
+              <label for="sliderJack">Bàn nâng bếp điện (Lab Jack)</label>
+              <strong id="lblJackHeight">72 mm</strong>
+            </div>
+            <input id="sliderJack" type="range" min="16" max="86" step="2" value="72" />
+            <div class="ctrl-hint">Trượt ở đây hoặc kéo núm vặn ⇅ bên hông bàn nâng chữ X</div>
+          </div>
+
+          <!-- Circulation Pump Switch -->
+          <div class="ctrl-block">
+            <div class="switch-row">
+              <span class="switch-label"><span id="pumpDot" class="pump-dot"></span> Bơm tuần hoàn</span>
+              <button type="button" id="btnPumpToggle" class="toggle-switch" aria-pressed="false"><span class="toggle-thumb"></span></button>
+            </div>
+            <div class="ctrl-hint">Chậu → bơm → cổng thấp → ống sinh hàn → cổng cao → chậu</div>
+          </div>
+
+          <!-- Heater Primary Button & Transport -->
+          <div class="ctrl-block">
+            <button type="button" id="btnHeaterToggle" class="primary-cta">⏻ Bật bếp điện</button>
+            <div class="btn-pair">
+              <button type="button" id="btnPlayPause" class="sub-btn">Ⅱ Tạm dừng</button>
+              <button type="button" id="btnStopNow" class="sub-btn danger">■ Dừng ngay</button>
+            </div>
+            <div class="ctrl-row-top" style="margin-top:8px;">
+              <label for="selectSpeed">Tốc độ mô phỏng</label>
+            </div>
+            <select id="selectSpeed" class="ctrl-select">
+              <option value="1">1× · Chậm</option>
+              <option value="2" selected>2× · Vừa</option>
+              <option value="5">5× · Nhanh</option>
+              <option value="10">10× · Quan sát nhanh</option>
+            </select>
+          </div>
+
+          <!-- Physical Manipulation Quick Buttons -->
+          <div class="ctrl-block">
+            <div class="ctrl-section-title">Thao tác nhanh</div>
+            <div class="action-grid">
+              <button type="button" id="btnActFlaskCap" class="sub-btn">Rút nút cổ bình</button>
+              <button type="button" id="btnActBottleCap" class="sub-btn">Mở nắp lọ</button>
+              <button type="button" id="btnActMoveBottle" class="sub-btn">Đưa lọ gần bình</button>
+              <button type="button" id="btnActPour" class="sub-btn mint">Giữ để rót</button>
+              <button type="button" id="btnActBoilingChips" class="sub-btn">🪨 Thả đá bọt</button>
+              <button type="button" id="btnActCondenserType" class="sub-btn">📏 Sinh hàn: Liebig</button>
+              <button type="button" id="btnActAutoSetup" class="sub-btn full-span">✓ Lắp bộ mẫu chuẩn (60 mL + Đá bọt)</button>
+            </div>
+          </div>
+
+          <!-- 10-Point Setup Checklist -->
+          <div class="ctrl-block">
+            <div class="ctrl-section-title">Kiểm tra lắp đặt (<span id="checkCount">9/10</span>)</div>
+            <ul class="checklist" id="setupChecklist"></ul>
+            <div class="safety-box">Bình hứng luôn mở thông với không khí. Luôn cho đá bọt điều hòa sôi; đặt bầu nhiệt kế ngang nhánh bình cầu; gia nhiệt bằng bếp điện.</div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- CENTER: Interactive 2.5D Apparatus Stage + Lower Telemetry Panels -->
+      <section class="center-col">
+        <!-- Main 2.5D Bench Card -->
+        <div class="bench-card">
+          <div class="bench-top">
+            <div class="bench-status"><span id="benchDot" class="dot-amber"></span> <span id="benchStatusText">Chờ chuẩn bị</span></div>
+            <div class="bench-top-right">
+              <div class="bench-clock"><strong id="lblModelClock">00:00</strong> <span>thời gian mô hình</span></div>
+              <div class="bench-fs-actions">
+                <button type="button" id="btnFsControls" class="fs-mini-btn fs-only">⚙ Điều khiển</button>
+                <button type="button" id="btnFsInventory" class="fs-mini-btn fs-only">🧪 Kho</button>
+                <button type="button" id="btnFsReset" class="fs-mini-btn fs-only">↺ Đặt lại</button>
+                <button type="button" id="btnBenchFullscreen" class="fs-mini-btn fs-exit-btn">⛶ Toàn màn hình</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="canvas-wrap" id="canvasWrap">
+            <canvas id="benchCanvas"></canvas>
+
+            <!-- Floating Collapsible Inset: Cận cảnh bình hứng -->
+            <div class="inset-box" id="insetBox">
+              <button type="button" id="btnToggleInset" class="inset-head">
+                <span>🔍 Cận cảnh bình hứng</span>
+                <span id="insetArrow">⌄</span>
+              </button>
+              <div class="inset-body" id="insetBody" hidden>
+                <canvas id="insetCanvas" width="192" height="174"></canvas>
+                <div class="inset-caption">
+                  <strong id="insetPhaseLbl">Chưa có giọt</strong>
+                  <div id="insetStatsLbl">0 giọt đã rơi · 0,00 mL đã thu (~0,04 mL/giọt)</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="bench-foot-hint">2 ngón tay để phóng to/thu nhỏ · Kéo khớp kẹp ⇅ để chỉnh cao thấp · Đưa gần kẹp/mối nối để tự gắn · Kéo về kho phải để cất</div>
+
+            <!-- Zoom Controls -->
+            <div class="zoom-bar">
+              <button type="button" id="btnZoomOut" title="Thu nhỏ">−</button>
+              <span id="lblZoom">100%</span>
+              <button type="button" id="btnZoomIn" title="Phóng to">+</button>
+              <button type="button" id="btnZoomReset" title="Đặt lại góc nhìn">⛶</button>
+            </div>
+          </div>
+
+          <!-- Lower Volume Conservation Comparison Bars -->
+          <div class="volume-strip">
+            <div class="vol-side">
+              <div class="vol-head"><span>Còn lại trong bình cầu</span><strong id="lblFlaskVol">0,00 <small>mL</small></strong></div>
+              <div class="vol-track"><div id="barFlaskVol" class="vol-fill clear-liq" style="width:0%"></div></div>
+              <div class="vol-foot"><span>Đã bay hơi sang bình hứng</span><span id="lblFlaskDrop" class="txt-amber">-0,00 mL</span></div>
+            </div>
+            <div class="vol-side">
+              <div class="vol-head"><span>Ngưng tụ ở bình tam giác</span><strong id="lblRecvVol">0,00 <small>mL</small></strong></div>
+              <div class="vol-track"><div id="barRecvVol" class="vol-fill clear-dist" style="width:0%"></div></div>
+              <div class="vol-foot"><span>Dịch cất thu được</span><span id="lblRecvGain" class="txt-mint">+0,00 mL</span></div>
+            </div>
+          </div>
+          <div id="lblConservationEq" class="vol-scale-caption">Bảo toàn thể tích: Lượng cho vào ban đầu (0,00 mL) = Còn lại trong bình cầu (0,00 mL) + Ngưng tụ ở bình tam giác (0,00 mL)</div>
+        </div>
+
+        <!-- Close-up Droplet Observer & Live Telemetry Card -->
+        <div class="lower-card closeup-card">
+          <div class="closeup-left">
+            <div class="card-kicker">CẬN CẢNH BÌNH HỨNG</div>
+            <canvas id="closeupCanvas" width="210" height="190"></canvas>
+          </div>
+          <div class="closeup-right">
+            <div class="card-kicker">QUAN SÁT GIỌT NGƯNG TỤ</div>
+            <h3 id="dropStatusHeading" class="closeup-heading">Chưa có giọt ngưng tụ</h3>
+            <div class="phase-pills">
+              <span id="pillPhase1" class="phase-pill">Đọng giọt</span>
+              <span id="pillPhase2" class="phase-pill">Tách &amp; rơi</span>
+              <span id="pillPhase3" class="phase-pill">Chạm mặt dịch</span>
+            </div>
+
+            <div class="telemetry-grid">
+              <div class="tel-box">
+                <div class="tel-lbl">NHIỆT ĐỘ HƠI</div>
+                <div id="lblVaporTemp" class="tel-val txt-amber">25.0 °C</div>
+              </div>
+              <div class="tel-box">
+                <div class="tel-lbl">DỊCH CẤT THU ĐƯỢC</div>
+                <div id="lblDistillVol" class="tel-val txt-mint">0,00 mL</div>
+              </div>
+              <div class="tel-box">
+                <div class="tel-lbl">ETHANOL TRONG DỊCH CẤT</div>
+                <div id="lblDistillPurity" class="tel-val">—</div>
+              </div>
+            </div>
+
+            <div class="process-pills">
+              <span id="procEvap" class="proc-pill">↑ Hơi bay lên (~78,3 °C)</span>
+              <span id="procCond" class="proc-pill">→ Đi qua ống sinh hàn Liebig</span>
+              <span id="procDrop" class="proc-pill">↓ Ngưng tụ từng giọt</span>
+              <span id="procCool" class="proc-pill">↻ Dòng nước ngược chiều</span>
+            </div>
+            <div id="liveNarrative" class="live-narrative">Kéo chai Ethanol 50° từ kho bên phải ra bàn hoặc nhấn "Hỗ trợ thao tác tiếp theo →" để bắt đầu.</div>
+          </div>
+        </div>
+
+        <!-- Temperature vs Time Chart Card -->
+        <div class="lower-card">
+          <div class="card-head-row">
+            <div>
+              <div class="card-kicker">DẤU VẾT CỦA QUÁ TRÌNH</div>
+              <h3 class="card-h3">Nhiệt độ hơi theo thời gian mô hình</h3>
+            </div>
+            <span class="chart-legend"><span class="dot-amber"></span> Nhiệt độ hơi (°C) · mốc sôi ethanol 78,3 °C</span>
+          </div>
+          <canvas id="chartCanvas" width="640" height="170" class="chart-canvas"></canvas>
+        </div>
+
+        <!-- Scientific Understanding & Self-Check Quiz Card -->
+        <div class="lower-card">
+          <div class="card-head-row">
+            <div>
+              <div class="card-kicker">HIỂU ĐIỀU ĐANG XẢY RA</div>
+              <h3 class="card-h3">Nguyên lí tách chất bằng chưng cất thường</h3>
+            </div>
+            <button type="button" id="btnOpenQuiz" class="pill-btn mint-outline">Tự kiểm tra ↗</button>
+          </div>
+          <div class="phase-flow">
+            <span class="pf-node">Lỏng (60 mL Ethanol + H₂O + Đá bọt)</span>
+            <span class="pf-arrow">→ hóa hơi (~78,3 °C) →</span>
+            <span class="pf-node amber">Hơi ethanol qua ống sinh hàn thẳng Liebig</span>
+            <span class="pf-arrow">→ ngưng tụ (nước ngược chiều) →</span>
+            <span class="pf-node mint">Dịch cất lỏng (mL)</span>
+          </div>
+          <details class="model-details">
+            <summary>Giới hạn mô hình &amp; kiến thức cốt lõi (Hóa học 11 · Bài 11 · Hình 11.2 KNTT)</summary>
+            <p>Ethanol có nhiệt độ sôi <strong>78,3 °C</strong> thấp hơn nước (<strong>100 °C</strong>) nên bay hơi ưu tiên trước. Thêm vài viên <strong>đá bọt</strong> vào bình cầu để điều hòa quá trình sôi (tránh sôi giật cục). Bầu nhiệt kế đặt đúng <strong>ngang vị trí nhánh bình cầu</strong> để đo chính xác nhiệt độ hơi đi sang <strong>ống sinh hàn thẳng Liebig</strong>. Nước làm lạnh chảy <strong>ngược chiều</strong> (vào cổng thấp, ra cổng cao) giúp trao đổi nhiệt tối đa và ngưng tụ thành từng giọt chảy vào bình tam giác hở miệng.</p>
+          </details>
+        </div>
+      </section>
+
+      <!-- RIGHT: Equipment & Chemical Inventory (Drag out & Drop back to stow!) -->
+      <aside class="panel right-panel" id="rightPanel">
+        <div class="panel-head">
+          <h2>Kho dụng cụ &amp; hóa chất</h2>
+          <button type="button" id="btnCollapseRight" class="mini-icon-btn" title="Thu gọn">›</button>
+        </div>
+        <div class="inv-hint">Kéo thả dụng cụ/hóa chất ra bàn · Kéo ngược về kho để cất</div>
+        <div class="inv-search-wrap">
+          <input id="invSearch" type="search" placeholder="Tìm dụng cụ, hóa chất..." autocomplete="off" />
+        </div>
+        <div class="inv-tabs" id="invTabs">
+          <button type="button" class="inv-tab active" data-tab="all">Tất cả</button>
+          <button type="button" class="inv-tab" data-tab="tools">Dụng cụ</button>
+          <button type="button" class="inv-tab" data-tab="chem">Hóa chất</button>
+        </div>
+        <div class="inv-list" id="invList"></div>
+
+        <div class="legend-box">
+          <div class="legend-kicker">GÓC QUAN SÁT</div>
+          <div class="legend-title">Hơi &amp; dịch cất Ethanol trong suốt</div>
+          <p class="legend-desc">Hơi ethanol không màu đi qua ống lõi thẳng của sinh hàn Liebig, gặp áo nước lạnh ngược chiều nên ngưng tụ thành dịch lỏng trong suốt chảy vào lòng bình tam giác.</p>
+          <div class="legend-dots">
+            <span><i class="ldot clear"></i>Hơi &amp; dịch ethanol (không màu)</span>
+            <span><i class="ldot blue"></i>Nước làm lạnh tuần hoàn</span>
+          </div>
+        </div>
+
+        <!-- Drop-to-Stow Overlay -->
+        <div id="stowOverlay" class="stow-overlay" aria-hidden="true">
+          <div class="stow-badge">
+            <div style="font-size:26px;">📥</div>
+            <div>Thả vào đây để cất về kho</div>
+          </div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <!-- Floating Drag Ghost for Warehouse -> Bench Drag -->
+  <div id="dragGhost" class="drag-ghost" hidden></div>
+
+  <!-- Self-Check Quiz Modal -->
+  <div id="quizModal" class="modal-backdrop" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="quizTitle">
+      <div class="modal-head">
+        <h3 id="quizTitle">Tự kiểm tra kiến thức · Chưng cất Ethanol (Hóa 11)</h3>
+        <button type="button" id="btnCloseQuiz" class="mini-icon-btn">✕</button>
+      </div>
+      <div id="quizBody" class="modal-body"></div>
+    </div>
+  </div>
+
+  <script defer src="./audio.js?v=20261222a"></script>
+  <script defer src="./renderer.js?v=20261222a"></script>
+  <script defer src="./app.js?v=20261222a"></script>
+</body>
+</html>
